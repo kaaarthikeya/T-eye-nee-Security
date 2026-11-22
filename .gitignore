@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Model graphs: hundreds of MB each, they live on the board (~/laya) or on Hugging Face
+*.onnx
+*.onnx.data
+
+# pin_training: generated data, checkpoints and exports (see pin_training/README.md)
+pin_training/prepared/
+pin_training/runs/
+pin_training/int8_export/
+pin_training/latest_run.txt
+pin_training/laya-export-tools/
+
+# live_bench: local run log and camera framing checks (results/ is tracked)
+live_bench/run.log
+live_bench/framing/

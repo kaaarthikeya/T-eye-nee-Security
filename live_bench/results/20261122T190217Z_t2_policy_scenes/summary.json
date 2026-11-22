@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "ticks": 20,
+  "duration_s": 829.9,
+  "tick_period_s": {
+    "n": 19,
+    "mean": 43.7,
+    "p50": 44.2,
+    "p95": 44.9,
+    "min": 40.0,
+    "max": 44.9
+  },
+  "capture_ms": {
+    "n": 20,
+    "mean": 66.8,
+    "p50": 66.5,
+    "p95": 85.0,
+    "min": 50.6,
+    "max": 91.2
+  },
+  "yolo_ms": {
+    "n": 20,
+    "mean": 487.7,
+    "p50": 484.9,
+    "p95": 516.3,
+    "min": 465.1,
+    "max": 555.4
+  },
+  "people_seen": {
+    "0": 20
+  },
+  "states_seen": {
+    "The room is empty.": 3,
+    "The room is empty. No one has been in the room for 3 minutes.": 2,
+    "The room is empty. No one has been in the room for 6 minutes.": 2,
+    "The room is empty. No one has been in the room for 9 minutes.": 2,
+    "The room is empty. No one has been in the room for 12 minutes.": 2,
+    "The room is empty. No one has been in the room for 2 minutes.": 1,
+    "The room is empty. No one has been in the room for 4 minutes.": 1,
+    "The room is empty. No one has been in the room for 5 minutes.": 1,
+    "The room is empty. No one has been in the room for 7 minutes.": 1,
+    "The room is empty. No one has been in the room for 8 minutes.": 1,
+    "The room is empty. No one has been in the room for 10 minutes.": 1,
+    "The room is empty. No one has been in the room for 11 minutes.": 1,
+    "The room is empty. No one has been in the room for 13 minutes.": 1,
+    "The room is empty. No one has been in the room for 14 minutes.": 1
+  },
+  "temp_c": {
+    "start": 47.1,
+    "max": 50.0,
+    "end": 49.0
+  },
+  "peak_rss_mb": 1800.5,
+  "models": {
+    "default": {
+      "laya_ms": {
+        "n": 20,
+        "mean": 29172.2,
+        "p50": 29289.2,
+        "p95": 29946.0,
+        "min": 26965.5,
+        "max": 30061.0
+      },
+      "end_to_end_ms": {
+        "n": 20,
+        "mean": 29726.8,
+        "p50": 29836.5,
+        "p95": 30497.1,
+        "min": 27526.2,
+        "max": 30612.0
+      },
+      "positive_rate": {
+        "is_emergency": 0.5,
+        "is_expected_activity": 0.0,
+        "requires_employee_intervention": 0.85
+      }
+    },
+    "uca_int8": {
+      "laya_ms": {
+        "n": 20,
+        "mean": 13934.0,
+        "p50": 13910.7,
+        "p95": 14410.3,
+        "min": 12356.9,
+        "max": 14427.1
+      },
+      "end_to_end_ms": {
+        "n": 20,
+        "mean": 14488.5,
+        "p50": 14461.8,
+        "p95": 14958.4,
+        "min": 12940.2,
+        "max": 14960.1
+      },
+      "positive_rate": {
+        "is_emergency": 0.0,
+        "is_expected_activity": 0.3,
+        "requires_employee_intervention": 0.65
+      }
+    }
+  },
+  "comparison": {
+    "laya_p50_ratio": "default/uca_int8",
+    "laya_p50_speedup": 2.106,
+    "by_question": {
+      "is_emergency": {
+        "decision_agreement": 0.5,
+        "mean_abs_prob_diff": 0.502
+      },
+      "is_expected_activity": {
+        "decision_agreement": 0.7,
+        "mean_abs_prob_diff": 0.216
+      },
+      "requires_employee_intervention": {
+        "decision_agreement": 0.8,
+        "mean_abs_prob_diff": 0.275
+      }
+    }
+  },
+  "scenes": {
+    "scoring": "scene ticks 2+ (tick 1 straddles the scene change)",
+    "overall": {
+      "ticks": 19,
+      "detection_ok_rate": 1.0,
+      "models": {
+        "default": {
+          "accuracy": 0.193,
+          "accuracy_given_detection_ok": 0.193,
+          "by_question": {
+            "is_emergency": 0.474,
+            "is_expected_activity": 0.0,
+            "requires_employee_intervention": 0.105
+          },
+          "laya_ms_p50": 29290.9
+        },
+        "uca_int8": {
+          "accuracy": 0.544,
+          "accuracy_given_detection_ok": 0.544,
+          "by_question": {
+            "is_emergency": 1.0,
+            "is_expected_activity": 0.316,
+            "requires_employee_intervention": 0.316
+          },
+          "laya_ms_p50": 14331.6
+        }
+      }
+    },
+    "by_scene": {
+      "empty_long": {
+        "ticks": 19,
+        "detection_ok_rate": 1.0,
+        "models": {
+          "default": {
+            "accuracy": 0.193,
+            "accuracy_given_detection_ok": 0.193,
+            "by_question": {
+              "is_emergency": 0.474,
+              "is_expected_activity": 0.0,
+              "requires_employee_intervention": 0.105
+            },
+            "laya_ms_p50": 29290.9
+          },
+          "uca_int8": {
+            "accuracy": 0.544,
+            "accuracy_given_detection_ok": 0.544,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 0.316,
+              "requires_employee_intervention": 0.316
+            },
+            "laya_ms_p50": 14331.6
+          }
+        }
+      }
+    }
+  }
+}

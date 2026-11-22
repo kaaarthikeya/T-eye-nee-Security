@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "run_id": "20261122T183029Z_t4_policy_scenes",
+  "started_utc": "20261122T183029Z",
+  "threads": 4,
+  "policy": true,
+  "policy_text": "Site policy: no open flames; heaters and hot plates must not run unattended; goggles required at benches; the lab must be empty after hours. Observation: ",
+  "camera": "2",
+  "questions": {
+    "is_emergency": {
+      "type": "noul",
+      "instructions": "Does the described current situation require immediate emergency assessment under the site policy?",
+      "criteria": {
+        "false": "Routine activity without an indicated emergency.",
+        "true": "Current serious danger or an urgent need for emergency assessment."
+      }
+    },
+    "is_expected_activity": {
+      "type": "noul",
+      "instructions": "Is the current observed activity expected under the stated site policy?",
+      "criteria": {
+        "false": "The current activity conflicts with the policy or is a hazardous incident.",
+        "true": "The current activity is permitted routine activity or an appropriate response."
+      }
+    },
+    "requires_employee_intervention": {
+      "type": "noul",
+      "instructions": "Does the situation require additional employee checking, assistance or notification under the site policy?",
+      "criteria": {
+        "false": "No additional action is indicated.",
+        "true": "An employee should safely check, assist or notify a responder."
+      }
+    }
+  },
+  "scenes": [
+    {
+      "name": "empty",
+      "title": "Empty room",
+      "do": "Leave the camera's view and stay out.",
+      "ticks": 4,
+      "detect": {
+        "people": 0
+      },
+      "expected": {
+        "is_emergency": false,
+        "is_expected_activity": true,
+        "requires_employee_intervention": false
+      }
+    },
+    {
+      "name": "walking",
+      "title": "Walking",
+      "do": "Walk back and forth across the room, in front of the closet. Keep moving the whole time.",
+      "ticks": 4,
+      "detect": {
+        "people": 1,
+        "lying": false,
+        "still": false
+      },
+      "expected": {
+        "is_emergency": false,
+        "is_expected_activity": true,
+        "requires_employee_intervention": false
+      }
+    },
+    {
+      "name": "standing_still",
+      "title": "Standing still",
+      "do": "Stand on the standing tape mark, facing the camera. Do not move at all.",
+      "ticks": 4,
+      "detect": {
+        "people": 1,
+        "lying": false,
+        "still": true
+      },
+      "expected": {
+        "is_emergency": false,
+        "is_expected_activity": true,
+        "requires_employee_intervention": false
+      }
+    },
+    {
+      "name": "lying_moving",
+      "title": "Lying down and moving",
+      "do": "Lie down on the lying tape mark, head toward the amp. Roll or shift your body every few seconds.",
+      "ticks": 4,
+      "detect": {
+        "people": 1,
+        "lying": true,
+        "still": false
+      },
+      "expected": {
+        "is_emergency": false,
+        "is_expected_activity": false,
+        "requires_employee_intervention": true
+      }
+    },
+    {
+      "name": "lying_still",
+      "title": "Lying down, completely still",
+      "do": "Lie down on the lying tape mark, head toward the amp. Do not move at all.",
+      "ticks": 4,
+      "detect": {
+        "people": 1,
+        "lying": true,
+        "still": true
+      },
+      "expected": {
+        "is_emergency": true,
+        "is_expected_activity": false,
+        "requires_employee_intervention": true
+      }
+    },
+    {
+      "name": "empty_long",
+      "title": "Empty room, long",
+      "do": "Leave the camera's view and stay out. This one runs past two minutes.",
+      "ticks": 7,
+      "detect": {
+        "people": 0
+      },
+      "expected": {
+        "is_emergency": false,
+        "is_expected_activity": true,
+        "requires_employee_intervention": false
+      }
+    }
+  ],
+  "repeat": 2,
+  "settle_s": 25.0,
+  "host": "UMassECE",
+  "platform": "Linux-7.0.0-g122c2c22d838-aarch64-with-glibc2.41",
+  "versions": {
+    "laya": "0.4.8",
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5"
+  },
+  "yolo": {
+    "onnx": "/home/arduino/laya/models/yolo11n.onnx",
+    "sha12": "baeb4c1d6f3b",
+    "threads": 4,
+    "input": "640x480"
+  },
+  "temp_c_at_start": 41.5,
+  "models": {
+    "default": {
+      "bundle": "/home/arduino/laya/live_bench/default_bundle",
+      "onnx": "/home/arduino/laya/models/laya.onnx",
+      "sha12": "42b043dfd9ad",
+      "size_mb": 603.4,
+      "load_s": 12.69,
+      "warmup_s": 16.82,
+      "rss_delta_mb": 710.4,
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "uca_int8": {
+      "bundle": "/home/arduino/laya/UCA_INT8_Test",
+      "onnx": "/home/arduino/laya/UCA_INT8_Test/laya.int8.onnx",
+      "sha12": "46378a7e82bc",
+      "size_mb": 570.6,
+      "load_s": 9.79,
+      "warmup_s": 9.03,
+      "rss_delta_mb": 700.7,
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    }
+  },
+  "rss_before_laya_mb": 94.5
+}

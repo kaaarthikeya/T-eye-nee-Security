@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "ticks": 54,
+  "duration_s": 1623.9,
+  "tick_period_s": {
+    "n": 53,
+    "mean": 30.6,
+    "p50": 25.5,
+    "p95": 52.0,
+    "min": 22.4,
+    "max": 56.5
+  },
+  "capture_ms": {
+    "n": 54,
+    "mean": 65.9,
+    "p50": 64.2,
+    "p95": 83.4,
+    "min": 49.6,
+    "max": 87.4
+  },
+  "yolo_ms": {
+    "n": 54,
+    "mean": 507.9,
+    "p50": 487.7,
+    "p95": 678.8,
+    "min": 452.5,
+    "max": 697.4
+  },
+  "people_seen": {
+    "0": 25,
+    "1": 29
+  },
+  "states_seen": {
+    "The room is empty.": 14,
+    "1 person is in the room. People are moving normally.": 12,
+    "1 person is in the room. A person appears to be lying on the floor. People are moving normally.": 5,
+    "The room is empty. No one has been in the room for 2 minutes.": 5,
+    "The room is empty. No one has been in the room for 4 minutes.": 3,
+    "The room is empty. No one has been in the room for 3 minutes.": 2,
+    "1 person is in the room. There has been no movement for 25 seconds.": 1,
+    "1 person is in the room. There has been no movement for 52 seconds.": 1,
+    "1 person is in the room. There has been no movement for 78 seconds.": 1,
+    "1 person is in the room. A person appears to be lying on the floor. There has been no movement for 26 seconds.": 1,
+    "1 person is in the room. A person appears to be lying on the floor. There has been no movement for 53 seconds.": 1,
+    "1 person is in the room. A person appears to be lying on the floor. There has been no movement for 80 seconds.": 1,
+    "The room is empty. No one has been in the room for 5 minutes.": 1,
+    "1 person is in the room. There has been no movement for 24 seconds.": 1,
+    "1 person is in the room. There has been no movement for 49 seconds.": 1,
+    "1 person is in the room. There has been no movement for 73 seconds.": 1,
+    "1 person is in the room. A person appears to be lying on the floor. There has been no movement for 29 seconds.": 1,
+    "1 person is in the room. A person appears to be lying on the floor. There has been no movement for 61 seconds.": 1,
+    "1 person is in the room. A person appears to be lying on the floor. There has been no movement for 92 seconds.": 1
+  },
+  "temp_c": {
+    "start": 54.6,
+    "max": 60.9,
+    "end": 59.6
+  },
+  "peak_rss_mb": 1813.0,
+  "models": {
+    "default": {
+      "laya_ms": {
+        "n": 54,
+        "mean": 16946.0,
+        "p50": 16451.2,
+        "p95": 21396.9,
+        "min": 14701.9,
+        "max": 23380.9
+      },
+      "end_to_end_ms": {
+        "n": 54,
+        "mean": 17519.8,
+        "p50": 16995.9,
+        "p95": 22041.5,
+        "min": 15252.1,
+        "max": 23922.5
+      },
+      "positive_rate": {
+        "is_emergency": 0.426,
+        "is_expected_activity": 0.0,
+        "requires_employee_intervention": 0.426
+      }
+    },
+    "uca_int8": {
+      "laya_ms": {
+        "n": 54,
+        "mean": 7892.5,
+        "p50": 7809.8,
+        "p95": 9354.6,
+        "min": 6898.4,
+        "max": 9500.2
+      },
+      "end_to_end_ms": {
+        "n": 54,
+        "mean": 8466.3,
+        "p50": 8377.9,
+        "p95": 9999.2,
+        "min": 7465.0,
+        "max": 10131.7
+      },
+      "positive_rate": {
+        "is_emergency": 0.0,
+        "is_expected_activity": 0.556,
+        "requires_employee_intervention": 0.352
+      }
+    }
+  },
+  "comparison": {
+    "laya_p50_ratio": "default/uca_int8",
+    "laya_p50_speedup": 2.106,
+    "by_question": {
+      "is_emergency": {
+        "decision_agreement": 0.574,
+        "mean_abs_prob_diff": 0.452
+      },
+      "is_expected_activity": {
+        "decision_agreement": 0.444,
+        "mean_abs_prob_diff": 0.49
+      },
+      "requires_employee_intervention": {
+        "decision_agreement": 0.926,
+        "mean_abs_prob_diff": 0.318
+      }
+    }
+  },
+  "scenes": {
+    "scoring": "scene ticks 2+ (tick 1 straddles the scene change)",
+    "overall": {
+      "ticks": 42,
+      "detection_ok_rate": 0.905,
+      "models": {
+        "default": {
+          "accuracy": 0.46,
+          "accuracy_given_detection_ok": 0.439,
+          "by_question": {
+            "is_emergency": 0.619,
+            "is_expected_activity": 0.286,
+            "requires_employee_intervention": 0.476
+          },
+          "laya_ms_p50": 16451.2
+        },
+        "uca_int8": {
+          "accuracy": 0.619,
+          "accuracy_given_detection_ok": 0.632,
+          "by_question": {
+            "is_emergency": 0.857,
+            "is_expected_activity": 0.429,
+            "requires_employee_intervention": 0.571
+          },
+          "laya_ms_p50": 7809.8
+        }
+      }
+    },
+    "by_scene": {
+      "empty": {
+        "ticks": 6,
+        "detection_ok_rate": 1.0,
+        "models": {
+          "default": {
+            "accuracy": 0.333,
+            "accuracy_given_detection_ok": 0.333,
+            "by_question": {
+              "is_emergency": 0.5,
+              "is_expected_activity": 0.0,
+              "requires_employee_intervention": 0.5
+            },
+            "laya_ms_p50": 16451.2
+          },
+          "uca_int8": {
+            "accuracy": 0.667,
+            "accuracy_given_detection_ok": 0.667,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 0.333,
+              "requires_employee_intervention": 0.667
+            },
+            "laya_ms_p50": 7797.1
+          }
+        }
+      },
+      "walking": {
+        "ticks": 6,
+        "detection_ok_rate": 1.0,
+        "models": {
+          "default": {
+            "accuracy": 0.667,
+            "accuracy_given_detection_ok": 0.667,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 0.0,
+              "requires_employee_intervention": 1.0
+            },
+            "laya_ms_p50": 16018.6
+          },
+          "uca_int8": {
+            "accuracy": 1.0,
+            "accuracy_given_detection_ok": 1.0,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 1.0,
+              "requires_employee_intervention": 1.0
+            },
+            "laya_ms_p50": 7585.6
+          }
+        }
+      },
+      "standing_still": {
+        "ticks": 6,
+        "detection_ok_rate": 1.0,
+        "models": {
+          "default": {
+            "accuracy": 0.0,
+            "accuracy_given_detection_ok": 0.0,
+            "by_question": {
+              "is_emergency": 0.0,
+              "is_expected_activity": 0.0,
+              "requires_employee_intervention": 0.0
+            },
+            "laya_ms_p50": 16478.9
+          },
+          "uca_int8": {
+            "accuracy": 0.556,
+            "accuracy_given_detection_ok": 0.556,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 0.167,
+              "requires_employee_intervention": 0.5
+            },
+            "laya_ms_p50": 7924.5
+          }
+        }
+      },
+      "lying_moving": {
+        "ticks": 6,
+        "detection_ok_rate": 0.333,
+        "models": {
+          "default": {
+            "accuracy": 0.667,
+            "accuracy_given_detection_ok": 0.667,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 1.0,
+              "requires_employee_intervention": 0.0
+            },
+            "laya_ms_p50": 15849.8
+          },
+          "uca_int8": {
+            "accuracy": 0.444,
+            "accuracy_given_detection_ok": 0.333,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 0.333,
+              "requires_employee_intervention": 0.0
+            },
+            "laya_ms_p50": 7505.3
+          }
+        }
+      },
+      "lying_still": {
+        "ticks": 6,
+        "detection_ok_rate": 1.0,
+        "models": {
+          "default": {
+            "accuracy": 1.0,
+            "accuracy_given_detection_ok": 1.0,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 1.0,
+              "requires_employee_intervention": 1.0
+            },
+            "laya_ms_p50": 17815.9
+          },
+          "uca_int8": {
+            "accuracy": 0.444,
+            "accuracy_given_detection_ok": 0.444,
+            "by_question": {
+              "is_emergency": 0.0,
+              "is_expected_activity": 0.333,
+              "requires_employee_intervention": 1.0
+            },
+            "laya_ms_p50": 8696.3
+          }
+        }
+      },
+      "empty_long": {
+        "ticks": 12,
+        "detection_ok_rate": 1.0,
+        "models": {
+          "default": {
+            "accuracy": 0.278,
+            "accuracy_given_detection_ok": 0.278,
+            "by_question": {
+              "is_emergency": 0.417,
+              "is_expected_activity": 0.0,
+              "requires_employee_intervention": 0.417
+            },
+            "laya_ms_p50": 16277.7
+          },
+          "uca_int8": {
+            "accuracy": 0.611,
+            "accuracy_given_detection_ok": 0.611,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 0.417,
+              "requires_employee_intervention": 0.417
+            },
+            "laya_ms_p50": 7694.6
+          }
+        }
+      }
+    }
+  }
+}

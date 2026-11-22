@@ -1,0 +1,7 @@
+[
+  {"name": "empty_long", "title": "Empty room, speed test",
+   "do": "Leave the camera's view and stay out until you hear that the run is finished. This run only measures speed.",
+   "ticks": 20,
+   "detect": {"people": 0},
+   "expected": {"is_emergency": false, "is_expected_activity": true, "requires_employee_intervention": false}}
+]
