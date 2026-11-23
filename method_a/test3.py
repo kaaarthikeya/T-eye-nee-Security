@@ -102,7 +102,8 @@ def smooth(prev, new):
 
 def main():
     agent = laya.load("convaiinnovations/laya-typed-decisions", device="cuda")
-    detector = YOLO("yolov8n.pt")
+   # detector = YOLO("yolov8n.pt")
+    detector = YOLO("yolo11n.pt")
     cap = cv2.VideoCapture(SOURCE)
     fps = cap.get(cv2.CAP_PROP_FPS) or 25
     stride = max(int(fps * SAMPLE_EVERY_S), 1)
@@ -146,11 +147,11 @@ def main():
     # print([n for n, _ in agent.model.named_children()])
     # print(inspect.getsource(type(agent).predict))
     # print(inspect.getsource(type(agent).decide))
-    enc = agent.model.encoder
-    print(type(enc))
-    print(inspect.signature(enc.forward))
-    print(inspect.signature(agent.model.forward))
-    print(inspect.getsource(type(agent).predict_batch))
+    # enc = agent.model.encoder
+    # print(type(enc))
+    # print(inspect.signature(enc.forward))
+    # print(inspect.signature(agent.model.forward))
+    # print(inspect.getsource(type(agent).predict_batch))
     
 if __name__ == "__main__":
     main()
