@@ -1,0 +1,4 @@
+video,label,start_s,end_s,state
+Abuse001_x264.mp4,abuse,0.0,3.0,"Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"
+Abuse001_x264.mp4,abuse,1.0,4.0,"Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"
+Abuse001_x264.mp4,abuse,2.0,5.0,"Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"

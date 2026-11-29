@@ -32,6 +32,12 @@ MAX_GAP = 5             # processed frames; larger gaps are not counted as motio
 VIDEO_EXTS = {".mp4", ".avi", ".mkv", ".mov", ".m4v"}
 
 
+def dev_kwargs(args):
+    """Pass --device to Ultralytics only when the user set it (otherwise it auto-selects the GPU if available)."""
+    dev = getattr(args, "device", None)
+    return {"device": dev} if dev else {}
+
+
 # ---------------------------------------------------------------------------
 # 1. Detection + tracking
 # ---------------------------------------------------------------------------
@@ -48,7 +54,7 @@ def collect(video, args):
     model = YOLO(args.model)  # fresh instance per video resets tracker state
     stream = model.track(source=str(video), stream=True, persist=True,
                          tracker=args.tracker, conf=args.conf, imgsz=args.imgsz,
-                         vid_stride=args.vid_stride, verbose=False)
+                         vid_stride=args.vid_stride, verbose=False, **dev_kwargs(args))
     frames = [dets_from_result(r, model.names) for r in stream]
     return frames, eff_fps
 
@@ -91,7 +97,7 @@ def collect_range(video, args, start_s, end_s):
             break
         if (fi - f0) % args.vid_stride == 0:
             r = model.track(img, persist=True, tracker=args.tracker, conf=args.conf,
-                            imgsz=args.imgsz, verbose=False)[0]
+                            imgsz=args.imgsz, verbose=False, **dev_kwargs(args))[0]
             frames.append(dets_from_result(r, model.names))
         fi += 1
     cap.release()
@@ -316,6 +322,7 @@ def main():
     ap.add_argument("--conf", type=float, default=0.3, help="detection confidence threshold")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--vid-stride", type=int, default=2, help="process every Nth frame (speed)")
+    ap.add_argument("--device", default=None, help="cuda:0, cpu, mps ... (default: auto)")
     ap.add_argument("--window", type=float, default=4.0, help="window length in seconds")
     ap.add_argument("--stride", type=float, default=2.0, help="step between windows in seconds")
     ap.add_argument("--camera", default=None, help="optional camera name to include in the state")
