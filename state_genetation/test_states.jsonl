@@ -1,0 +1,755 @@
+{"video": "Abuse001_x264.mp4", "start_s": 0.0, "end_s": 3.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 1.0, "end_s": 4.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 2.0, "end_s": 5.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 3.0, "end_s": 6.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 4.0, "end_s": 7.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 5.0, "end_s": 8.0, "state": "Window: 3s | People: 2 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 6.0, "end_s": 9.0, "state": "Window: 3s | People: 2 | track1: stationary, center | track2: moving fast, bottom-left | Objects: none | Motion: medium"}
+{"video": "Abuse001_x264.mp4", "start_s": 7.0, "end_s": 10.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving fast, left to right, bottom-left | track3: moving fast, bottom-center | track1 close to track3 for 0.6s | Objects: none | Motion: medium"}
+{"video": "Abuse001_x264.mp4", "start_s": 8.0, "end_s": 11.0, "state": "Window: 3s | People: 3 | track1: moving fast, bottom-center | track2: moving, toward camera, center | track3: moving fast, left to right, bottom-left | track1 close to track2 for 1.0s | Objects: none | Motion: high"}
+{"video": "Abuse001_x264.mp4", "start_s": 9.0, "end_s": 12.0, "state": "Window: 3s | People: 3 | track1: moving fast, bottom-center | track2: moving, center | track1 close to track2 for 1.0s | Objects: none | Motion: high"}
+{"video": "Abuse001_x264.mp4", "start_s": 10.0, "end_s": 13.0, "state": "Window: 3s | People: 3 | track1: moving fast, bottom-center | Objects: suitcase, no person nearby | Motion: high"}
+{"video": "Abuse001_x264.mp4", "start_s": 11.0, "end_s": 14.0, "state": "Window: 3s | People: 1 | Objects: suitcase, no person nearby | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 12.0, "end_s": 15.0, "state": "Window: 3s | People: 0 | Objects: suitcase, no person nearby | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 13.0, "end_s": 16.0, "state": "Window: 3s | People: 0 | Objects: suitcase, no person nearby | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 14.0, "end_s": 17.0, "state": "Window: 3s | People: 0 | Objects: suitcase, no person nearby | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 15.0, "end_s": 18.0, "state": "Window: 3s | People: 0 | Objects: suitcase, no person nearby | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 16.0, "end_s": 19.0, "state": "Window: 3s | People: 0 | Objects: suitcase, no person nearby | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 17.0, "end_s": 20.0, "state": "Window: 3s | People: 0 | Objects: suitcase, no person nearby | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 18.0, "end_s": 21.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 19.0, "end_s": 22.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 20.0, "end_s": 23.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 21.0, "end_s": 24.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 22.0, "end_s": 25.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse001_x264.mp4", "start_s": 23.0, "end_s": 26.0, "state": "Window: 3s | People: 1 | Objects: suitcase, no person nearby | Motion: none"}
+{"video": "Abuse001_x264.mp4", "start_s": 24.0, "end_s": 27.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 0.0, "end_s": 3.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: car, no person nearby | Motion: medium"}
+{"video": "Abuse002_x264.mp4", "start_s": 1.0, "end_s": 4.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: stationary, middle-right | Objects: car, no person nearby; truck, no person nearby | Motion: medium"}
+{"video": "Abuse002_x264.mp4", "start_s": 2.0, "end_s": 5.0, "state": "Window: 3s | People: 3 | track1: moving, away from camera, middle-right | track2: moving, middle-right | track3: stationary, middle-right | track4: moving, top-left | Objects: car, no person nearby; truck, no person nearby | Motion: medium"}
+{"video": "Abuse002_x264.mp4", "start_s": 3.0, "end_s": 6.0, "state": "Window: 3s | People: 3 | track1: stationary, middle-right | track2: moving, top-left | track3: moving, middle-right | track4: stationary, middle-right | Objects: car, no person nearby; truck, no person nearby | Motion: medium"}
+{"video": "Abuse002_x264.mp4", "start_s": 4.0, "end_s": 7.0, "state": "Window: 3s | People: 3 | track1: moving, top-left | track2: stationary, middle-right | Objects: car, no person nearby; truck, no person nearby | Motion: medium"}
+{"video": "Abuse002_x264.mp4", "start_s": 5.0, "end_s": 8.0, "state": "Window: 3s | People: 2 | track1: moving, top-left | track2: stationary, middle-right | Objects: car, no person nearby; truck, no person nearby | Motion: medium"}
+{"video": "Abuse002_x264.mp4", "start_s": 6.0, "end_s": 9.0, "state": "Window: 3s | People: 2 | track1: stationary, top-center | Objects: car, no person nearby; truck, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 7.0, "end_s": 10.0, "state": "Window: 3s | People: 2 | track1: stationary, top-center | track2: stationary, top-center | Objects: car, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 8.0, "end_s": 11.0, "state": "Window: 3s | People: 2 | track1: stationary, top-center | track2: stationary, top-center | Objects: car, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 9.0, "end_s": 12.0, "state": "Window: 3s | People: 2 | track1: stationary, top-center | Objects: car, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 10.0, "end_s": 13.0, "state": "Window: 3s | People: 2 | track1: stationary, top-center | Objects: car, no person nearby; truck, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 11.0, "end_s": 14.0, "state": "Window: 3s | People: 3 | track1: stationary, top-center | track2: stationary, middle-right | Objects: car, no person nearby; truck near track2 | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 12.0, "end_s": 15.0, "state": "Window: 3s | People: 4 | track1: stationary, top-center | track2: stationary, middle-right | track3: stationary, middle-right | track4: stationary, middle-right | track2 close to track4 for 0.5s | track2 close to track3 for 0.5s | Objects: car, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 13.0, "end_s": 16.0, "state": "Window: 3s | People: 4 | track1: stationary, middle-right | track2: stationary, top-center | track3: stationary, middle-right | track4: stationary, middle-right | track1 close to track3 for 1.5s | track1 close to track4 for 0.5s | Objects: car, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 14.0, "end_s": 17.0, "state": "Window: 3s | People: 5 | track1: stationary, middle-right | track2: moving, middle-right | track3: stationary, top-center | track4: stationary, top-center | track5: stationary, middle-right | track1 close to track2 for 1.7s | Objects: car, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 15.0, "end_s": 18.0, "state": "Window: 3s | People: 5 | track1: stationary, middle-right | track2: moving, middle-right | track3: stationary, middle-right | track4: stationary, top-center | track1 close to track2 for 2.0s | Objects: car, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 16.0, "end_s": 19.0, "state": "Window: 3s | People: 5 | track1: stationary, middle-right | track2: stationary, middle-right | track3: stationary, middle-right | track4: stationary, top-center | track1 close to track2 for 1.9s | Objects: car, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 17.0, "end_s": 20.0, "state": "Window: 3s | People: 4 | track1: stationary, middle-right | track2: stationary, middle-right | track1 close to track2 for 2.1s | Objects: car, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 18.0, "end_s": 21.0, "state": "Window: 3s | People: 3 | track1: stationary, middle-right | track2: stationary, middle-right | track3: stationary, middle-right | track4: stationary, middle-right | track1 close to track2 for 1.3s | Objects: car, no person nearby; car near track4; bicycle near track4 | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 19.0, "end_s": 22.0, "state": "Window: 3s | People: 3 | track1: stationary, middle-right | track2: stationary, middle-right | track3: stationary, middle-right | track4: stationary, middle-right | Objects: car, no person nearby; car near track4; bicycle near track4 | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 20.0, "end_s": 23.0, "state": "Window: 3s | People: 2 | track1: stationary, middle-right | Objects: car, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 21.0, "end_s": 24.0, "state": "Window: 3s | People: 3 | track1: stationary, middle-right | track2: stationary, middle-right | Objects: car, no person nearby; car near track2; truck, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 22.0, "end_s": 25.0, "state": "Window: 3s | People: 5 | track1: stationary, middle-right | track2: stationary, middle-right | track3: stationary, center | track1 close to track3 for 1.3s | Objects: car, no person nearby; truck, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 23.0, "end_s": 26.0, "state": "Window: 3s | People: 6 | track1: moving, middle-right | track2: stationary, middle-right | track3: stationary, center | track4: stationary, middle-right | track5: stationary, middle-right | track1 close to track3 for 2.3s | track3 close to track4 for 1.1s | track1 close to track4 for 1.1s | Objects: car, no person nearby; truck, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 24.0, "end_s": 27.0, "state": "Window: 3s | People: 6 | track1: stationary, middle-right | track2: stationary, center | track3: stationary, middle-right | track4: stationary, middle-right | track5: moving, bottom-left | track1 close to track2 for 2.8s | track2 close to track4 for 1.5s | track1 close to track4 for 1.5s | Objects: car, no person nearby; truck, no person nearby; bicycle, no person nearby | Motion: low"}
+{"video": "Abuse002_x264.mp4", "start_s": 25.0, "end_s": 28.0, "state": "Window: 3s | People: 6 | track1: stationary, middle-right | track2: stationary, middle-right | track3: stationary, middle-right | track4: stationary, center | track5: moving, away from camera, bottom-left | track1 close to track4 for 2.1s | track1 close to track3 for 1.9s | track3 close to track4 for 1.4s | Objects: car, no person nearby; truck, no person nearby | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 0.0, "end_s": 3.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 1.0, "end_s": 4.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 2.0, "end_s": 5.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 3.0, "end_s": 6.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 4.0, "end_s": 7.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 5.0, "end_s": 8.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 6.0, "end_s": 9.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 7.0, "end_s": 10.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 8.0, "end_s": 11.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 9.0, "end_s": 12.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 10.0, "end_s": 13.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 11.0, "end_s": 14.0, "state": "Window: 3s | People: 2 | track1: stationary, top-center | track2: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 12.0, "end_s": 15.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | track2: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 13.0, "end_s": 16.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 14.0, "end_s": 17.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | track2: stationary, top-center | track1 close to track2 for 0.5s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 15.0, "end_s": 18.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | track2: moving, center | track1 close to track2 for 1.0s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 16.0, "end_s": 19.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, center | track3: moving, center | track1 close to track3 for 0.9s | track1 close to track2 for 0.7s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 17.0, "end_s": 20.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, center | track2: moving, center | Objects: suitcase near track1 | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 18.0, "end_s": 21.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, toward camera, center | track1 close to track2 for 1.8s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 19.0, "end_s": 22.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, center | track2: moving, toward camera, center | track1 close to track2 for 1.9s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 20.0, "end_s": 23.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, bottom-center | track2: moving, toward camera, center | track1 close to track2 for 2.3s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 21.0, "end_s": 24.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, center | track2: moving, toward camera, bottom-center | track1 close to track2 for 1.9s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 22.0, "end_s": 25.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, center | track2: moving, bottom-center | track1 close to track2 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 23.0, "end_s": 26.0, "state": "Window: 3s | People: 1 | track1: moving, right to left, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 24.0, "end_s": 27.0, "state": "Window: 3s | People: 1 | track1: moving, right to left, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 25.0, "end_s": 28.0, "state": "Window: 3s | People: 1 | track1: moving fast, bottom-left | Objects: none | Motion: high"}
+{"video": "Abuse003_x264.mp4", "start_s": 26.0, "end_s": 29.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 27.0, "end_s": 30.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 28.0, "end_s": 31.0, "state": "Window: 3s | People: 1 | track1: moving, away from camera, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 29.0, "end_s": 32.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 30.0, "end_s": 33.0, "state": "Window: 3s | People: 2 | track1: moving fast, away from camera, center | Objects: none | Motion: high"}
+{"video": "Abuse003_x264.mp4", "start_s": 31.0, "end_s": 34.0, "state": "Window: 3s | People: 2 | track1: moving fast, away from camera, center | Objects: none | Motion: high"}
+{"video": "Abuse003_x264.mp4", "start_s": 32.0, "end_s": 35.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 33.0, "end_s": 36.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 34.0, "end_s": 37.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 35.0, "end_s": 38.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 36.0, "end_s": 39.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 37.0, "end_s": 40.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | track2: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 38.0, "end_s": 41.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 39.0, "end_s": 42.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 40.0, "end_s": 43.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 41.0, "end_s": 44.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 42.0, "end_s": 45.0, "state": "Window: 3s | People: 1 | Objects: car, no person nearby | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 43.0, "end_s": 46.0, "state": "Window: 3s | People: 1 | Objects: car, no person nearby | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 44.0, "end_s": 47.0, "state": "Window: 3s | People: 1 | Objects: car, no person nearby | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 45.0, "end_s": 48.0, "state": "Window: 3s | People: 0 | Objects: car, no person nearby | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 46.0, "end_s": 49.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 47.0, "end_s": 50.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 48.0, "end_s": 51.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 49.0, "end_s": 52.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | track2: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 50.0, "end_s": 53.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | track2: stationary, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 51.0, "end_s": 54.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, top-center | track2: moving, top-center | track3: stationary, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 52.0, "end_s": 55.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | track2: moving, toward camera, center | track1 close to track2 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 53.0, "end_s": 56.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | track2: moving, toward camera, center | track1 close to track2 for 1.3s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 54.0, "end_s": 57.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, toward camera, center | track1 close to track2 for 1.2s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 55.0, "end_s": 58.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, center | track2: moving, toward camera, center | track1 close to track2 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 56.0, "end_s": 59.0, "state": "Window: 3s | People: 2 | track1: moving fast, toward camera, center | track2: moving fast, toward camera, center | track1 close to track2 for 0.5s | Objects: none | Motion: high"}
+{"video": "Abuse003_x264.mp4", "start_s": 57.0, "end_s": 60.0, "state": "Window: 3s | People: 2 | track1: moving fast, toward camera, center | track2: moving, toward camera, center | track1 close to track2 for 1.1s | Objects: none | Motion: high"}
+{"video": "Abuse003_x264.mp4", "start_s": 58.0, "end_s": 61.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, bottom-center | track2: moving, toward camera, center | track1 close to track2 for 1.9s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 59.0, "end_s": 62.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, center | track2: moving, toward camera, bottom-center | track3: stationary, center | track1 close to track2 for 1.7s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 60.0, "end_s": 63.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, center | track2: moving, bottom-center | track3: stationary, center | track1 close to track2 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 61.0, "end_s": 64.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 62.0, "end_s": 65.0, "state": "Window: 3s | People: 1 | track1: moving, right to left, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 63.0, "end_s": 66.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 64.0, "end_s": 67.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 65.0, "end_s": 68.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 66.0, "end_s": 69.0, "state": "Window: 3s | People: 2 | track1: moving, left to right, bottom-right | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 67.0, "end_s": 70.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, bottom-right | track2: moving fast, right to left, bottom-center | track1 close to track2 for 0.8s | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 68.0, "end_s": 71.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, middle-right | Objects: suitcase near track1 | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 69.0, "end_s": 72.0, "state": "Window: 3s | People: 2 | track1: moving, right to left, center | Objects: suitcase near track1 | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 70.0, "end_s": 73.0, "state": "Window: 3s | People: 2 | track1: moving, right to left, center | track2: moving fast, center | Objects: suitcase near track1 | Motion: high"}
+{"video": "Abuse003_x264.mp4", "start_s": 71.0, "end_s": 74.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | track2: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 72.0, "end_s": 75.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 73.0, "end_s": 76.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 74.0, "end_s": 77.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 75.0, "end_s": 78.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | track2: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 76.0, "end_s": 79.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | track2: moving fast, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 77.0, "end_s": 80.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 78.0, "end_s": 81.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 79.0, "end_s": 82.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 80.0, "end_s": 83.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 81.0, "end_s": 84.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 82.0, "end_s": 85.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 83.0, "end_s": 86.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 84.0, "end_s": 87.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 85.0, "end_s": 88.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 86.0, "end_s": 89.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 87.0, "end_s": 90.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 88.0, "end_s": 91.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 89.0, "end_s": 92.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 90.0, "end_s": 93.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 91.0, "end_s": 94.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 92.0, "end_s": 95.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse003_x264.mp4", "start_s": 93.0, "end_s": 96.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 94.0, "end_s": 97.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 95.0, "end_s": 98.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 96.0, "end_s": 99.0, "state": "Window: 3s | People: 1 | track1: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 97.0, "end_s": 100.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 98.0, "end_s": 101.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 99.0, "end_s": 102.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 100.0, "end_s": 103.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 101.0, "end_s": 104.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 102.0, "end_s": 105.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 103.0, "end_s": 106.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 104.0, "end_s": 107.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 105.0, "end_s": 108.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 106.0, "end_s": 109.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 107.0, "end_s": 110.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | track2: stationary, top-center | Objects: none | Motion: low"}
+{"video": "Abuse003_x264.mp4", "start_s": 108.0, "end_s": 111.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 109.0, "end_s": 112.0, "state": "Window: 3s | People: 1 | track1: moving, top-center | track2: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 110.0, "end_s": 113.0, "state": "Window: 3s | People: 2 | track1: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 111.0, "end_s": 114.0, "state": "Window: 3s | People: 2 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 112.0, "end_s": 115.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 113.0, "end_s": 116.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, center | track2: moving, top-center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 114.0, "end_s": 117.0, "state": "Window: 3s | People: 2 | track1: moving fast, toward camera, center | track2: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse003_x264.mp4", "start_s": 115.0, "end_s": 118.0, "state": "Window: 3s | People: 3 | track1: moving fast, toward camera, center | track2: moving fast, toward camera, center | track1 close to track2 for 0.7s | Objects: none | Motion: high"}
+{"video": "Abuse003_x264.mp4", "start_s": 116.0, "end_s": 119.0, "state": "Window: 3s | People: 3 | track1: moving fast, toward camera, center | track2: moving, center | track3: moving fast, toward camera, center | track1 close to track3 for 0.7s | Objects: none | Motion: high"}
+{"video": "Abuse003_x264.mp4", "start_s": 117.0, "end_s": 120.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, center | track2: moving fast, center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 0.0, "end_s": 3.0, "state": "Window: 3s | People: 1 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 1.0, "end_s": 4.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 2.0, "end_s": 5.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 3.0, "end_s": 6.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 4.0, "end_s": 7.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 5.0, "end_s": 8.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 6.0, "end_s": 9.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 7.0, "end_s": 10.0, "state": "Window: 3s | People: 1 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 8.0, "end_s": 11.0, "state": "Window: 3s | People: 1 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 9.0, "end_s": 12.0, "state": "Window: 3s | People: 2 | track1: moving fast, center | track2: stationary, center | track3: stationary, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 10.0, "end_s": 13.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: stationary, middle-right | track1 close to track2 for 1.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 11.0, "end_s": 14.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: stationary, middle-right | track1 close to track2 for 2.5s | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 12.0, "end_s": 15.0, "state": "Window: 3s | People: 2 | track1: stationary, middle-right | track2: stationary, middle-right | track1 close to track2 for 2.7s | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 13.0, "end_s": 16.0, "state": "Window: 3s | People: 2 | track1: stationary, middle-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 14.0, "end_s": 17.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 15.0, "end_s": 18.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 16.0, "end_s": 19.0, "state": "Window: 3s | People: 1 | track1: moving fast, toward camera, center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 17.0, "end_s": 20.0, "state": "Window: 3s | People: 1 | track1: moving fast, toward camera, bottom-center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 18.0, "end_s": 21.0, "state": "Window: 3s | People: 2 | track1: moving, right to left, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 19.0, "end_s": 22.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 20.0, "end_s": 23.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 21.0, "end_s": 24.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | track2: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 22.0, "end_s": 25.0, "state": "Window: 3s | People: 3 | track1: stationary, bottom-center | track2: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 23.0, "end_s": 26.0, "state": "Window: 3s | People: 3 | track1: stationary, bottom-center | track2: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 24.0, "end_s": 27.0, "state": "Window: 3s | People: 3 | track1: moving, bottom-center | track2: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 25.0, "end_s": 28.0, "state": "Window: 3s | People: 3 | track1: moving, bottom-center | track2: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 26.0, "end_s": 29.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, middle-right | track2: moving, bottom-center | Objects: suitcase near track1 | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 27.0, "end_s": 30.0, "state": "Window: 3s | People: 3 | track1: moving fast, toward camera, middle-right | track2: moving, bottom-center | track3: moving, top-right | track1 close to track3 for 1.0s | Objects: suitcase near track1 | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 28.0, "end_s": 31.0, "state": "Window: 3s | People: 3 | track1: moving, middle-right | track2: moving fast, toward camera, center | track3: moving, bottom-center | track4: moving fast, right to left, bottom-center | track1 close to track2 for 0.9s | Objects: suitcase near track2 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 29.0, "end_s": 32.0, "state": "Window: 3s | People: 4 | track1: moving, middle-right | track2: moving fast, center | track3: moving fast, toward camera, center | track1 close to track3 for 0.7s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 30.0, "end_s": 33.0, "state": "Window: 3s | People: 4 | track1: moving fast, middle-right | track2: moving fast, away from camera, center | track3: moving fast, toward camera, middle-right | track1 close to track2 for 1.2s | track2 close to track3 for 0.9s | track1 close to track3 for 0.9s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 31.0, "end_s": 34.0, "state": "Window: 3s | People: 4 | track1: moving fast, left to right, center | track2: moving fast, middle-right | track3: moving, middle-right | track4: moving fast, middle-right | track1 close to track3 for 1.3s | track1 close to track2 for 1.3s | track2 close to track3 for 0.9s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 32.0, "end_s": 35.0, "state": "Window: 3s | People: 4 | track1: moving fast, toward camera, center | track2: moving fast, toward camera, middle-right | track3: moving, middle-right | track4: moving fast, away from camera, middle-right | track1 close to track3 for 1.1s | track1 close to track4 for 1.0s | track3 close to track4 for 0.6s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 33.0, "end_s": 36.0, "state": "Window: 3s | People: 4 | track1: moving fast, toward camera, middle-right | track2: moving fast, right to left, center | track3: moving fast, left to right, middle-right | track4: moving fast, toward camera, center | track2 close to track3 for 1.0s | track1 close to track4 for 0.6s | track1 close to track2 for 0.5s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 34.0, "end_s": 37.0, "state": "Window: 3s | People: 3 | track1: moving fast, toward camera, middle-right | track2: moving fast, right to left, center | track3: moving fast, toward camera, center | track1 close to track2 for 1.5s | Objects: suitcase near track3 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 35.0, "end_s": 38.0, "state": "Window: 3s | People: 3 | track1: moving fast, toward camera, middle-right | track2: moving fast, right to left, bottom-center | track1 close to track2 for 1.9s | Objects: suitcase near track2 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 36.0, "end_s": 39.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving fast, right to left, bottom-center | track1 close to track2 for 1.0s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 37.0, "end_s": 40.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, bottom-right | track2: moving, right to left, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 38.0, "end_s": 41.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-left | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 39.0, "end_s": 42.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-right | track2: moving, bottom-left | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 40.0, "end_s": 43.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 41.0, "end_s": 44.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 42.0, "end_s": 45.0, "state": "Window: 3s | People: 2 | track1: moving fast, bottom-right | track2: moving fast, left to right, bottom-center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 43.0, "end_s": 46.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 44.0, "end_s": 47.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 45.0, "end_s": 48.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 46.0, "end_s": 49.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 47.0, "end_s": 50.0, "state": "Window: 3s | People: 1 | track1: moving fast, away from camera, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 48.0, "end_s": 51.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 49.0, "end_s": 52.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 50.0, "end_s": 53.0, "state": "Window: 3s | People: 2 | track1: moving fast, toward camera, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 51.0, "end_s": 54.0, "state": "Window: 3s | People: 1 | track1: moving fast, toward camera, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 52.0, "end_s": 55.0, "state": "Window: 3s | People: 1 | track1: moving fast, toward camera, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 53.0, "end_s": 56.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 54.0, "end_s": 57.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 55.0, "end_s": 58.0, "state": "Window: 3s | People: 1 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 56.0, "end_s": 59.0, "state": "Window: 3s | People: 1 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 57.0, "end_s": 60.0, "state": "Window: 3s | People: 1 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 58.0, "end_s": 61.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 59.0, "end_s": 62.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 60.0, "end_s": 63.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 61.0, "end_s": 64.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 62.0, "end_s": 65.0, "state": "Window: 3s | People: 3 | track1: moving, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 63.0, "end_s": 66.0, "state": "Window: 3s | People: 3 | track1: moving, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 64.0, "end_s": 67.0, "state": "Window: 3s | People: 3 | track1: moving, middle-right | track2: moving fast, away from camera, center | track3: moving, bottom-center | track1 close to track2 for 0.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 65.0, "end_s": 68.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving, away from camera, center | track1 close to track2 for 1.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 66.0, "end_s": 69.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving, right to left, center | track1 close to track2 for 2.2s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 67.0, "end_s": 70.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving, center | track3: moving, center | track1 close to track2 for 1.5s | track1 close to track3 for 1.1s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 68.0, "end_s": 71.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving, center | track3: moving fast, center | track1 close to track2 for 2.1s | track1 close to track3 for 0.6s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 69.0, "end_s": 72.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, middle-right | track1 close to track2 for 3.0s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 70.0, "end_s": 73.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, middle-right | track1 close to track2 for 2.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 71.0, "end_s": 74.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, bottom-right | track1 close to track2 for 2.2s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 72.0, "end_s": 75.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, bottom-right | track1 close to track2 for 1.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 73.0, "end_s": 76.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, bottom-center | track1 close to track2 for 1.4s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 74.0, "end_s": 77.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, bottom-center | track1 close to track2 for 0.9s | Objects: backpack, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 75.0, "end_s": 78.0, "state": "Window: 3s | People: 2 | track1: moving, center | Objects: backpack, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 76.0, "end_s": 79.0, "state": "Window: 3s | People: 2 | track1: moving, center | Objects: suitcase near track1 | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 77.0, "end_s": 80.0, "state": "Window: 3s | People: 2 | Objects: suitcase, no person nearby; backpack, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 78.0, "end_s": 81.0, "state": "Window: 3s | People: 2 | track1: moving fast, left to right, center | Objects: suitcase near track1 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 79.0, "end_s": 82.0, "state": "Window: 3s | People: 3 | track1: moving fast, left to right, center | Objects: suitcase near track1 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 80.0, "end_s": 83.0, "state": "Window: 3s | People: 3 | track1: moving, away from camera, middle-right | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 81.0, "end_s": 84.0, "state": "Window: 3s | People: 3 | track1: moving, away from camera, middle-right | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 82.0, "end_s": 85.0, "state": "Window: 3s | People: 3 | track1: moving, middle-right | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 83.0, "end_s": 86.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, middle-right | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 84.0, "end_s": 87.0, "state": "Window: 3s | People: 3 | track1: moving fast, right to left, middle-right | Objects: suitcase near track1 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 85.0, "end_s": 88.0, "state": "Window: 3s | People: 1 | Objects: backpack, no person nearby; suitcase, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 86.0, "end_s": 89.0, "state": "Window: 3s | People: 1 | Objects: suitcase, no person nearby; backpack, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 87.0, "end_s": 90.0, "state": "Window: 3s | People: 1 | Objects: suitcase, no person nearby; backpack, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 88.0, "end_s": 91.0, "state": "Window: 3s | People: 1 | Objects: suitcase, no person nearby; backpack, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 89.0, "end_s": 92.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 90.0, "end_s": 93.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 91.0, "end_s": 94.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 92.0, "end_s": 95.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 93.0, "end_s": 96.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 94.0, "end_s": 97.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 95.0, "end_s": 98.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 96.0, "end_s": 99.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 97.0, "end_s": 100.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 98.0, "end_s": 101.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 99.0, "end_s": 102.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 100.0, "end_s": 103.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 101.0, "end_s": 104.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 102.0, "end_s": 105.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 103.0, "end_s": 106.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 104.0, "end_s": 107.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 105.0, "end_s": 108.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 106.0, "end_s": 109.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 107.0, "end_s": 110.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 108.0, "end_s": 111.0, "state": "Window: 3s | People: 1 | track1: moving fast, left to right, bottom-center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 109.0, "end_s": 112.0, "state": "Window: 3s | People: 1 | track1: moving fast, left to right, bottom-center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 110.0, "end_s": 113.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 111.0, "end_s": 114.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 112.0, "end_s": 115.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 113.0, "end_s": 116.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 114.0, "end_s": 117.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 115.0, "end_s": 118.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 116.0, "end_s": 119.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 117.0, "end_s": 120.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 118.0, "end_s": 121.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 119.0, "end_s": 122.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 120.0, "end_s": 123.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 121.0, "end_s": 124.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 122.0, "end_s": 125.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 123.0, "end_s": 126.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 124.0, "end_s": 127.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 125.0, "end_s": 128.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 126.0, "end_s": 129.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 127.0, "end_s": 130.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 128.0, "end_s": 131.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 129.0, "end_s": 132.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 130.0, "end_s": 133.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 131.0, "end_s": 134.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 132.0, "end_s": 135.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 133.0, "end_s": 136.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 134.0, "end_s": 137.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 135.0, "end_s": 138.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 136.0, "end_s": 139.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 137.0, "end_s": 140.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 138.0, "end_s": 141.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 139.0, "end_s": 142.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 140.0, "end_s": 143.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 141.0, "end_s": 144.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 142.0, "end_s": 145.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 143.0, "end_s": 146.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 144.0, "end_s": 147.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 145.0, "end_s": 148.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 146.0, "end_s": 149.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 147.0, "end_s": 150.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 148.0, "end_s": 151.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 149.0, "end_s": 152.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 150.0, "end_s": 153.0, "state": "Window: 3s | People: 0 | Objects: bottle, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 151.0, "end_s": 154.0, "state": "Window: 3s | People: 1 | Objects: bottle, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 152.0, "end_s": 155.0, "state": "Window: 3s | People: 1 | Objects: bottle, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 153.0, "end_s": 156.0, "state": "Window: 3s | People: 1 | Objects: bottle, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 154.0, "end_s": 157.0, "state": "Window: 3s | People: 1 | Objects: bottle, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 155.0, "end_s": 158.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 156.0, "end_s": 159.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 157.0, "end_s": 160.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 158.0, "end_s": 161.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, bottom-right | Objects: bottle near track1 | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 159.0, "end_s": 162.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | Objects: bottle near track1 | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 160.0, "end_s": 163.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 161.0, "end_s": 164.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 162.0, "end_s": 165.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 163.0, "end_s": 166.0, "state": "Window: 3s | People: 1 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 164.0, "end_s": 167.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 165.0, "end_s": 168.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 166.0, "end_s": 169.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 167.0, "end_s": 170.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 168.0, "end_s": 171.0, "state": "Window: 3s | People: 1 | track1: stationary, middle-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 169.0, "end_s": 172.0, "state": "Window: 3s | People: 1 | track1: stationary, middle-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 170.0, "end_s": 173.0, "state": "Window: 3s | People: 1 | track1: stationary, middle-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 171.0, "end_s": 174.0, "state": "Window: 3s | People: 1 | track1: stationary, middle-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 172.0, "end_s": 175.0, "state": "Window: 3s | People: 1 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 173.0, "end_s": 176.0, "state": "Window: 3s | People: 1 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 174.0, "end_s": 177.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 175.0, "end_s": 178.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 176.0, "end_s": 179.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 177.0, "end_s": 180.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 178.0, "end_s": 181.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 179.0, "end_s": 182.0, "state": "Window: 3s | People: 1 | track1: moving fast, left to right, center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 180.0, "end_s": 183.0, "state": "Window: 3s | People: 2 | track1: moving fast, left to right, center | track2: moving, bottom-center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 181.0, "end_s": 184.0, "state": "Window: 3s | People: 2 | track1: moving fast, left to right, middle-right | track2: stationary, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 182.0, "end_s": 185.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | track2: moving, left to right, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 183.0, "end_s": 186.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | track2: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 184.0, "end_s": 187.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 185.0, "end_s": 188.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 186.0, "end_s": 189.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 187.0, "end_s": 190.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 188.0, "end_s": 191.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 189.0, "end_s": 192.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 190.0, "end_s": 193.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 191.0, "end_s": 194.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | track2: moving fast, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 192.0, "end_s": 195.0, "state": "Window: 3s | People: 2 | track1: moving, right to left, middle-right | track2: stationary, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 193.0, "end_s": 196.0, "state": "Window: 3s | People: 2 | track1: moving fast, right to left, middle-right | track2: stationary, bottom-center | track1 close to track2 for 1.1s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 194.0, "end_s": 197.0, "state": "Window: 3s | People: 2 | track1: moving fast, right to left, center | track2: stationary, bottom-center | track1 close to track2 for 1.2s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 195.0, "end_s": 198.0, "state": "Window: 3s | People: 2 | track1: moving fast, right to left, center | track2: stationary, bottom-center | track1 close to track2 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 196.0, "end_s": 199.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, bottom-center | track1 close to track2 for 0.8s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 197.0, "end_s": 200.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, bottom-center | track1 close to track2 for 0.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 198.0, "end_s": 201.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-center | track2: moving, bottom-center | Objects: backpack, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 199.0, "end_s": 202.0, "state": "Window: 3s | People: 2 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 200.0, "end_s": 203.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 201.0, "end_s": 204.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 202.0, "end_s": 205.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 203.0, "end_s": 206.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 204.0, "end_s": 207.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 205.0, "end_s": 208.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 206.0, "end_s": 209.0, "state": "Window: 3s | People: 1 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 207.0, "end_s": 210.0, "state": "Window: 3s | People: 2 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 208.0, "end_s": 211.0, "state": "Window: 3s | People: 2 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 209.0, "end_s": 212.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 210.0, "end_s": 213.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | track2: moving fast, center | track1 close to track2 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 211.0, "end_s": 214.0, "state": "Window: 3s | People: 2 | track1: moving, left to right, center | track2: stationary, bottom-center | track1 close to track2 for 1.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 212.0, "end_s": 215.0, "state": "Window: 3s | People: 2 | track1: moving fast, left to right, center | track2: stationary, bottom-center | track1 close to track2 for 1.8s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 213.0, "end_s": 216.0, "state": "Window: 3s | People: 2 | track1: moving fast, left to right, center | track2: moving, bottom-center | track1 close to track2 for 1.0s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 214.0, "end_s": 217.0, "state": "Window: 3s | People: 2 | track1: moving fast, away from camera, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 215.0, "end_s": 218.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, middle-right | track2: stationary, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 216.0, "end_s": 219.0, "state": "Window: 3s | People: 2 | track1: moving, top-right | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 217.0, "end_s": 220.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 218.0, "end_s": 221.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 219.0, "end_s": 222.0, "state": "Window: 3s | People: 1 | track1: moving fast, right to left, center | Objects: backpack near track1 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 220.0, "end_s": 223.0, "state": "Window: 3s | People: 1 | track1: moving fast, right to left, center | Objects: suitcase near track1 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 221.0, "end_s": 224.0, "state": "Window: 3s | People: 1 | track1: moving, center | track2: moving fast, right to left, center | Objects: suitcase near track2 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 222.0, "end_s": 225.0, "state": "Window: 3s | People: 1 | track1: moving, center | Objects: suitcase near track1 | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 223.0, "end_s": 226.0, "state": "Window: 3s | People: 1 | Objects: suitcase, no person nearby; backpack, no person nearby | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 224.0, "end_s": 227.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: backpack, no person nearby | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 225.0, "end_s": 228.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: suitcase near track1 | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 226.0, "end_s": 229.0, "state": "Window: 3s | People: 1 | track1: stationary, center | Objects: suitcase near track1 | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 227.0, "end_s": 230.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: stationary, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 228.0, "end_s": 231.0, "state": "Window: 3s | People: 3 | track1: moving fast, left to right, center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 229.0, "end_s": 232.0, "state": "Window: 3s | People: 3 | track1: moving fast, left to right, center | track2: moving, center | track3: moving, bottom-center | track1 close to track3 for 1.1s | track1 close to track2 for 1.0s | track2 close to track3 for 0.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 230.0, "end_s": 233.0, "state": "Window: 3s | People: 3 | track1: moving fast, left to right, middle-right | track2: moving, bottom-center | track3: moving, toward camera, center | track1 close to track2 for 0.8s | track1 close to track3 for 0.7s | track2 close to track3 for 0.6s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 231.0, "end_s": 234.0, "state": "Window: 3s | People: 3 | track1: moving, left to right, middle-right | track2: moving, bottom-center | track3: moving fast, toward camera, center | track1 close to track2 for 0.7s | track2 close to track3 for 0.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 232.0, "end_s": 235.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 233.0, "end_s": 236.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 234.0, "end_s": 237.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 235.0, "end_s": 238.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 236.0, "end_s": 239.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 237.0, "end_s": 240.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 238.0, "end_s": 241.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 239.0, "end_s": 242.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 240.0, "end_s": 243.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 241.0, "end_s": 244.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 242.0, "end_s": 245.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 243.0, "end_s": 246.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 244.0, "end_s": 247.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 245.0, "end_s": 248.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 246.0, "end_s": 249.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 247.0, "end_s": 250.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 248.0, "end_s": 251.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 249.0, "end_s": 252.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 250.0, "end_s": 253.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 251.0, "end_s": 254.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 252.0, "end_s": 255.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 253.0, "end_s": 256.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 254.0, "end_s": 257.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 255.0, "end_s": 258.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 256.0, "end_s": 259.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 257.0, "end_s": 260.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 258.0, "end_s": 261.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 259.0, "end_s": 262.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 260.0, "end_s": 263.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 261.0, "end_s": 264.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 262.0, "end_s": 265.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 263.0, "end_s": 266.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 264.0, "end_s": 267.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 265.0, "end_s": 268.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 266.0, "end_s": 269.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 267.0, "end_s": 270.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 268.0, "end_s": 271.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 269.0, "end_s": 272.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 270.0, "end_s": 273.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 271.0, "end_s": 274.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 272.0, "end_s": 275.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 273.0, "end_s": 276.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 274.0, "end_s": 277.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 275.0, "end_s": 278.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 276.0, "end_s": 279.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 277.0, "end_s": 280.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 278.0, "end_s": 281.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 279.0, "end_s": 282.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 280.0, "end_s": 283.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 281.0, "end_s": 284.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 282.0, "end_s": 285.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 283.0, "end_s": 286.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 284.0, "end_s": 287.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 285.0, "end_s": 288.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 286.0, "end_s": 289.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 287.0, "end_s": 290.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 288.0, "end_s": 291.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 289.0, "end_s": 292.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 290.0, "end_s": 293.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 291.0, "end_s": 294.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 292.0, "end_s": 295.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 293.0, "end_s": 296.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 294.0, "end_s": 297.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 295.0, "end_s": 298.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 296.0, "end_s": 299.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 297.0, "end_s": 300.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 298.0, "end_s": 301.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 299.0, "end_s": 302.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 300.0, "end_s": 303.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 301.0, "end_s": 304.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 302.0, "end_s": 305.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 303.0, "end_s": 306.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 304.0, "end_s": 307.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 305.0, "end_s": 308.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 306.0, "end_s": 309.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 307.0, "end_s": 310.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 308.0, "end_s": 311.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 309.0, "end_s": 312.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 310.0, "end_s": 313.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 311.0, "end_s": 314.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 312.0, "end_s": 315.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 313.0, "end_s": 316.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 314.0, "end_s": 317.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 315.0, "end_s": 318.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 316.0, "end_s": 319.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 317.0, "end_s": 320.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 318.0, "end_s": 321.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 319.0, "end_s": 322.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 320.0, "end_s": 323.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 321.0, "end_s": 324.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 322.0, "end_s": 325.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 323.0, "end_s": 326.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 324.0, "end_s": 327.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 325.0, "end_s": 328.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 326.0, "end_s": 329.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 327.0, "end_s": 330.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 328.0, "end_s": 331.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 329.0, "end_s": 332.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 330.0, "end_s": 333.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 331.0, "end_s": 334.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 332.0, "end_s": 335.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 333.0, "end_s": 336.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 334.0, "end_s": 337.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 335.0, "end_s": 338.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 336.0, "end_s": 339.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 337.0, "end_s": 340.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 338.0, "end_s": 341.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 339.0, "end_s": 342.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 340.0, "end_s": 343.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 341.0, "end_s": 344.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 342.0, "end_s": 345.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 343.0, "end_s": 346.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 344.0, "end_s": 347.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 345.0, "end_s": 348.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 346.0, "end_s": 349.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 347.0, "end_s": 350.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 348.0, "end_s": 351.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 349.0, "end_s": 352.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 350.0, "end_s": 353.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 351.0, "end_s": 354.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 352.0, "end_s": 355.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 353.0, "end_s": 356.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 354.0, "end_s": 357.0, "state": "Window: 3s | People: 2 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 355.0, "end_s": 358.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 356.0, "end_s": 359.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 357.0, "end_s": 360.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 358.0, "end_s": 361.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 359.0, "end_s": 362.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 360.0, "end_s": 363.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 361.0, "end_s": 364.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 362.0, "end_s": 365.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 363.0, "end_s": 366.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 364.0, "end_s": 367.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 365.0, "end_s": 368.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 366.0, "end_s": 369.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 367.0, "end_s": 370.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 368.0, "end_s": 371.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 369.0, "end_s": 372.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 370.0, "end_s": 373.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 371.0, "end_s": 374.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 372.0, "end_s": 375.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 373.0, "end_s": 376.0, "state": "Window: 3s | People: 1 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 374.0, "end_s": 377.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 375.0, "end_s": 378.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 376.0, "end_s": 379.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 377.0, "end_s": 380.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 378.0, "end_s": 381.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 379.0, "end_s": 382.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 380.0, "end_s": 383.0, "state": "Window: 3s | People: 2 | track1: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 381.0, "end_s": 384.0, "state": "Window: 3s | People: 2 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 382.0, "end_s": 385.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 383.0, "end_s": 386.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 384.0, "end_s": 387.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 385.0, "end_s": 388.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 386.0, "end_s": 389.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 387.0, "end_s": 390.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 388.0, "end_s": 391.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 389.0, "end_s": 392.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 390.0, "end_s": 393.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 391.0, "end_s": 394.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 392.0, "end_s": 395.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 393.0, "end_s": 396.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 394.0, "end_s": 397.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 395.0, "end_s": 398.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 396.0, "end_s": 399.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 397.0, "end_s": 400.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 398.0, "end_s": 401.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 399.0, "end_s": 402.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 400.0, "end_s": 403.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 401.0, "end_s": 404.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 402.0, "end_s": 405.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 403.0, "end_s": 406.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 404.0, "end_s": 407.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 405.0, "end_s": 408.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 406.0, "end_s": 409.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 407.0, "end_s": 410.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 408.0, "end_s": 411.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 409.0, "end_s": 412.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 410.0, "end_s": 413.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 411.0, "end_s": 414.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 412.0, "end_s": 415.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 413.0, "end_s": 416.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 414.0, "end_s": 417.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 415.0, "end_s": 418.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 416.0, "end_s": 419.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 417.0, "end_s": 420.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 418.0, "end_s": 421.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 419.0, "end_s": 422.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 420.0, "end_s": 423.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 421.0, "end_s": 424.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 422.0, "end_s": 425.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 423.0, "end_s": 426.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 424.0, "end_s": 427.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 425.0, "end_s": 428.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 426.0, "end_s": 429.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 427.0, "end_s": 430.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 428.0, "end_s": 431.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 429.0, "end_s": 432.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 430.0, "end_s": 433.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 431.0, "end_s": 434.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 432.0, "end_s": 435.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 433.0, "end_s": 436.0, "state": "Window: 3s | People: 0 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 434.0, "end_s": 437.0, "state": "Window: 3s | People: 1 | track1: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 435.0, "end_s": 438.0, "state": "Window: 3s | People: 1 | track1: moving fast, away from camera, bottom-center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 436.0, "end_s": 439.0, "state": "Window: 3s | People: 1 | track1: moving fast, away from camera, center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 437.0, "end_s": 440.0, "state": "Window: 3s | People: 1 | track1: moving fast, away from camera, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 438.0, "end_s": 441.0, "state": "Window: 3s | People: 1 | track1: moving, away from camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 439.0, "end_s": 442.0, "state": "Window: 3s | People: 1 | track1: moving, away from camera, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 440.0, "end_s": 443.0, "state": "Window: 3s | People: 1 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 441.0, "end_s": 444.0, "state": "Window: 3s | People: 1 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 442.0, "end_s": 445.0, "state": "Window: 3s | People: 1 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 443.0, "end_s": 446.0, "state": "Window: 3s | People: 1 | track1: moving, toward camera, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 444.0, "end_s": 447.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 445.0, "end_s": 448.0, "state": "Window: 3s | People: 3 | track1: moving fast, toward camera, middle-right | track2: moving fast, middle-right | track3: moving fast, top-right | track1 close to track2 for 0.7s | track1 close to track3 for 0.7s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 446.0, "end_s": 449.0, "state": "Window: 3s | People: 3 | track1: moving fast, right to left, center | track2: moving, middle-right | track3: moving fast, toward camera, middle-right | track4: moving fast, top-right | track1 close to track2 for 0.9s | track1 close to track3 for 0.9s | track1 close to track4 for 0.7s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 447.0, "end_s": 450.0, "state": "Window: 3s | People: 4 | track1: moving, toward camera, center | track2: moving, toward camera, middle-right | track3: moving, center | track4: moving, center | track5: moving, middle-right | track1 close to track2 for 1.7s | track1 close to track3 for 1.1s | track1 close to track5 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 448.0, "end_s": 451.0, "state": "Window: 3s | People: 4 | track1: moving, toward camera, middle-right | track2: moving, center | track3: moving, center | track4: moving, center | track1 close to track2 for 1.9s | track1 close to track3 for 1.5s | track1 close to track4 for 1.2s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 449.0, "end_s": 452.0, "state": "Window: 3s | People: 4 | track1: moving, toward camera, bottom-right | track2: moving, center | track3: moving, center | track4: moving, center | track1 close to track3 for 1.5s | track1 close to track4 for 1.5s | track1 close to track2 for 1.3s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 450.0, "end_s": 453.0, "state": "Window: 3s | People: 4 | track1: moving, bottom-center | track2: moving, center | track3: moving, center | track4: moving, center | track1 close to track2 for 1.5s | track1 close to track3 for 1.2s | track2 close to track3 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 451.0, "end_s": 454.0, "state": "Window: 3s | People: 3 | track1: moving, left to right, center | track2: moving, bottom-center | track3: moving, center | track1 close to track2 for 1.6s | track1 close to track3 for 0.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 452.0, "end_s": 455.0, "state": "Window: 3s | People: 3 | track1: moving fast, away from camera, center | track2: moving, bottom-center | track1 close to track2 for 1.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 453.0, "end_s": 456.0, "state": "Window: 3s | People: 2 | track1: moving fast, away from camera, middle-right | track2: moving, bottom-center | track1 close to track2 for 1.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 454.0, "end_s": 457.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, middle-right | track2: moving, bottom-center | track1 close to track2 for 1.2s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 455.0, "end_s": 458.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: moving, bottom-center | track1 close to track2 for 0.8s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 456.0, "end_s": 459.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 457.0, "end_s": 460.0, "state": "Window: 3s | People: 1 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 458.0, "end_s": 461.0, "state": "Window: 3s | People: 1 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 459.0, "end_s": 462.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 460.0, "end_s": 463.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 461.0, "end_s": 464.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: moving, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 462.0, "end_s": 465.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 463.0, "end_s": 466.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: stationary, bottom-center | Objects: bottle, no person nearby | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 464.0, "end_s": 467.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 465.0, "end_s": 468.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 466.0, "end_s": 469.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 467.0, "end_s": 470.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 468.0, "end_s": 471.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | Objects: suitcase, no person nearby | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 469.0, "end_s": 472.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: stationary, bottom-center | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 470.0, "end_s": 473.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 471.0, "end_s": 474.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | Objects: suitcase, no person nearby | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 472.0, "end_s": 475.0, "state": "Window: 3s | People: 1 | track1: stationary, top-right | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 473.0, "end_s": 476.0, "state": "Window: 3s | People: 2 | track1: stationary, top-right | track2: moving fast, bottom-center | Objects: suitcase near track2 | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 474.0, "end_s": 477.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | track2: stationary, top-right | track1 close to track2 for 0.5s | Objects: suitcase near track1 | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 475.0, "end_s": 478.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | track2: stationary, top-right | track1 close to track2 for 1.2s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 476.0, "end_s": 479.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, center | track2: moving, top-right | track1 close to track2 for 2.1s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 477.0, "end_s": 480.0, "state": "Window: 3s | People: 2 | track1: moving, away from camera, middle-right | track2: moving, away from camera, top-right | track1 close to track2 for 2.2s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 478.0, "end_s": 481.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving, top-right | track1 close to track2 for 1.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 479.0, "end_s": 482.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving fast, middle-right | track3: moving, top-right | track1 close to track2 for 1.1s | track1 close to track3 for 0.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 480.0, "end_s": 483.0, "state": "Window: 3s | People: 2 | track1: moving fast, toward camera, center | track2: moving, top-right | track1 close to track2 for 1.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 481.0, "end_s": 484.0, "state": "Window: 3s | People: 2 | track1: moving fast, right to left, center | track2: moving, middle-right | track1 close to track2 for 1.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 482.0, "end_s": 485.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: stationary, top-right | track1 close to track2 for 1.8s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 483.0, "end_s": 486.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: stationary, top-right | track1 close to track2 for 2.2s | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 484.0, "end_s": 487.0, "state": "Window: 3s | People: 2 | track1: stationary, center | track2: stationary, top-right | track1 close to track2 for 2.7s | Objects: none | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 485.0, "end_s": 488.0, "state": "Window: 3s | People: 3 | track1: moving, left to right, center | track2: stationary, top-right | track1 close to track2 for 2.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 486.0, "end_s": 489.0, "state": "Window: 3s | People: 3 | track1: moving, away from camera, center | track2: moving, top-right | track1 close to track2 for 1.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 487.0, "end_s": 490.0, "state": "Window: 3s | People: 3 | track1: moving, away from camera, middle-right | track2: moving fast, toward camera, middle-right | track3: moving, top-right | track4: moving fast, toward camera, middle-right | track1 close to track2 for 1.0s | track1 close to track3 for 0.9s | track1 close to track4 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 488.0, "end_s": 491.0, "state": "Window: 3s | People: 3 | track1: moving, away from camera, middle-right | track2: moving fast, toward camera, middle-right | track3: moving fast, toward camera, middle-right | track1 close to track2 for 1.7s | track1 close to track3 for 1.0s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 489.0, "end_s": 492.0, "state": "Window: 3s | People: 3 | track1: moving, away from camera, middle-right | track2: moving fast, toward camera, middle-right | track3: moving fast, toward camera, middle-right | track1 close to track2 for 2.0s | track1 close to track3 for 0.6s | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 490.0, "end_s": 493.0, "state": "Window: 3s | People: 3 | track1: moving, left to right, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 491.0, "end_s": 494.0, "state": "Window: 3s | People: 3 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 492.0, "end_s": 495.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 493.0, "end_s": 496.0, "state": "Window: 3s | People: 1 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 494.0, "end_s": 497.0, "state": "Window: 3s | People: 1 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 495.0, "end_s": 498.0, "state": "Window: 3s | People: 1 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 496.0, "end_s": 499.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 497.0, "end_s": 500.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 498.0, "end_s": 501.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: stationary, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 499.0, "end_s": 502.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: stationary, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 500.0, "end_s": 503.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: stationary, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 501.0, "end_s": 504.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 502.0, "end_s": 505.0, "state": "Window: 3s | People: 2 | track1: moving fast, toward camera, middle-right | track2: moving, right to left, bottom-center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 503.0, "end_s": 506.0, "state": "Window: 3s | People: 2 | track1: moving fast, right to left, bottom-center | track2: moving, center | track3: moving fast, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 504.0, "end_s": 507.0, "state": "Window: 3s | People: 1 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 505.0, "end_s": 508.0, "state": "Window: 3s | People: 1 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 506.0, "end_s": 509.0, "state": "Window: 3s | People: 1 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 507.0, "end_s": 510.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 508.0, "end_s": 511.0, "state": "Window: 3s | People: 1 | track1: moving fast, away from camera, center | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 509.0, "end_s": 512.0, "state": "Window: 3s | People: 1 | track1: moving fast, left to right, center | Objects: suitcase near track1 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 510.0, "end_s": 513.0, "state": "Window: 3s | People: 1 | track1: moving fast, left to right, center | Objects: suitcase near track1 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 511.0, "end_s": 514.0, "state": "Window: 3s | People: 2 | track1: moving fast, left to right, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 512.0, "end_s": 515.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 513.0, "end_s": 516.0, "state": "Window: 3s | People: 2 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 514.0, "end_s": 517.0, "state": "Window: 3s | People: 1 | Objects: none | Motion: none"}
+{"video": "Abuse004_x264.mp4", "start_s": 515.0, "end_s": 518.0, "state": "Window: 3s | People: 2 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 516.0, "end_s": 519.0, "state": "Window: 3s | People: 2 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 517.0, "end_s": 520.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 518.0, "end_s": 521.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 519.0, "end_s": 522.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 520.0, "end_s": 523.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 521.0, "end_s": 524.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 522.0, "end_s": 525.0, "state": "Window: 3s | People: 2 | track1: moving, top-right | track2: stationary, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 523.0, "end_s": 526.0, "state": "Window: 3s | People: 2 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 524.0, "end_s": 527.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, top-right | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 525.0, "end_s": 528.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving, bottom-center | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 526.0, "end_s": 529.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving, bottom-center | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 527.0, "end_s": 530.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 528.0, "end_s": 531.0, "state": "Window: 3s | People: 2 | track1: moving fast, away from camera, middle-right | track2: moving fast, away from camera, middle-right | Objects: suitcase near track1 | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 529.0, "end_s": 532.0, "state": "Window: 3s | People: 2 | track1: moving fast, away from camera, middle-right | track2: moving fast, away from camera, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 530.0, "end_s": 533.0, "state": "Window: 3s | People: 2 | track1: moving fast, away from camera, middle-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 531.0, "end_s": 534.0, "state": "Window: 3s | People: 3 | track1: moving, away from camera, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 532.0, "end_s": 535.0, "state": "Window: 3s | People: 3 | track1: moving, top-right | track2: stationary, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 533.0, "end_s": 536.0, "state": "Window: 3s | People: 3 | track1: moving, top-right | track2: stationary, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 534.0, "end_s": 537.0, "state": "Window: 3s | People: 2 | track1: moving, top-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 535.0, "end_s": 538.0, "state": "Window: 3s | People: 2 | track1: moving fast, top-right | Objects: none | Motion: high"}
+{"video": "Abuse004_x264.mp4", "start_s": 536.0, "end_s": 539.0, "state": "Window: 3s | People: 2 | track1: moving, middle-right | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 537.0, "end_s": 540.0, "state": "Window: 3s | People: 2 | track1: moving, toward camera, middle-right | track2: moving, middle-right | track1 close to track2 for 1.4s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 538.0, "end_s": 541.0, "state": "Window: 3s | People: 3 | track1: moving, middle-right | track2: moving, middle-right | track1 close to track2 for 2.3s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 539.0, "end_s": 542.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, middle-right | track1 close to track2 for 2.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 540.0, "end_s": 543.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, center | track2: moving, middle-right | track1 close to track2 for 2.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 541.0, "end_s": 544.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, center | track2: moving, middle-right | track1 close to track2 for 2.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 542.0, "end_s": 545.0, "state": "Window: 3s | People: 3 | track1: moving fast, right to left, center | track2: moving, middle-right | track1 close to track2 for 3.0s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 543.0, "end_s": 546.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, middle-right | track2: moving fast, right to left, center | track1 close to track2 for 3.0s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 544.0, "end_s": 547.0, "state": "Window: 3s | People: 3 | track1: moving, toward camera, middle-right | track2: moving, right to left, center | track1 close to track2 for 3.0s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 545.0, "end_s": 548.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, toward camera, center | track1 close to track2 for 2.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 546.0, "end_s": 549.0, "state": "Window: 3s | People: 2 | track1: moving fast, right to left, center | track2: moving, center | track1 close to track2 for 1.7s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 547.0, "end_s": 550.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: moving, center | track1 close to track2 for 1.2s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 548.0, "end_s": 551.0, "state": "Window: 3s | People: 2 | track1: moving, center | track2: stationary, middle-left | track1 close to track2 for 1.3s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 549.0, "end_s": 552.0, "state": "Window: 3s | People: 2 | track1: moving, middle-left | track2: moving, center | track1 close to track2 for 1.5s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 550.0, "end_s": 553.0, "state": "Window: 3s | People: 2 | track1: moving, middle-left | track2: moving, center | track1 close to track2 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 551.0, "end_s": 554.0, "state": "Window: 3s | People: 3 | track1: moving, middle-left | track2: stationary, bottom-center | track1 close to track2 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 552.0, "end_s": 555.0, "state": "Window: 3s | People: 3 | track1: moving, middle-left | track2: stationary, bottom-center | track3: moving, center | track1 close to track2 for 1.3s | track1 close to track3 for 1.0s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 553.0, "end_s": 556.0, "state": "Window: 3s | People: 3 | track1: moving, middle-left | track2: stationary, bottom-center | track3: moving, center | track1 close to track2 for 1.2s | track1 close to track3 for 1.1s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 554.0, "end_s": 557.0, "state": "Window: 3s | People: 3 | track1: moving, middle-left | track2: moving, bottom-center | track3: moving, toward camera, center | track1 close to track2 for 1.1s | track1 close to track3 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse004_x264.mp4", "start_s": 555.0, "end_s": 558.0, "state": "Window: 3s | People: 3 | track1: stationary, middle-left | track2: stationary, bottom-center | track3: stationary, center | track1 close to track2 for 1.6s | track2 close to track3 for 1.3s | track1 close to track3 for 1.3s | Objects: backpack near track1 | Motion: low"}
+{"video": "Abuse004_x264.mp4", "start_s": 556.0, "end_s": 559.0, "state": "Window: 3s | People: 3 | track1: stationary, middle-left | track2: stationary, bottom-center | track3: stationary, center | track1 close to track2 for 2.6s | track2 close to track3 for 1.8s | track1 close to track3 for 1.8s | Objects: backpack near track1 | Motion: low"}
+{"video": "Abuse005_x264.mp4", "start_s": 0.0, "end_s": 3.0, "state": "Window: 3s | People: 3 | track1: moving, middle-left | track2: stationary, bottom-center | track3: moving, center | track1 close to track2 for 0.7s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 1.0, "end_s": 4.0, "state": "Window: 3s | People: 3 | track1: moving, left to right, middle-left | track2: moving, center | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 2.0, "end_s": 5.0, "state": "Window: 3s | People: 3 | track1: moving, left to right, middle-left | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 3.0, "end_s": 6.0, "state": "Window: 3s | People: 2 | track1: moving, left to right, center | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 4.0, "end_s": 7.0, "state": "Window: 3s | People: 2 | track1: moving, center | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 5.0, "end_s": 8.0, "state": "Window: 3s | People: 2 | track1: stationary, center | Objects: none | Motion: low"}
+{"video": "Abuse005_x264.mp4", "start_s": 6.0, "end_s": 9.0, "state": "Window: 3s | People: 4 | track1: stationary, center | track2: stationary, center | track1 close to track2 for 0.7s | Objects: suitcase, no person nearby | Motion: low"}
+{"video": "Abuse005_x264.mp4", "start_s": 7.0, "end_s": 10.0, "state": "Window: 3s | People: 4 | track1: stationary, center | track2: moving, center | track3: moving, center | track1 close to track2 for 1.6s | track1 close to track3 for 1.0s | Objects: suitcase, no person nearby | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 8.0, "end_s": 11.0, "state": "Window: 3s | People: 4 | track1: stationary, center | track2: moving, center | track3: moving, center | track1 close to track2 for 2.4s | track1 close to track3 for 2.0s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 9.0, "end_s": 12.0, "state": "Window: 3s | People: 3 | track1: stationary, center | track2: moving, center | track3: stationary, center | track1 close to track2 for 2.9s | track1 close to track3 for 2.7s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 10.0, "end_s": 13.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: stationary, center | track3: moving, center | track1 close to track3 for 2.9s | track1 close to track2 for 2.5s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 11.0, "end_s": 14.0, "state": "Window: 3s | People: 3 | track1: stationary, center | track2: moving, center | track3: moving, center | track2 close to track3 for 1.9s | track1 close to track2 for 1.5s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 12.0, "end_s": 15.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, center | track3: moving, center | track4: moving, center | track1 close to track4 for 0.9s | track1 close to track3 for 0.9s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 13.0, "end_s": 16.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, center | track3: moving, center | track1 close to track2 for 1.7s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 14.0, "end_s": 17.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, center | track3: stationary, center | track1 close to track2 for 2.4s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 15.0, "end_s": 18.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: stationary, center | track3: moving, center | track1 close to track3 for 1.8s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 16.0, "end_s": 19.0, "state": "Window: 3s | People: 3 | track1: stationary, center | track2: moving, center | track3: moving, center | track2 close to track3 for 1.0s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 17.0, "end_s": 20.0, "state": "Window: 3s | People: 3 | track1: stationary, center | track2: moving, center | track3: stationary, center | track4: moving, center | track1 close to track3 for 0.6s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 18.0, "end_s": 21.0, "state": "Window: 3s | People: 4 | track1: stationary, center | track2: stationary, center | track3: moving, center | track4: moving, center | track1 close to track2 for 1.4s | track2 close to track3 for 0.5s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 19.0, "end_s": 22.0, "state": "Window: 3s | People: 5 | track1: stationary, center | track2: stationary, center | track3: stationary, center | track4: stationary, center | track5: moving, center | track1 close to track2 for 2.1s | track2 close to track3 for 0.9s | track1 close to track4 for 0.7s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 20.0, "end_s": 23.0, "state": "Window: 3s | People: 5 | track1: stationary, center | track2: stationary, center | track3: stationary, center | track4: stationary, center | track1 close to track2 for 1.9s | track1 close to track3 for 0.7s | track2 close to track4 for 0.7s | Objects: none | Motion: low"}
+{"video": "Abuse005_x264.mp4", "start_s": 21.0, "end_s": 24.0, "state": "Window: 3s | People: 5 | track1: stationary, center | track2: stationary, center | track3: moving, center | track1 close to track2 for 1.1s | Objects: none | Motion: low"}
+{"video": "Abuse005_x264.mp4", "start_s": 22.0, "end_s": 25.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving fast, right to left, middle-right | track3: stationary, center | track4: moving fast, left to right, center | track1 close to track2 for 0.6s | Objects: none | Motion: high"}
+{"video": "Abuse005_x264.mp4", "start_s": 23.0, "end_s": 26.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving fast, center | track3: moving fast, right to left, middle-right | track1 close to track3 for 0.7s | track1 close to track2 for 0.7s | Objects: none | Motion: high"}
+{"video": "Abuse005_x264.mp4", "start_s": 24.0, "end_s": 27.0, "state": "Window: 3s | People: 3 | track1: moving fast, right to left, center | track2: stationary, center | track3: moving, center | track4: moving fast, right to left, middle-right | track1 close to track3 for 1.3s | track2 close to track4 for 0.7s | track1 close to track2 for 0.6s | Objects: none | Motion: high"}
+{"video": "Abuse005_x264.mp4", "start_s": 25.0, "end_s": 28.0, "state": "Window: 3s | People: 3 | track1: moving fast, right to left, center | track2: moving, center | track1 close to track2 for 2.3s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 26.0, "end_s": 29.0, "state": "Window: 3s | People: 2 | track1: moving, middle-left | track2: moving, center | track1 close to track2 for 3.0s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 27.0, "end_s": 30.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, middle-left | track1 close to track2 for 2.6s | Objects: none | Motion: medium"}
+{"video": "Abuse005_x264.mp4", "start_s": 28.0, "end_s": 31.0, "state": "Window: 3s | People: 3 | track1: moving, center | track2: moving, middle-left | track1 close to track2 for 2.5s | Objects: none | Motion: medium"}
