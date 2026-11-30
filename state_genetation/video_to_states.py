@@ -4,8 +4,14 @@ video_to_states.py
 Run YOLO + a tracker over video(s), cut them into time windows, and write one
 text "state" per window (the string you will feed to Laya).
 
-Install:   pip install ultralytics opencv-python numpy
-Usage:     python video_to_states.py clip.mp4 --out states.jsonl
+Install:   1. PyTorch for your GPU (same code runs on all of them, --device cuda:0 for both GPUs):
+              NVIDIA:  the CUDA pip command from https://pytorch.org/get-started/locally/
+              AMD RX 9070 (Windows, ROCm), one line:
+                       pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ "torch[device-gfx1201]==2.15.0+rocm10.2.0" "torchvision[device-gfx1201]==0.29.2+rocm10.2.0"
+                       (other AMD cards: swap gfx1201 for your card's gfx id, see rocm.docs.amd.com)
+              CPU only: pip install torch torchvision
+           2. pip install ultralytics opencv-python numpy
+Usage:    python video_to_states.py clip.mp4 --out states.jsonl
            # only the annotated event intervals (+ context), using labels.csv:
            python video_to_states.py videos_dir/ --segments labels.csv --window 3 --stride 1
            python video_to_states.py videos_dir/ --window 4 --stride 2 --camera entrance_2
@@ -15,10 +21,16 @@ the thresholds below). Training and inference must use the exact same format.
 """
 import argparse
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+
+# AMD (ROCm) only, ignored on NVIDIA/CPU. Must be set before torch loads: by default MIOpen re-benchmarks
+# conv kernels on every run, which made the RX 9070 slower than the CPU. FAST uses its lookup table instead.
+os.environ.setdefault("MIOPEN_FIND_MODE", "FAST")
+os.environ.setdefault("MIOPEN_LOG_LEVEL", "1")  # hide MIOpen's harmless metadata warnings
 
 # ---- Tunable constants (freeze these before generating training data) -------
 OBJECT_CLASSES = {"backpack", "handbag", "suitcase", "bottle", "knife",
@@ -36,6 +48,18 @@ def dev_kwargs(args):
     """Pass --device to Ultralytics only when the user set it (otherwise it auto-selects the GPU if available)."""
     dev = getattr(args, "device", None)
     return {"device": dev} if dev else {}
+
+
+def backend_info():
+    """'NVIDIA CUDA 12.8 (RTX 4070)', 'AMD ROCm 7.2 (AMD Radeon RX 9070)' or 'CPU only'."""
+    try:
+        import torch
+    except ImportError:
+        return "torch not installed"
+    if not torch.cuda.is_available():
+        return "CPU only"
+    vendor = f"AMD ROCm {torch.version.hip}" if torch.version.hip else f"NVIDIA CUDA {torch.version.cuda}"
+    return f"{vendor} ({torch.cuda.get_device_name(0)})"
 
 
 # ---------------------------------------------------------------------------

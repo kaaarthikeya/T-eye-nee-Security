@@ -54,16 +54,13 @@ def main():
     ap.add_argument("--model", default="yolo11n.pt")
     ap.add_argument("--conf", type=float, default=0.3)
     ap.add_argument("--vid-stride", type=int, default=2, help="process every Nth frame")
-    ap.add_argument("--device", default=None, help="cuda:0, cpu, mps ... (default: auto, uses the GPU if available)")
+    ap.add_argument("--device", default=None,
+                    help="cuda:0 (NVIDIA or AMD GPU), cpu, mps ... (default: auto, uses the GPU if available)")
     a = ap.parse_args()
 
     args = Namespace(model=a.model, tracker="bytetrack.yaml", conf=a.conf, imgsz=640, vid_stride=a.vid_stride,
                      device=a.device)
-    try:
-        import torch
-        print(f"Device: {a.device or 'auto'} | CUDA available: {torch.cuda.is_available()}")
-    except ImportError:
-        pass
+    print(f"Device: {a.device or 'auto'} | Backend: {v.backend_info()}")
     by_stem = {p.stem: p for p in v.find_videos(a.videos)}  # 'Abuse001_x264' -> path
 
     rows = list(csv.DictReader(open(a.csv, newline="", encoding="utf-8")))
