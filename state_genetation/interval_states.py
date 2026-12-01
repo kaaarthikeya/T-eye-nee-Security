@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--vid-stride", type=int, default=2, help="process every Nth frame")
     ap.add_argument("--device", default=None,
                     help="cuda:0 (NVIDIA or AMD GPU), cpu, mps ... (default: auto, uses the GPU if available)")
+    ap.add_argument("--resume", action="store_true",
+                    help="append to --out and skip intervals it already has states for (after a crash)")
     a = ap.parse_args()
 
     args = Namespace(model=a.model, tracker="bytetrack.yaml", conf=a.conf, imgsz=640, vid_stride=a.vid_stride,
@@ -64,10 +66,17 @@ def main():
     by_stem = {p.stem: p for p in v.find_videos(a.videos)}  # 'Abuse001_x264' -> path
 
     rows = list(csv.DictReader(open(a.csv, newline="", encoding="utf-8")))
+    # An interval's first window starts exactly at its start_s, and states are flushed per interval
+    done = set()
+    resume = a.resume and Path(a.out).exists() and Path(a.out).stat().st_size > 0
+    if resume:
+        done = {(r["video"], float(r["start_s"])) for r in csv.DictReader(open(a.out, newline="", encoding="utf-8"))}
+        print(f"Resuming {a.out}: {len(done)} states already there")
     total, missing = 0, 0
-    with open(a.out, "w", newline="", encoding="utf-8") as fout:
+    with open(a.out, "a" if resume else "w", newline="", encoding="utf-8") as fout:
         w = csv.writer(fout)
-        w.writerow(["video", "label", "start_s", "end_s", "state"])
+        if not resume:
+            w.writerow(["video", "label", "start_s", "end_s", "state"])
         for i, r in enumerate(rows, 1):
             name = r["video"].strip()
             if not r.get("start_s") or not r.get("end_s"):
@@ -78,6 +87,8 @@ def main():
                 missing += 1
                 continue
             s, e = float(r["start_s"]), float(r["end_s"])
+            if (path.name, round(s, 2)) in done:
+                continue
             t0 = time.time()
             frames, fps = v.collect_range(path, args, s, e)
             n = 0
