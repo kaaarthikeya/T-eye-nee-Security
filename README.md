@@ -5,16 +5,16 @@ text description, and [Laya](https://huggingface.co/convaiinnovations/laya) (a n
 ModernBERT decision model) answers typed yes/no questions about it in one forward pass, all on an
 **Arduino UNO Q** (4-core ARM64, 3.6 GB RAM, no GPU).
 
-**Current status (2026-11-30):**
+**Current status (2026-12-01):**
 
 - **Live pipeline (2026-11-22):** the full camera → YOLO → Laya pipeline runs live on the UNO Q. The
   UCA fine-tuned model is 2.1× faster than the default (7.8 s vs 16.5 s per decision), but neither
   model is accurate enough yet. See [`live_bench/RESULTS.md`](live_bench/RESULTS.md).
-- **Training data (2026-11-29 – 30):** to train Laya on the kind of text the camera produces, UCF-Crime
-  videos are being turned into YOLO + tracker text states (one per 3 s window). All 13 anomaly classes are done
-  (**84,332 states** from 944 videos). The 430 normal training videos (~110k states) are running overnight
-  on 2026-11-30. The team labels each state crime / not crime itself, because UCF-Crime's class is per video,
-  not per window. See [`state_genetation/README.md`](state_genetation/README.md).
+- **Training data (2026-11-29 – 12-01):** to train Laya on the kind of text the camera produces, UCF-Crime
+  videos have been turned into YOLO + tracker text states (one per 3 s window): **195,623 states**, 84,332 from the
+  13 anomaly classes (944 videos) and 111,291 from 430 normal training videos. The team labels each state itself,
+  because UCF-Crime's class is per video, not per window. Draft labels from the source class are in
+  `state_genetation/cleaned_data.csv` (`label.py`). See [`state_genetation/README.md`](state_genetation/README.md).
 - **Next:** label the states, fine-tune Laya on them (proposed format in
   [`label_format.json`](label_format.json)), then re-run the live benchmark. Open items are in [`TODO.md`](TODO.md).
 

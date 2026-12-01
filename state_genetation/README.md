@@ -11,18 +11,18 @@ Window: 3s | People: 3 | track1: stationary, top-left | track2: moving, top-left
 The serializer (`build_state()` and the constants at the top of `video_to_states.py`) is **frozen**:
 every CSV below was made with the same code and settings, and inference must use it too.
 
-## Status (2026-11-30)
+## Status (2026-12-01)
 
 | Output | Videos | Video processed | States | Status |
 |---|---:|---:|---:|---|
 | `states_Anomaly-Videos-Part-4.csv` | 199 | 6.9 h | 23,343 | done 2026-11-29 |
 | `states_Anomaly-Videos-Part-1-3.csv` | 745 | 18.5 h | 60,989 | done 2026-11-30 (4 h 20 m, 1 process) |
-| `states_Training-Normal-Videos-Part-1.csv` | 430 | 31.3 h (of 45.1 h) | ~110k expected | **running overnight** 2026-11-30, 3 processes, ~5 h |
+| `states_Training-Normal-Videos-Part-1.csv` | 430 | 31.3 h (of 45.1 h) | 111,291 | done 2026-12-01 (4 h 12 m, 3 then 2 processes) |
 | `states_Shoplifting_Stealing_Vandalism.csv` | 1 | | 14 | small sample for trying things out |
 
-All 13 UCF-Crime anomaly classes are done: **84,332 anomaly states**. While the normal run is going,
-its states sit in `states_Training-Normal-Videos-Part-1_part{1,2,3}.csv` (one per process,
-committed every 10 min). They are merged into one CSV when the run ends.
+**195,623 states in total**: 84,332 from the 13 UCF-Crime anomaly classes and 111,291 from the
+normal training videos. `cleaned_data.csv` holds the anomaly states with draft labels from
+`label.py`. The normal states have not been through `label.py` yet.
 
 ### States per class
 
@@ -42,7 +42,7 @@ committed every 10 min). They are merged into one CSV when the run ends.
 | stealing | 11,044 | 100 | 254 | 194 min | 173 / 28 / 53 |
 | vandalism | 3,581 | 49 | 84 | 63 min | 47 / 14 / 23 |
 | **anomaly total** | **84,332** | **944** | **2,940** | **25.3 h** | |
-| normal_videos | ~110k (running) | 430 | 675 chunks | 31.3 h | all train |
+| normal | 111,291 | 430 | 675 chunks | 31.3 h | all train |
 
 Roughly 1 state per second of video (3 s window, 1 s stride). The split column comes from UCA
 and is per caption interval, so one video can have intervals in several splits.
@@ -80,9 +80,10 @@ The two halves of the data are cut up differently, because only the anomaly vide
   the same fixed camera, a backstage staging hall at a marching-band event. Processed whole they would
   be a third of all normal states (~53k from one scene). They are kept as **six 5-min chunks each**,
   spread across the video. This keeps the busy-but-normal content (crowds, people close together,
-  carrying equipment), which is useful as hard negatives, at ~2% of the normal states.
+  carrying equipment), which is useful as hard negatives, at 3,576 states (3.2% of the normal states).
 - 411 of the 430 videos are in UCF-Crime's train split, and the other 19 are not in `labels.csv`.
-  The label column comes out as `normal_videos` (from the file name).
+  The label column is `normal`. `interval_states.py` writes `normal_videos` (from the file name),
+  so it was renamed afterwards to match `labels.csv` and `label.py`.
 - Only `Training-Normal-Videos-Part-1` is downloaded. The remaining UCF-Crime normal videos (Part 2
   and the test/val normals) have not been processed.
 
@@ -94,6 +95,9 @@ The two halves of the data are cut up differently, because only the anomaly vide
   `People: 0 | Objects: car, no person nearby | Motion: none` (7.3%). 22% of anomaly states have no
   people. A text state cannot separate classes that look the same, so expect these to be labeled
   "not crime" and consider de-duplicating before training.
+- **The normal states are even emptier.** 30% have no people, only 50,217 of 111,291 strings are
+  distinct, and **48% of normal states have exact text that also appears in an anomaly CSV**. Most of these
+  are empty scenes: `People: 0 | Objects: none | Motion: none` is 13.8% of the normal states.
 - `People: N` is the most people in any single frame, but a person only gets a `trackN` line if
   tracked for at least 0.5 s. So `People: 1 | ... | Motion: none` (3.8%) means someone was detected but never
   tracked long enough.
@@ -136,9 +140,16 @@ processes on different shards of the interval CSV scales well**:
 | 3 | 6.4× | |
 | 4 | 7.5×, but free RAM dropped to ~250 MB | |
 
-Measured on a 2 min clip of a 320×240 normal video. The normal run uses 3 processes, split by
-duration into equal shards, under a watchdog. The watchdog restarts a crashed or stalled process
-with `--resume`, commits the part CSVs every 10 min, keeps Windows awake, and merges the parts at the end.
+Measured on a 2 min clip of a 320×240 normal video, so process startup is included. On long runs
+it is faster: in the normal run, 2 processes did 22.7 h of video in 3 h 27 m (6.6×).
+
+The normal run used a watchdog over processes that each had a duration-balanced shard of the
+chunk list. The watchdog restarted a crashed or stalled process with `--resume`, committed the
+per-process part CSVs every 10 min, kept Windows awake, and merged the parts at the end. It started with 3
+processes. After 45 min, Claude Code stopped it when the PC ran low on RAM, because the run was a
+background job of the Claude Code session. It was resumed with 2 processes as a separate Windows
+process, and no states were lost or duplicated. **For long runs, launch the job outside Claude Code
+and leave ~2 GB of RAM free per process.**
 
 ## Files
 
@@ -149,5 +160,7 @@ with `--resume`, commits the part CSVs every 10 min, keeps Windows awake, and me
 | `labels.csv` | UCA caption intervals for all of UCF-Crime (3,850 rows: 2,940 anomaly intervals + 910 normal videos without times) |
 | `labels_*.csv` | Per-run inputs: `labels.csv` filtered by class, and the normal-video chunk list |
 | `labels1.csv` | Two-row test input |
+| `label.py` | First-pass Laya labels (`is_emergency`, `is_expected_activity`, `requires_employee_intervention`) from the source class. Drafts, not verified |
+| `cleaned_data.csv` | The 84,332 anomaly states with the `label.py` draft labels and split |
 | `states_*.csv` | Outputs, see the status table |
 | `yolo11n.pt` | Detector weights |
