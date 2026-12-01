@@ -21,3 +21,6 @@ pin_training/laya-export-tools/
 # live_bench: local run log and camera framing checks (results/ is tracked)
 live_bench/run.log
 live_bench/framing/
+
+# actual videos
+*.mp4
