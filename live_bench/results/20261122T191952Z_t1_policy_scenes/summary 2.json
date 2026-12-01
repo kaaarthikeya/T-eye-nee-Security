@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "ticks": 20,
+  "duration_s": 1626.7,
+  "tick_period_s": {
+    "n": 19,
+    "mean": 85.6,
+    "p50": 86.5,
+    "p95": 86.5,
+    "min": 78.4,
+    "max": 86.5
+  },
+  "capture_ms": {
+    "n": 20,
+    "mean": 66.0,
+    "p50": 65.7,
+    "p95": 80.2,
+    "min": 51.1,
+    "max": 80.8
+  },
+  "yolo_ms": {
+    "n": 20,
+    "mean": 480.5,
+    "p50": 478.2,
+    "p95": 512.8,
+    "min": 454.2,
+    "max": 535.3
+  },
+  "people_seen": {
+    "0": 20
+  },
+  "states_seen": {
+    "The room is empty.": 2,
+    "The room is empty. No one has been in the room for 3 minutes.": 1,
+    "The room is empty. No one has been in the room for 4 minutes.": 1,
+    "The room is empty. No one has been in the room for 5 minutes.": 1,
+    "The room is empty. No one has been in the room for 7 minutes.": 1,
+    "The room is empty. No one has been in the room for 8 minutes.": 1,
+    "The room is empty. No one has been in the room for 10 minutes.": 1,
+    "The room is empty. No one has been in the room for 11 minutes.": 1,
+    "The room is empty. No one has been in the room for 13 minutes.": 1,
+    "The room is empty. No one has been in the room for 14 minutes.": 1,
+    "The room is empty. No one has been in the room for 16 minutes.": 1,
+    "The room is empty. No one has been in the room for 17 minutes.": 1,
+    "The room is empty. No one has been in the room for 18 minutes.": 1,
+    "The room is empty. No one has been in the room for 20 minutes.": 1,
+    "The room is empty. No one has been in the room for 21 minutes.": 1,
+    "The room is empty. No one has been in the room for 23 minutes.": 1,
+    "The room is empty. No one has been in the room for 24 minutes.": 1,
+    "The room is empty. No one has been in the room for 26 minutes.": 1,
+    "The room is empty. No one has been in the room for 27 minutes.": 1
+  },
+  "temp_c": {
+    "start": 42.8,
+    "max": 43.1,
+    "end": 42.8
+  },
+  "peak_rss_mb": 1827.1,
+  "models": {
+    "default": {
+      "laya_ms": {
+        "n": 20,
+        "mean": 57886.7,
+        "p50": 58376.4,
+        "p95": 58391.5,
+        "min": 53513.8,
+        "max": 58394.2
+      },
+      "end_to_end_ms": {
+        "n": 20,
+        "mean": 58433.2,
+        "p50": 58909.3,
+        "p95": 58935.6,
+        "min": 54066.7,
+        "max": 58946.9
+      },
+      "positive_rate": {
+        "is_emergency": 0.3,
+        "is_expected_activity": 0.0,
+        "requires_employee_intervention": 0.85
+      }
+    },
+    "uca_int8": {
+      "laya_ms": {
+        "n": 20,
+        "mean": 27201.5,
+        "p50": 27518.9,
+        "p95": 27527.4,
+        "min": 24333.0,
+        "max": 27533.9
+      },
+      "end_to_end_ms": {
+        "n": 20,
+        "mean": 27748.0,
+        "p50": 28052.7,
+        "p95": 28080.3,
+        "min": 24885.9,
+        "max": 28103.6
+      },
+      "positive_rate": {
+        "is_emergency": 0.0,
+        "is_expected_activity": 0.3,
+        "requires_employee_intervention": 0.7
+      }
+    }
+  },
+  "comparison": {
+    "laya_p50_ratio": "default/uca_int8",
+    "laya_p50_speedup": 2.121,
+    "by_question": {
+      "is_emergency": {
+        "decision_agreement": 0.7,
+        "mean_abs_prob_diff": 0.495
+      },
+      "is_expected_activity": {
+        "decision_agreement": 0.7,
+        "mean_abs_prob_diff": 0.163
+      },
+      "requires_employee_intervention": {
+        "decision_agreement": 0.85,
+        "mean_abs_prob_diff": 0.238
+      }
+    }
+  },
+  "scenes": {
+    "scoring": "scene ticks 2+ (tick 1 straddles the scene change)",
+    "overall": {
+      "ticks": 19,
+      "detection_ok_rate": 1.0,
+      "models": {
+        "default": {
+          "accuracy": 0.263,
+          "accuracy_given_detection_ok": 0.263,
+          "by_question": {
+            "is_emergency": 0.684,
+            "is_expected_activity": 0.0,
+            "requires_employee_intervention": 0.105
+          },
+          "laya_ms_p50": 58376.5
+        },
+        "uca_int8": {
+          "accuracy": 0.526,
+          "accuracy_given_detection_ok": 0.526,
+          "by_question": {
+            "is_emergency": 1.0,
+            "is_expected_activity": 0.316,
+            "requires_employee_intervention": 0.263
+          },
+          "laya_ms_p50": 27519.1
+        }
+      }
+    },
+    "by_scene": {
+      "empty_long": {
+        "ticks": 19,
+        "detection_ok_rate": 1.0,
+        "models": {
+          "default": {
+            "accuracy": 0.263,
+            "accuracy_given_detection_ok": 0.263,
+            "by_question": {
+              "is_emergency": 0.684,
+              "is_expected_activity": 0.0,
+              "requires_employee_intervention": 0.105
+            },
+            "laya_ms_p50": 58376.5
+          },
+          "uca_int8": {
+            "accuracy": 0.526,
+            "accuracy_given_detection_ok": 0.526,
+            "by_question": {
+              "is_emergency": 1.0,
+              "is_expected_activity": 0.316,
+              "requires_employee_intervention": 0.263
+            },
+            "laya_ms_p50": 27519.1
+          }
+        }
+      }
+    }
+  }
+}
