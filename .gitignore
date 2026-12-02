@@ -24,3 +24,6 @@ live_bench/framing/
 
 # actual videos
 *.mp4
+
+# big data file
+state_genetation/all_data.jsonl
