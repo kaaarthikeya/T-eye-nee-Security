@@ -27,3 +27,6 @@ live_bench/framing/
 
 # big data file
 state_genetation/all_data.jsonl
+
+# train_tracker.py run folders: base model, checkpoints, predictions
+state_genetation/runs/

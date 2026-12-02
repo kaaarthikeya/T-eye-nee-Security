@@ -1,0 +1,22 @@
+{
+  "note": "Written from the first prepare (RX 9070, 2026-12-02). train_tracker.py prepare checks its output against this on any machine.",
+  "input_sha256": "6317f29edb6414b74d5d268a9a3f45f2dbe424a66317ba2fef4cd376b5687ee0",
+  "files_sha256": {
+    "train.jsonl": "6904a33c91151264e785dc085f67b8ef03cc068f282eea533cdec35505338386",
+    "val.jsonl": "ab9916fc7e7372e8a7cd676a675adaebfb85cf010c59799e37ea6df2f91501e9",
+    "test.jsonl": "ef2f5ca4084b630cb80d0b0c966d71c1245025241250762aca2a97e62da00527",
+    "questions.json": "3a77f7b8de9cd4e00544c6e5eff7f50f253707899b324d81106c585b6ada7c4f",
+    "board_sample.jsonl": "e756e69759b828ba0eef75af4de7aa8705e02106ed29127627b4f13f0563db96"
+  },
+  "base": {
+    "repo": "convaiinnovations/laya",
+    "commit": "f2a2644799bd06e89079b984c1a91fc23f0cb96e",
+    "files_sha256": {
+      "encoder/config.json": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+      "model.safetensors": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+      "rl_agent_config.json": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd",
+      "tokenizer/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "tokenizer/tokenizer_config.json": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12"
+    }
+  }
+}
