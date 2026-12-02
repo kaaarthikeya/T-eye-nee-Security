@@ -13,6 +13,8 @@ every CSV below was made with the same code and settings, and inference must use
 
 ## Status (2026-12-01)
 
+Outputs are in `model_training_data/states/`.
+
 | Output | Videos | Video processed | States | Status |
 |---|---:|---:|---:|---|
 | `states_Anomaly-Videos-Part-4.csv` | 199 | 6.9 h | 23,343 | done 2026-11-29 |
@@ -21,7 +23,7 @@ every CSV below was made with the same code and settings, and inference must use
 | `states_Shoplifting_Stealing_Vandalism.csv` | 1 | | 14 | small sample for trying things out |
 
 **195,623 states in total**: 84,332 from the 13 UCF-Crime anomaly classes and 111,291 from the
-normal training videos. `cleaned_data.csv` holds the anomaly states with draft labels from
+normal training videos. `model_training_data/labeled/cleaned_data.csv` holds the anomaly states with draft labels from
 `label.py`. The normal states have not been through `label.py` yet.
 
 ### States per class
@@ -102,8 +104,21 @@ The two halves of the data are cut up differently, because only the anomaly vide
   tracked for at least 0.5 s. So `People: 1 | ... | Motion: none` (3.8%) means someone was detected but never
   tracked long enough.
 - Tracker IDs (`track1`, `track2`, ...) are renumbered per window: longest-present first.
-- `label_format.json` (repo root) is the proposed training format for Laya on these states
+- [`docs/label_format.json`](../docs/label_format.json) is the proposed training format for Laya on these states
   (incident type, severity, needs_alert).
+
+## Training Laya on the states (2026-12-02)
+
+`train_tracker.py` implements [`trainingPlanFinal.md`](model_training_data/trainingPlanFinal.md): `prepare` (dedupe, 80/10/10
+split, pinned base model), `pilot` (one small fit, save/reload, timings), `run` (LR × epoch sweep, final fit on
+train + val, test scoring, handoff folder) with a deadline. Input is `model_training_data/labeled/all_data.zip` →
+`all_data.jsonl` (the labeled states). `tracker_pin.json` lets `prepare` on another machine check it rebuilds the same split
+and base model byte for byte.
+
+The local run is in `runs/tracker-dec02/` (gitignored). The delivered FP32 checkpoint is
+`runs/tracker-dec02/final/checkpoint/` and the results are in `runs/tracker-dec02/handoff/REPORT.md`:
+test mean macro-F1 0.9996 vs 0.2833 for base Laya and 0.9455 for the lookup rule. Board deployment and
+team handoff: [`docs/tracker_model_handoff.md`](../docs/tracker_model_handoff.md).
 
 ## Settings (same for every CSV)
 
@@ -117,11 +132,13 @@ The two halves of the data are cut up differently, because only the anomaly vide
 ## Running it
 
 Install PyTorch for your GPU (see the top of `video_to_states.py`), then `pip install ultralytics opencv-python numpy`.
-Videos go in `videos/` (gitignored, about 60 GB in total). Example from the normal run, one process per shard:
+Videos go in `videos/` (gitignored, about 60 GB in total). Run from `state_genetation/` (the default
+`--model yolo11n.pt` is found there). Example from the normal run, one process per shard:
 
 ```sh
-python interval_states.py labels_normal_part1_chunks.csv videos/Training-Normal-Videos-Part-1 \
-    --out states_Training-Normal-Videos-Part-1.csv --device cuda:0 --resume
+python interval_states.py model_training_data/intervals/labels_normal_part1_chunks.csv \
+    videos/Training-Normal-Videos-Part-1 \
+    --out model_training_data/states/states_Training-Normal-Videos-Part-1.csv --device cuda:0 --resume
 ```
 
 - `--device cuda:0` works on NVIDIA and on AMD (ROCm) GPUs. On AMD, `video_to_states.py` sets
@@ -153,14 +170,28 @@ and leave ~2 GB of RAM free per process.**
 
 ## Files
 
-| File | What it is |
+```
+state_genetation/
+├── video_to_states.py      YOLO + tracking (collect, collect_range) and the frozen serializer build_state()
+├── interval_states.py      main script: interval CSV → states CSV (used for every output above)
+├── label.py                draft Laya labels from the source class (not verified)
+├── train_tracker.py        Laya training driver: prepare, pilot, run
+├── tracker_pin.json        expected hashes of the prepared split and base model, checked by prepare
+├── yolo11n.pt              detector weights
+├── model_training_data/
+│   ├── trainingPlanFinal.md   the training plan train_tracker.py implements
+│   ├── intervals/          inputs to interval_states.py
+│   ├── states/             outputs of interval_states.py, one CSV per download chunk
+│   └── labeled/            labeled states for training
+├── runs/                   training run folders (gitignored)
+└── videos/                 UCF-Crime videos, ~60 GB (gitignored)
+```
+
+| File (under `model_training_data/`) | What it is |
 |---|---|
-| `video_to_states.py` | YOLO + tracking (`collect`, `collect_range`) and the frozen serializer `build_state()`. Can also run on its own over whole videos (writes JSONL) |
-| `interval_states.py` | Main script: CSV of `video, start_s, end_s` intervals → states CSV. Used for every output above |
-| `labels.csv` | UCA caption intervals for all of UCF-Crime (3,850 rows: 2,940 anomaly intervals + 910 normal videos without times) |
-| `labels_*.csv` | Per-run inputs: `labels.csv` filtered by class, and the normal-video chunk list |
-| `labels1.csv` | Two-row test input |
-| `label.py` | First-pass Laya labels (`is_emergency`, `is_expected_activity`, `requires_employee_intervention`) from the source class. Drafts, not verified |
-| `cleaned_data.csv` | The 84,332 anomaly states with the `label.py` draft labels and split |
-| `states_*.csv` | Outputs, see the status table |
-| `yolo11n.pt` | Detector weights |
+| `intervals/labels.csv` | UCA caption intervals for all of UCF-Crime (3,850 rows: 2,940 anomaly intervals + 910 normal videos without times) |
+| `intervals/labels_*.csv` | Per-run inputs: `labels.csv` filtered by class, and the normal-video chunk list |
+| `intervals/labels1.csv` | Two-row test input |
+| `states/states_*.csv` | Outputs, see the status table |
+| `labeled/cleaned_data.csv` | The 84,332 anomaly states with the `label.py` draft labels and split |
+| `labeled/all_data.zip` | The labeled states used for training. Unzips to `all_data.jsonl` (gitignored, SHA-256 in `trainingPlanFinal.md`); `train_tracker.py` unzips it itself if needed |

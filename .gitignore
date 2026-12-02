@@ -26,7 +26,23 @@ live_bench/framing/
 *.mp4
 
 # big data file
-state_genetation/all_data.jsonl
+state_genetation/model_training_data/labeled/all_data.jsonl
 
 # train_tracker.py run folders: base model, checkpoints, predictions
 state_genetation/runs/
+
+# UCF-Crime videos (~60 GB), local only
+state_genetation/videos/
+
+# LaTeX build files (paper/main.pdf and the sources stay tracked)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
+# Claude Code local settings
+.claude/

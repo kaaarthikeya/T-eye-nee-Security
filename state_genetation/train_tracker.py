@@ -1,4 +1,4 @@
-"""Tracker-state training driver for Laya (implements trainingPlanFinal.md).
+"""Tracker-state training driver for Laya (implements model_training_data/trainingPlanFinal.md).
 
 Modes (run from the repo root):
 
@@ -37,8 +37,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-DEFAULT_DATA = HERE / "all_data.jsonl"
-DEFAULT_ZIP = HERE / "all_data.zip"
+DATA_DIR = HERE / "model_training_data" / "labeled"
+DEFAULT_DATA = DATA_DIR / "all_data.jsonl"
+DEFAULT_ZIP = DATA_DIR / "all_data.zip"
 INPUT_SHA256 = "6317f29edb6414b74d5d268a9a3f45f2dbe424a66317ba2fef4cd376b5687ee0"
 META = REPO / "live_bench/results/20261122T191952Z_t1_policy_scenes/meta.json"
 BASE_REPO = "convaiinnovations/laya"
@@ -526,7 +527,7 @@ def ensure_input(data_path):
         import zipfile
         print("extracting", DEFAULT_ZIP, flush=True)
         with zipfile.ZipFile(DEFAULT_ZIP) as z:
-            z.extract("all_data.jsonl", HERE)
+            z.extract("all_data.jsonl", DATA_DIR)
     digest = sha256_file(data_path)
     if digest != INPUT_SHA256:
         raise SystemExit("Input hash differs from the planned dataset: %s" % digest)
@@ -729,7 +730,7 @@ def cmd_prepare(args):
     if not budget["ok"]:
         raise SystemExit("tokenizer budget check failed: %s" % json.dumps(budget, indent=2))
 
-    manifest = {"plan": "trainingPlanFinal.md", "input": {"path": str(data_path), "sha256": digest,
+    manifest = {"plan": "model_training_data/trainingPlanFinal.md", "input": {"path": str(data_path), "sha256": digest,
                                                          "source_rows": len(source)},
                 "distinct_states": len(by_text), "longest_state_chars": max_chars, "counts": counts,
                 "shared_states_between_splits": shared, "split_rule": "Random(0); triples sorted; texts sorted then "
@@ -744,7 +745,10 @@ def cmd_prepare(args):
     if mpath.exists():
         old = load_json(mpath)
         for key in ("input", "counts", "files_sha256", "board_sample"):
-            if canon(old[key]) != canon(manifest[key]):
+            a, b = old[key], manifest[key]
+            if key == "input":  # where the file lives may change (e.g. after a folder move); its hash may not
+                a, b = {k: v for k, v in a.items() if k != "path"}, {k: v for k, v in b.items() if k != "path"}
+            if canon(a) != canon(b):
                 raise SystemExit("prepare output differs from the frozen manifest (%s); "
                                  "use a new run directory for a data revision" % key)
         if canon(old["base"]) != canon(manifest["base"]):

@@ -1,20 +1,24 @@
-****# Final training plan for Laya on tracker states
+# Final training plan for Laya on tracker states
+
+> **Status 2026-12-02:** done. `state_genetation/train_tracker.py` implements this plan, and the run finished
+> in `state_genetation/runs/tracker-dec02/` (not `pin_training/runs/`, as written below). Results:
+> `handoff/REPORT.md` in that folder. Next steps: [`docs/tracker_model_handoff.md`](../../docs/tracker_model_handoff.md).
 
 **Finish line for Thursday, December 3:** hand the team a reloadable, unquantized FP32 checkpoint, its predictions and three baselines on the same 8,590 test states, and 30 fixed states for replay on the UNO Q. The experiment measures agreement with the recorded labels. Overlapping windows from the same video can cross the split.
 
-This uses 3a’s globally deduplicated 80/10/10 split, six-run tuning grid, and length-spaced board sample. From 3b it keeps the input hashes, tokenizer check, measured scoring budget, restart checks, and deterministic tie-breaks. [Plan 3a](plan3a.md) · [Plan 3b](plan3b.md)
+This uses 3a’s globally deduplicated 80/10/10 split, six-run tuning grid, and length-spaced board sample. From 3b it keeps the input hashes, tokenizer check, measured scoring budget, restart checks, and deterministic tie-breaks. (Plans 3a and 3b are not in the repo.)
 
 ## Wednesday morning checklist
 
 ### 1. Get the tracker runner onto the PC
 
-- [ ] **First task if starting from this checkout:** build the tracker-state driver. The existing `pin_training/project.py` expects the older UCA caption files and its own splits. Use its prediction loop as a reference. The tracker runner and its commands below are the implementation target. [Existing trainer](pin_training/project.py)
-- [ ] If handing this step to a coding assistant, give it this instruction: **“Implement `state_genetation/train_tracker.py` against `trainingPlanFinal.md`. Provide `prepare`, `pilot`, and `run` modes with the arguments shown below. Verify preparation on the archive, FP32 save/reload in the pilot, and resume behavior. Leave the full GPU run for me to start.”** Make the driver available in the RX 9070 checkout before step 3.
+- [ ] **First task if starting from this checkout:** build the tracker-state driver. The existing `pin_training/project.py` expects the older UCA caption files and its own splits. Use its prediction loop as a reference. The tracker runner and its commands below are the implementation target. [Existing trainer](../../pin_training/project.py)
+- [ ] If handing this step to a coding assistant, give it this instruction: **“Implement `state_genetation/train_tracker.py` against `state_genetation/model_training_data/trainingPlanFinal.md`. Provide `prepare`, `pilot`, and `run` modes with the arguments shown below. Verify preparation on the archive, FP32 save/reload in the pilot, and resume behavior. Leave the full GPU run for me to start.”** Make the driver available in the RX 9070 checkout before step 3.
 - [ ] Confirm the actual Thursday handoff time. While setup runs, ask pinghuang999 for the script or rule that produced the three labels. Training can proceed with the archived answers while that question is open.
 
 ### 2. Open a standalone PowerShell on the RX 9070
 
-- [ ] Open the repo root, activate the Python environment used for state generation, plug the PC in and disable sleep while plugged in. Run these commands in that shell. If the repo changes came through Git, update with `git pull --ff-only` first. [PC operating notes](state_genetation/README.md)
+- [ ] Open the repo root, activate the Python environment used for state generation, plug the PC in and disable sleep while plugged in. Run these commands in that shell. If the repo changes came through Git, update with `git pull --ff-only` first. [PC operating notes](../../state_genetation/README.md)
 
 ```powershell
 python -c "import sys, torch; print(sys.executable, torch.__version__, torch.version.hip); assert torch.cuda.is_available() and torch.version.hip"
@@ -28,17 +32,17 @@ Get-PSDrive -PSProvider FileSystem
 - [ ] Extract the input once. The SHA-256 below is for the unpacked JSONL.
 
 ```powershell
-$data = 'state_genetation/all_data.jsonl'
-if (!(Test-Path $data)) { Expand-Archive 'state_genetation/all_data.zip' 'state_genetation' }
+$data = 'state_genetation/model_training_data/labeled/all_data.jsonl'
+if (!(Test-Path $data)) { Expand-Archive 'state_genetation/model_training_data/labeled/all_data.zip' 'state_genetation/model_training_data/labeled' }
 if ((Get-FileHash $data).Hash -ne '6317f29edb6414b74d5d268a9a3f45f2dbe424a66317ba2fef4cd376b5687ee0') { throw 'Input hash differs from the planned dataset' }
 $driver = 'state_genetation/train_tracker.py'
-$run = 'pin_training/runs/tracker-dec02'
+$run = 'state_genetation/runs/tracker-dec02'
 ```
 
 ### 3. Prepare and freeze the inputs
 
 - [ ] Once the driver exists, run `python $driver prepare --run-dir $run`. Save the exact Hugging Face commit for `convaiinnovations/laya`, its weights’ SHA-256, the tokenizer/config, package versions and input hashes. Reuse that local snapshot for the base comparison and each fresh fit. [English checkpoint](https://huggingface.co/convaiinnovations/laya)
-- [ ] Read the original `state` string and the three top-level booleans. Reject conflicting labels for identical text. Write one Laya JSONL row per distinct text with the plain string in `state`, the complete board definitions in `questions`, and the three booleans in `expected`. The keys are `is_emergency`, `is_expected_activity` and `requires_employee_intervention`. Copy only the `questions` object from the metadata, including its criteria. Keep the state free of the policy prefix. [Board questions](live_bench/results/20261122T191952Z_t1_policy_scenes/meta.json)
+- [ ] Read the original `state` string and the three top-level booleans. Reject conflicting labels for identical text. Write one Laya JSONL row per distinct text with the plain string in `state`, the complete board definitions in `questions`, and the three booleans in `expected`. The keys are `is_emergency`, `is_expected_activity` and `requires_employee_intervention`. Copy only the `questions` object from the metadata, including its criteria. Keep the state free of the policy prefix. [Board questions](../../live_bench/results/20261122T191952Z_t1_policy_scenes/meta.json)
 - [ ] Reproduce 3a’s split exactly. Group by the three booleans in the order above. Use one Python `random.Random(0)` throughout. Visit triples in sorted order, sort the distinct strings in each group, then shuffle each group. For a group of size `n`, cut at `round(0.8*n)` and `round(0.9*n)`. Save `train.jsonl`, `val.jsonl`, `test.jsonl` and their hashes. Use stable state IDs (e.g. SHA-256 of the original UTF-8 text) across all outputs.
 
 | Check before spending GPU time | Train | Validation | Test |
@@ -77,6 +81,6 @@ python -u $driver run --run-dir $run --deadline $deadline
 - [ ] Save predictions by state ID and question. Report both classes’ precision, recall and F1, per-question macro-F1, balanced accuracy, accuracy, and TP/FP/TN/FN. Lead with mean macro-F1 and its change versus base and lookup, emergency misses out of **424**, and false alarms out of **8,166** emergency-negative texts. Report a worse score if that is the result.
 - [ ] Repeat those summaries from the saved predictions on test states with no near-copy. Mask integers and decimals with `re.sub(r"\d+(?:\.\d+)?", "#", state)`. Against the frozen train split, about 29% of test states match a training pattern, including 24 of 424 emergencies. Also compute the subset against **all states actually used to fit or calibrate the delivered model**, including validation states in a final refit. Use that same subset for every comparator and print its actual denominator. Explain that a random split of overlapping tracker windows gives limited evidence about new recordings.
 - [ ] **Hand over one run folder:** reloadable checkpoint and verified dtype, tokenizer/config/questions, base revision and hashes, split files, actual sample IDs/settings, pilot timings, validation leaderboard, paired test predictions/metrics, and `board_sample.jsonl` with its 90 FP32 reference answers and probabilities.
-- [ ] **Team follow-up:** score each compressed ONNX export on the PC CPU on the frozen test set. If CPU time forces sampling, freeze the same seed-0 subset for all variants and score the FP32 reference on those IDs too. On the UNO Q, replay the 30 saved tracker strings using the same questions and order. With fixed threads and warmup, record model hash, load time, RAM and median seconds per three-question state. Compare all 90 decisions with **that exact export’s PC answers** and report the mismatch count. The existing quantizer targets an older UCA checkpoint. Point the export and verification steps at the delivered artifact. [Export code](pin_training/quantize_encoder.py) · [Prior board timings](live_bench/RESULTS.md)
+- [ ] **Team follow-up:** score each compressed ONNX export on the PC CPU on the frozen test set. If CPU time forces sampling, freeze the same seed-0 subset for all variants and score the FP32 reference on those IDs too. On the UNO Q, replay the 30 saved tracker strings using the same questions and order. With fixed threads and warmup, record model hash, load time, RAM and median seconds per three-question state. Compare all 90 decisions with **that exact export’s PC answers** and report the mismatch count. The existing quantizer targets an older UCA checkpoint. Point the export and verification steps at the delivered artifact. [Export code](../../pin_training/quantize_encoder.py) · [Prior board timings](../../live_bench/RESULTS.md)
 
-Tell the team the current live camera bench describes an empty room or a person lying still in prose. Its emergency scenario and inputs differ from the tracker strings used here. The replay measures board cost on matched inputs. Live-camera incident detection needs its own evaluation. [Live input formatter](live_bench/live_bench.py)
+Tell the team the current live camera bench describes an empty room or a person lying still in prose. Its emergency scenario and inputs differ from the tracker strings used here. The replay measures board cost on matched inputs. Live-camera incident detection needs its own evaluation. [Live input formatter](../../live_bench/live_bench.py)

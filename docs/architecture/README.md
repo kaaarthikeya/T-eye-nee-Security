@@ -27,21 +27,21 @@ flowchart TD
 Laya is the bottleneck: 8–17 s per decision vs ~0.5 s for YOLO. Peak RAM with both Laya models
 loaded is 1.8 GB of 3.6 GB.
 
-## Method A design: text state → Laya (`1.png`, prototype in `method_a/`)
+## Method A design: text state → Laya (`1.png`, prototype in `prototypes/method_a/`)
 
 ![Method A](1.png)
 
 What the deployed pipeline has **not** built yet from this design: tracking (ByteTrack) and dwell
 time per person, other object classes (vehicles, bags), zones, the optional captioner on keyframes,
-temporal smoothing of answers, and alert rules / logging UI. The prototype in `method_a/test3.py`
+temporal smoothing of answers, and alert rules / logging UI. The prototype in `prototypes/method_a/test3.py`
 has tracking, zones and smoothing, but uses `ultralytics` + PyTorch on a GPU.
 
-## Method B design: visual tokens into Laya (`2.png`, prototype in `method_b/`)
+## Method B design: visual tokens into Laya (`2.png`, prototype in `prototypes/method_b/`)
 
 ![Method B](2.png)
 
 Frames go through a frozen SigLIP encoder and a resampler (32 tokens per frame), and are spliced
-into Laya's token stream next to the text state. `method_b/test4.py` shows that the injection is
+into Laya's token stream next to the text state. `prototypes/method_b/test4.py` shows that the injection is
 exact and gradients flow. `test5.py` builds the full prefix. It has not been trained, and it has
 not been run on the board (SigLIP adds a second large model on a 3.6 GB device).
 
