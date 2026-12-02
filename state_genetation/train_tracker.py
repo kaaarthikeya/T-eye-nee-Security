@@ -507,6 +507,17 @@ def verify_fp32(ckpt):
 
 # ---------------------------------------------------------------------------- prepare
 
+def portable_hashes(data_dir, hashes):
+    """File hashes that agree across operating systems.
+
+    JSONL files are written with "
+" everywhere, so their bytes are compared. JSON files are
+    written in text mode (CRLF on Windows), so they are compared by canonical content.
+    """
+    return {k: sha256_text(canon(load_json(Path(data_dir) / k))) if k.endswith(".json") else v
+            for k, v in hashes.items()}
+
+
 def ensure_input(data_path):
     data_path = Path(data_path)
     if not data_path.exists():
@@ -697,10 +708,11 @@ def cmd_prepare(args):
 
     if TEAM_PIN.exists():
         team = load_json(TEAM_PIN)
-        if hashes != team["files_sha256"]:
+        portable = portable_hashes(data_dir, hashes)
+        if portable != team["files_sha256"]:
             raise SystemExit("prepared files differ from %s: %s" % (TEAM_PIN.name, sorted(
-                k for k in set(hashes) | set(team["files_sha256"]) if hashes.get(k) != team["files_sha256"].get(k))))
-        print("prepared files match %s byte for byte" % TEAM_PIN.name, flush=True)
+                k for k in set(portable) | set(team["files_sha256"]) if portable.get(k) != team["files_sha256"].get(k))))
+        print("prepared files match %s (JSONL byte for byte, JSON by content)" % TEAM_PIN.name, flush=True)
     base, pin = pin_base(run_dir)
 
     from laya.train import TrainConfig, dry_run

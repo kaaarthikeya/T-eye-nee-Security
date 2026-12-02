@@ -1,11 +1,11 @@
 {
-  "note": "Written from the first prepare (RX 9070, 2026-12-02). train_tracker.py prepare checks its output against this on any machine.",
+  "note": "Written from the first prepare (RX 9070, 2026-12-02). train_tracker.py prepare checks its output against this on any machine. JSON files are hashed by canonical content (sorted keys, compact), JSONL by bytes.",
   "input_sha256": "6317f29edb6414b74d5d268a9a3f45f2dbe424a66317ba2fef4cd376b5687ee0",
   "files_sha256": {
     "train.jsonl": "6904a33c91151264e785dc085f67b8ef03cc068f282eea533cdec35505338386",
     "val.jsonl": "ab9916fc7e7372e8a7cd676a675adaebfb85cf010c59799e37ea6df2f91501e9",
     "test.jsonl": "ef2f5ca4084b630cb80d0b0c966d71c1245025241250762aca2a97e62da00527",
-    "questions.json": "3a77f7b8de9cd4e00544c6e5eff7f50f253707899b324d81106c585b6ada7c4f",
+    "questions.json": "a48f9c0591c17339e88f06491a3e87236f4060d781a899dab8623bbdecaa618e",
     "board_sample.jsonl": "e756e69759b828ba0eef75af4de7aa8705e02106ed29127627b4f13f0563db96"
   },
   "base": {
