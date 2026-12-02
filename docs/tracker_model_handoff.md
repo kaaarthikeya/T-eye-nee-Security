@@ -3,32 +3,56 @@
 Written 2026-12-02. Covers the model trained by `state_genetation/train_tracker.py` (plan in
 [`trainingPlanFinal.md`](../state_genetation/model_training_data/trainingPlanFinal.md)).
 
+## Where to get it
+
+The trained run comes in two zips. Both unpack to the same `tracker-dec02/` folder, so unzip them
+into the same place. Every path below is relative to that `tracker-dec02/` folder.
+
+| Zip | Where | Size | Contents |
+|---|---|---:|---|
+| `tracker-dec02_handoff.zip` | in git: [`state_genetation/tracker_handoff/`](../state_genetation/tracker_handoff/) | 10 MB | `handoff/` (report, test predictions of all models, board sample + 90 FP32 reference answers, manifest with hashes), `data/` (frozen train/val/test splits, board sample, questions), `base_pin.json`, `manifest.json`, `final/final.json`, `final/checkpoint_fit_spec.json`, and `final/checkpoint/` **without** the weights (config, tokenizer, questions, train report) |
+| `tracker-dec02_checkpoint.zip` | **not in git** (too big): `<shared link — fill in>` | 1.69 GB | `final/checkpoint/` with `model.safetensors` |
+
+Check the weights after unzipping:
+
+```sh
+sha256sum tracker-dec02/final/checkpoint/model.safetensors
+# 44f48325fa1564450735123a3e7d1f8ac848c57458f12f98d3896053cc8aa58d
+```
+
+Not shipped, because it can be rebuilt or is not needed: `base/` (re-downloaded from Hugging Face at
+the pinned commit), `pilot/` and `sweep/` (intermediate checkpoints, 3.3 GB), `final/fit_train.jsonl`.
+
+To retrain from scratch instead, nothing outside git is needed: `train_tracker.py prepare` unzips
+`model_training_data/labeled/all_data.zip`, downloads the base model at the commit in
+`tracker_pin.json`, and checks that it rebuilds the same split and base byte for byte. See
+[`state_genetation/README.md`](../state_genetation/README.md).
+
 ## The model in one table
 
 | | |
 |---|---|
-| Run folder (PC, gitignored) | `state_genetation/runs/tracker-dec02/` |
 | Delivered checkpoint | `final/checkpoint/` (named in `handoff/locked_candidate.json`) |
 | What it is | Laya (ModernBERT-large encoder + 2-layer head, ~421M weights), full fine-tune, **FP32** |
 | Training | final fit on train + val (77,315 distinct states), encoder lr 2.5e-5, 2 epochs, `soft-ce` |
 | Weights | `model.safetensors`, 1.69 GB, SHA-256 `44f48325fa1564450735123a3e7d1f8ac848c57458f12f98d3896053cc8aa58d`, all 206 float tensors F32 |
 | Base | `convaiinnovations/laya` at commit `f2a2644799bd06e89079b984c1a91fc23f0cb96e` |
 | Test result | mean macro-F1 **0.9996** on 8,590 held-out states (base 0.2833, lookup rule 0.9455), 0/424 emergencies missed, 1/8,166 false alarm. Full tables: `handoff/REPORT.md` |
-| Speed on the RX 9070 (FP32, PyTorch) | ~42 three-question states/s |
+| Measured speed (AMD RX 9070, FP32, PyTorch) | ~42 three-question states/s |
 
-Know these before you use it:
+Know these before using it:
 
 1. **Input format.** The model was trained on tracker strings from `build_state()` in
    `state_genetation/video_to_states.py`, e.g.
    `Window: 3s | People: 1 | track1: moving, top-left | Objects: none | Motion: low`, with **no site-policy
    prefix**. The live bench on the board currently writes a prose sentence (`describe()` in
-   `live_bench/live_bench.py`) and adds a policy prefix. Feed it prose and the scores mean nothing.
+   `live_bench/live_bench.py`) and adds a policy prefix. Fed prose, the scores mean nothing.
 2. **What the score measures.** The labels come from a rule over the source data, not from people. 0.9996
    says the model learned that rule. The split is random over overlapping 3 s windows, so it says little
    about new recordings.
 3. **Probabilities are not calibrated.** The calibration temperatures stayed at 1.0 and almost every
    `P(yes)` is close to 0 or 1. Accuracy alone will hide small changes after compression; compare
-   probabilities and count flipped decisions (step B5).
+   probabilities and count flipped decisions (step B4).
 4. **Questions.** Use `final/checkpoint/questions.json` exactly (same keys, text and order). They mention
    "the site policy", but no policy text goes into the input.
 
@@ -36,26 +60,26 @@ Know these before you use it:
 
 ## A. Put the model on the Arduino UNO Q
 
-Goal: a board-ready ONNX of this model, with proof that the board gives the same 90 answers as the
+Goal: a board-ready ONNX of this model, with proof that the board gives the same 90 answers as a
 PC for the 30 frozen states in `handoff/board_sample.jsonl`.
 
 **Why not copy the FP32 checkpoint?** The board has 3.6 GB RAM, no GPU and no PyTorch install. The
 FP32 weights alone are 1.7 GB. The UCA model ran there as ONNX with an INT8 encoder in ~700 MB RAM at
 7.8 s per decision (`live_bench/RESULTS.md`). So the board gets an ONNX export, and the first board
 version uses the same INT8 recipe as the UCA model. That INT8 file is the **deployment baseline**.
-The team's quantization / pruning work (part B) then tries to beat it.
+The quantization / pruning work (part B) then tries to beat it.
 
-### A1. Freeze what you deploy (PC)
+### A1. Check the weights (PC)
 
 ```powershell
-$run = 'state_genetation/runs/tracker-dec02'
+$run = 'tracker-dec02'   # wherever the two zips were unpacked
 (Get-FileHash "$run/final/checkpoint/model.safetensors").Hash   # must be 44F48325...A58D
 ```
 
 ### A2. Export FP32 ONNX (PC)
 
 - Get the `laya-export-tools` clone that built the UCA export (`pin_training/README.md` lists it as
-  an input not in the repo; ask the teammate who made `laya.int8.onnx`). Put it at
+  an input not in the repo; whoever built `laya.int8.onnx` has it). Put it at
   `pin_training/laya-export-tools/` (already gitignored).
 - Run its `scripts/export_onnx.py` on `$run/final/checkpoint`, output to a new folder, e.g.
   `pin_training/int8_export_tracker/laya.onnx` (gitignored: `*.onnx`).
@@ -70,7 +94,7 @@ command-line arguments), then run it. It quantizes the 112 encoder MatMuls (28 M
 to dynamic INT8 and verifies against PyTorch. The tracker model has the same architecture, so the
 112 check still holds.
 
-### A4. Score the exports on the PC before touching the board
+### A4. Score the exports on a PC before touching the board
 
 For both `laya.onnx` (FP32) and the INT8 file, run `laya.onnx_agent.ONNXAgent(bundle, onnx_path=...)`
 on the CPU over:
@@ -120,57 +144,29 @@ result.
 
 ---
 
-## B. Give the model to the team for quantization / pruning
+## B. Quantization / pruning
 
-### B1. What to share
-
-| Item | Path in the run folder | Size |
-|---|---|---:|
-| Checkpoint (weights, config, tokenizer, questions, train report) | `final/checkpoint/` | 1.6 GB |
-| Report, test predictions of all models, board sample + 90 FP32 reference answers, manifest with hashes | `handoff/` | 37 MB |
-| Frozen splits + questions | `data/` (`train/val/test.jsonl`, `board_sample.jsonl`, `questions.json`) | 117 MB |
-| Base model pin and run manifest | `base_pin.json`, `manifest.json` | small |
-
-Not needed: `base/` (re-download from Hugging Face at the pinned commit), `pilot/`, `sweep/`
-(intermediate checkpoints, 3.3 GB), `final/fit_train.jsonl`.
-
-### B2. Where to put it
-
-The checkpoint is too big for git (GitHub limit 100 MB per file). Recommended: a **private Hugging
-Face model repo** under the team's account (the team already uses HF for `bgoldfarb93/laya-int8`):
-
-```powershell
-hf auth login
-hf repo create <team>/laya-tracker-fp32 --private
-hf upload <team>/laya-tracker-fp32 state_genetation/runs/tracker-dec02/final/checkpoint checkpoint
-hf upload <team>/laya-tracker-fp32 state_genetation/runs/tracker-dec02/handoff handoff
-hf upload <team>/laya-tracker-fp32 state_genetation/runs/tracker-dec02/data data
-```
-
-Then add the teammates as members. A zip on a shared drive works too; HF keeps file hashes and lets
-everyone download only `checkpoint/`.
-
-### B3. What each teammate does first
+### B1. Setup
 
 ```sh
 pip install "laya==0.4.8" onnx onnxruntime scikit-learn
-hf download <team>/laya-tracker-fp32 --local-dir laya-tracker
-sha256sum laya-tracker/checkpoint/model.safetensors   # 44f48325...a58d
+# unzip both zips (see "Where to get it") into the same folder, then:
+sha256sum tracker-dec02/final/checkpoint/model.safetensors   # 44f48325...a58d
 ```
 
 ```python
 from laya import Agent
 import json
-agent = Agent("laya-tracker/checkpoint", device="cpu", compile=False)
-questions = json.load(open("laya-tracker/checkpoint/questions.json"))
+agent = Agent("tracker-dec02/final/checkpoint", device="cpu", compile=False)
+questions = json.load(open("tracker-dec02/final/checkpoint/questions.json"))
 print(agent.predict("Window: 3s | People: 0 | Objects: none | Motion: none", questions))
 ```
 
 Then run the 30 `handoff/board_sample.jsonl` states and compare with
-`handoff/board_reference_scores.jsonl`. If a teammate's FP32 answers differ, stop and fix the setup
-before compressing anything.
+`handoff/board_reference_scores.jsonl`. If the FP32 answers differ, stop and fix the setup before
+compressing anything.
 
-### B4. Rules every variant follows (so results are comparable)
+### B2. Rules every variant follows (so results are comparable)
 
 - Start from this exact checkpoint (check the SHA-256). Record the variant's own file hash.
 - Same input format: tracker string, no policy prefix, `questions.json` unchanged.
@@ -180,7 +176,19 @@ before compressing anything.
   `train.jsonl` and `val.jsonl` only.
 - Each variant also gets the 30-state board replay (A6) with its own PC answers as reference.
 
-### B5. What each variant reports
+### B3. Optional: host on Hugging Face
+
+A private Hugging Face model repo is an alternative to the checkpoint zip: it keeps file hashes and
+lets each person download only `checkpoint/`.
+
+```sh
+hf repo create <team>/laya-tracker-fp32 --private
+hf upload <team>/laya-tracker-fp32 tracker-dec02/final/checkpoint checkpoint
+hf upload <team>/laya-tracker-fp32 tracker-dec02/handoff handoff
+hf upload <team>/laya-tracker-fp32 tracker-dec02/data data
+```
+
+### B4. What each variant reports
 
 | Measure | From |
 |---|---|
@@ -193,9 +201,9 @@ before compressing anything.
 The INT8 baseline from A3 is the row to beat. The old UCA numbers (7.8 s, 701 MB) are only a rough
 guide, because that model and its inputs differ.
 
-### B6. Who does what (fill in)
+### B5. Who does what (fill in)
 
-| Teammate | Method | Notes |
+| Person | Method | Notes |
 |---|---|---|
 | | INT8 dynamic (baseline, A3) | encoder MatMuls only, then try the head too |
 | | static / per-channel INT8, INT4 weight-only (`MatMulNBits`) | per-channel needs a calibration set from `train.jsonl` |

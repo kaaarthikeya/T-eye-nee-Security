@@ -115,8 +115,9 @@ train + val, test scoring, handoff folder) with a deadline. Input is `model_trai
 `all_data.jsonl` (the labeled states). `tracker_pin.json` lets `prepare` on another machine check it rebuilds the same split
 and base model byte for byte.
 
-The local run is in `runs/tracker-dec02/` (gitignored). The delivered FP32 checkpoint is
-`runs/tracker-dec02/final/checkpoint/` and the results are in `runs/tracker-dec02/handoff/REPORT.md`:
+The trained run `tracker-dec02` ships as `tracker_handoff/tracker-dec02_handoff.zip` (report, splits,
+predictions, checkpoint config; in git) plus a separate 1.69 GB checkpoint zip with the weights (not in git;
+link in the handoff doc). The results are in `handoff/REPORT.md` inside the zip:
 test mean macro-F1 0.9996 vs 0.2833 for base Laya and 0.9455 for the lookup rule. Board deployment and
 team handoff: [`docs/tracker_model_handoff.md`](../docs/tracker_model_handoff.md).
 
@@ -176,6 +177,7 @@ state_genetation/
 ├── interval_states.py      main script: interval CSV → states CSV (used for every output above)
 ├── label.py                draft Laya labels from the source class (not verified)
 ├── train_tracker.py        Laya training driver: prepare, pilot, run
+├── tracker_handoff/        tracker-dec02_handoff.zip: trained run's report, splits, predictions (no weights)
 ├── tracker_pin.json        expected hashes of the prepared split and base model, checked by prepare
 ├── yolo11n.pt              detector weights
 ├── model_training_data/
