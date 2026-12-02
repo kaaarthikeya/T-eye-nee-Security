@@ -1471,7 +1471,16 @@ def main():
     args.run_dir = args.run_dir.resolve()
     args.run_dir.mkdir(parents=True, exist_ok=True)
     with logged(args.run_dir, args.mode):
-        {"prepare": cmd_prepare, "pilot": cmd_pilot, "run": cmd_run}[args.mode](args)
+        try:
+            {"prepare": cmd_prepare, "pilot": cmd_pilot, "run": cmd_run}[args.mode](args)
+        except SystemExit as e:
+            if e.code not in (None, 0):
+                print("STOPPED:", e.code, flush=True)   # also into the log, not only the terminal
+            raise
+        except BaseException:
+            import traceback
+            traceback.print_exc()
+            raise
 
 
 if __name__ == "__main__":
