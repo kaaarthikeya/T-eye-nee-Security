@@ -41,7 +41,7 @@ ondevice_ml/
 | [`state_genetation/`](state_genetation/) | **Training data and training**: UCF-Crime videos → YOLO11n + ByteTrack → one text state per 3 s window; `train_tracker.py` fine-tunes Laya on them following [`trainingPlanFinal.md`](state_genetation/model_training_data/trainingPlanFinal.md). Data is in `model_training_data/`. Details in its [`README.md`](state_genetation/README.md) |
 | [`pin_training/`](pin_training/) | UCA (UCF-Crime captions) fine-tuning of Laya and INT8 quantization of its encoder: produces the "UCA" model |
 | [`docs/tracker_model_handoff.md`](docs/tracker_model_handoff.md) | How to put the tracker model on the board and share it for quantization / pruning |
-| [`docs/architecture/`](docs/architecture/) | Architecture diagrams and how the deployed pipeline differs from the designs |
+| [`docs/architecture.md`](docs/architecture.md) | Architecture diagrams (images in `docs/architecture/`) and how the deployed pipeline differs from the designs |
 | [`docs/label_format.json`](docs/label_format.json) | Proposed training example format for Laya on the states: incident type, severity, needs_alert |
 | [`paper/`](paper/) | Final report (LaTeX source and PDF) and the final presentation (`690D Final Presentation.pptx`) |
 | [`prototypes/method_a/`](prototypes/method_a/) | Prototype of the text-state approach: YOLOv8 tracks → text state → Laya on a video clip (PyTorch, GPU) |
@@ -61,7 +61,7 @@ flowchart LR
 
 Only the boxes come from YOLO. Lying, motion, timers and the sentence are our own code (`describe()`),
 so the model only ever sees what we choose to write. Details, plus the method A/B design diagrams:
-[`docs/architecture/README.md`](docs/architecture/README.md).
+[`docs/architecture.md`](docs/architecture.md).
 
 ## What lives where
 
