@@ -1,0 +1,8 @@
+{
+  "model": "C:\\Users\\Sasha\\Documents\\ondevice_ml\\state_genetation\\runs\\tracker-dec02\\base",
+  "data": "C:\\Users\\Sasha\\Documents\\ondevice_ml\\state_genetation\\runs\\tracker-dec02\\handoff\\test_scored.jsonl",
+  "out": "C:\\Users\\Sasha\\Documents\\ondevice_ml\\state_genetation\\runs\\tracker-dec02\\handoff\\predictions_base.jsonl",
+  "device": "cuda:0",
+  "batch_size": 32,
+  "result": "C:\\Users\\Sasha\\Documents\\ondevice_ml\\state_genetation\\runs\\tracker-dec02\\handoff\\predictions_base_score.json"
+}

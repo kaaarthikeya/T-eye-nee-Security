@@ -1,0 +1,878 @@
+{
+  "all_test": {
+    "candidate": {
+      "states": 8590,
+      "mean_macro_f1": 0.999645848886928,
+      "emergency_positives": 424,
+      "emergency_misses": 0,
+      "emergency_negatives": 8166,
+      "emergency_false_alarms": 1,
+      "emergency_recall": 1.0,
+      "triple_match": 0.9996507566938301,
+      "by_question": {
+        "is_emergency": {
+          "n": 8590,
+          "tp": 424,
+          "fp": 1,
+          "tn": 8165,
+          "fn": 0,
+          "yes": {
+            "precision": 0.9976470588235294,
+            "recall": 1.0,
+            "f1": 0.9988221436984688
+          },
+          "no": {
+            "precision": 1.0,
+            "recall": 0.999877541023757,
+            "f1": 0.9999387667625987
+          },
+          "macro_f1": 0.9993804552305338,
+          "balanced_accuracy": 0.9999387705118785,
+          "accuracy": 0.99988358556461
+        },
+        "is_expected_activity": {
+          "n": 8590,
+          "tp": 7252,
+          "fp": 0,
+          "tn": 1336,
+          "fn": 2,
+          "yes": {
+            "precision": 1.0,
+            "recall": 0.9997242900468707,
+            "f1": 0.9998621260168207
+          },
+          "no": {
+            "precision": 0.9985052316890882,
+            "recall": 1.0,
+            "f1": 0.9992520568436799
+          },
+          "macro_f1": 0.9995570914302503,
+          "balanced_accuracy": 0.9998621450234353,
+          "accuracy": 0.99976717112922
+        },
+        "requires_employee_intervention": {
+          "n": 8590,
+          "tp": 1281,
+          "fp": 0,
+          "tn": 7309,
+          "fn": 0,
+          "yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "no": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "base": {
+      "states": 8590,
+      "mean_macro_f1": 0.2832696354107192,
+      "emergency_positives": 424,
+      "emergency_misses": 330,
+      "emergency_negatives": 8166,
+      "emergency_false_alarms": 407,
+      "emergency_recall": 0.22169811320754718,
+      "triple_match": 0.10593713620488941,
+      "by_question": {
+        "is_emergency": {
+          "n": 8590,
+          "tp": 94,
+          "fp": 407,
+          "tn": 7759,
+          "fn": 330,
+          "yes": {
+            "precision": 0.18762475049900199,
+            "recall": 0.22169811320754718,
+            "f1": 0.20324324324324325
+          },
+          "no": {
+            "precision": 0.9592038570898751,
+            "recall": 0.9501591966691159,
+            "f1": 0.9546601045832052
+          },
+          "macro_f1": 0.5789516739132242,
+          "balanced_accuracy": 0.5859286549383316,
+          "accuracy": 0.9142025611175786
+        },
+        "is_expected_activity": {
+          "n": 8590,
+          "tp": 31,
+          "fp": 5,
+          "tn": 1331,
+          "fn": 7223,
+          "yes": {
+            "precision": 0.8611111111111112,
+            "recall": 0.004273504273504274,
+            "f1": 0.00850480109739369
+          },
+          "no": {
+            "precision": 0.15559971942950665,
+            "recall": 0.9962574850299402,
+            "f1": 0.2691607684529828
+          },
+          "macro_f1": 0.13883278477518826,
+          "balanced_accuracy": 0.5002654946517222,
+          "accuracy": 0.15855646100116413
+        },
+        "requires_employee_intervention": {
+          "n": 8590,
+          "tp": 1276,
+          "fp": 7291,
+          "tn": 18,
+          "fn": 5,
+          "yes": {
+            "precision": 0.14894362087078325,
+            "recall": 0.9960967993754879,
+            "f1": 0.25913891145410234
+          },
+          "no": {
+            "precision": 0.782608695652174,
+            "recall": 0.002462717197975099,
+            "f1": 0.004909983633387889
+          },
+          "macro_f1": 0.13202444754374512,
+          "balanced_accuracy": 0.4992797582867315,
+          "accuracy": 0.15064027939464494
+        }
+      }
+    },
+    "majority": {
+      "states": 8590,
+      "mean_macro_f1": 0.4683003975735243,
+      "emergency_positives": 424,
+      "emergency_misses": 424,
+      "emergency_negatives": 8166,
+      "emergency_false_alarms": 0,
+      "emergency_recall": 0.0,
+      "triple_match": 0.8444703143189756,
+      "by_question": {
+        "is_emergency": {
+          "n": 8590,
+          "tp": 0,
+          "fp": 0,
+          "tn": 8166,
+          "fn": 424,
+          "yes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "no": {
+            "precision": 0.9506402793946449,
+            "recall": 1.0,
+            "f1": 0.9746956314156123
+          },
+          "macro_f1": 0.48734781570780616,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.9506402793946449
+        },
+        "is_expected_activity": {
+          "n": 8590,
+          "tp": 7254,
+          "fp": 1336,
+          "tn": 0,
+          "fn": 0,
+          "yes": {
+            "precision": 0.8444703143189756,
+            "recall": 1.0,
+            "f1": 0.9156778591264833
+          },
+          "no": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "macro_f1": 0.4578389295632416,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.8444703143189756
+        },
+        "requires_employee_intervention": {
+          "n": 8590,
+          "tp": 0,
+          "fp": 0,
+          "tn": 7309,
+          "fn": 1281,
+          "yes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "no": {
+            "precision": 0.850873108265425,
+            "recall": 1.0,
+            "f1": 0.9194288948990502
+          },
+          "macro_f1": 0.4597144474495251,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.850873108265425
+        }
+      }
+    },
+    "lookup": {
+      "states": 8590,
+      "mean_macro_f1": 0.9454717541619648,
+      "emergency_positives": 424,
+      "emergency_misses": 2,
+      "emergency_negatives": 8166,
+      "emergency_false_alarms": 83,
+      "emergency_recall": 0.9952830188679245,
+      "triple_match": 0.9616996507566938,
+      "by_question": {
+        "is_emergency": {
+          "n": 8590,
+          "tp": 422,
+          "fp": 83,
+          "tn": 8083,
+          "fn": 2,
+          "yes": {
+            "precision": 0.8356435643564356,
+            "recall": 0.9952830188679245,
+            "f1": 0.9085037674919269
+          },
+          "no": {
+            "precision": 0.9997526283240569,
+            "recall": 0.9898359049718345,
+            "f1": 0.9947695526429143
+          },
+          "macro_f1": 0.9516366600674206,
+          "balanced_accuracy": 0.9925594619198794,
+          "accuracy": 0.990104772991851
+        },
+        "is_expected_activity": {
+          "n": 8590,
+          "tp": 7045,
+          "fp": 37,
+          "tn": 1299,
+          "fn": 209,
+          "yes": {
+            "precision": 0.9947754871505224,
+            "recall": 0.9711883098979873,
+            "f1": 0.9828404017857143
+          },
+          "no": {
+            "precision": 0.8614058355437666,
+            "recall": 0.9723053892215568,
+            "f1": 0.9135021097046413
+          },
+          "macro_f1": 0.9481712557451778,
+          "balanced_accuracy": 0.9717468495597721,
+          "accuracy": 0.9713620488940629
+        },
+        "requires_employee_intervention": {
+          "n": 8590,
+          "tp": 1240,
+          "fp": 254,
+          "tn": 7055,
+          "fn": 41,
+          "yes": {
+            "precision": 0.8299866131191432,
+            "recall": 0.9679937548790007,
+            "f1": 0.8936936936936937
+          },
+          "no": {
+            "precision": 0.9942220969560316,
+            "recall": 0.9652483239841292,
+            "f1": 0.9795209996528983
+          },
+          "macro_f1": 0.936607346673296,
+          "balanced_accuracy": 0.966621039431565,
+          "accuracy": 0.9656577415599534
+        }
+      }
+    },
+    "delta_candidate_vs_base": 0.7163762134762088,
+    "delta_candidate_vs_lookup": 0.05417409472496315
+  },
+  "no_near_copy_vs_train": {
+    "candidate": {
+      "states": 6093,
+      "mean_macro_f1": 0.9997772876131449,
+      "emergency_positives": 400,
+      "emergency_misses": 0,
+      "emergency_negatives": 5693,
+      "emergency_false_alarms": 1,
+      "emergency_recall": 1.0,
+      "triple_match": 0.9998358772361726,
+      "by_question": {
+        "is_emergency": {
+          "n": 6093,
+          "tp": 400,
+          "fp": 1,
+          "tn": 5692,
+          "fn": 0,
+          "yes": {
+            "precision": 0.9975062344139651,
+            "recall": 1.0,
+            "f1": 0.9987515605493134
+          },
+          "no": {
+            "precision": 1.0,
+            "recall": 0.9998243456876866,
+            "f1": 0.9999121651295564
+          },
+          "macro_f1": 0.9993318628394349,
+          "balanced_accuracy": 0.9999121728438434,
+          "accuracy": 0.9998358772361726
+        },
+        "is_expected_activity": {
+          "n": 6093,
+          "tp": 4883,
+          "fp": 0,
+          "tn": 1210,
+          "fn": 0,
+          "yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "no": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "accuracy": 1.0
+        },
+        "requires_employee_intervention": {
+          "n": 6093,
+          "tp": 1155,
+          "fp": 0,
+          "tn": 4938,
+          "fn": 0,
+          "yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "no": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "base": {
+      "states": 6093,
+      "mean_macro_f1": 0.3050167707937124,
+      "emergency_positives": 400,
+      "emergency_misses": 312,
+      "emergency_negatives": 5693,
+      "emergency_false_alarms": 312,
+      "emergency_recall": 0.22,
+      "triple_match": 0.13277531593632036,
+      "by_question": {
+        "is_emergency": {
+          "n": 6093,
+          "tp": 88,
+          "fp": 312,
+          "tn": 5381,
+          "fn": 312,
+          "yes": {
+            "precision": 0.22,
+            "recall": 0.22,
+            "f1": 0.22
+          },
+          "no": {
+            "precision": 0.9451958545582294,
+            "recall": 0.9451958545582294,
+            "f1": 0.9451958545582294
+          },
+          "macro_f1": 0.5825979272791147,
+          "balanced_accuracy": 0.5825979272791147,
+          "accuracy": 0.897587395371738
+        },
+        "is_expected_activity": {
+          "n": 6093,
+          "tp": 25,
+          "fp": 5,
+          "tn": 1205,
+          "fn": 4858,
+          "yes": {
+            "precision": 0.8333333333333334,
+            "recall": 0.005119803399549457,
+            "f1": 0.01017708121310808
+          },
+          "no": {
+            "precision": 0.1987464951344219,
+            "recall": 0.9958677685950413,
+            "f1": 0.3313625739034786
+          },
+          "macro_f1": 0.17076982755829334,
+          "balanced_accuracy": 0.5004937859972954,
+          "accuracy": 0.2018709995076317
+        },
+        "requires_employee_intervention": {
+          "n": 6093,
+          "tp": 1150,
+          "fp": 4925,
+          "tn": 13,
+          "fn": 5,
+          "yes": {
+            "precision": 0.18930041152263374,
+            "recall": 0.9956709956709957,
+            "f1": 0.318118948824343
+          },
+          "no": {
+            "precision": 0.7222222222222222,
+            "recall": 0.0026326447954637504,
+            "f1": 0.005246166263115416
+          },
+          "macro_f1": 0.1616825575437292,
+          "balanced_accuracy": 0.49915182023322974,
+          "accuracy": 0.19087477433119973
+        }
+      }
+    },
+    "majority": {
+      "states": 6093,
+      "mean_macro_f1": 0.4585193302568908,
+      "emergency_positives": 400,
+      "emergency_misses": 400,
+      "emergency_negatives": 5693,
+      "emergency_false_alarms": 0,
+      "emergency_recall": 0.0,
+      "triple_match": 0.8014114557689151,
+      "by_question": {
+        "is_emergency": {
+          "n": 6093,
+          "tp": 0,
+          "fp": 0,
+          "tn": 5693,
+          "fn": 400,
+          "yes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "no": {
+            "precision": 0.9343508944690628,
+            "recall": 1.0,
+            "f1": 0.9660614288138469
+          },
+          "macro_f1": 0.48303071440692347,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.9343508944690628
+        },
+        "is_expected_activity": {
+          "n": 6093,
+          "tp": 4883,
+          "fp": 1210,
+          "tn": 0,
+          "fn": 0,
+          "yes": {
+            "precision": 0.8014114557689151,
+            "recall": 1.0,
+            "f1": 0.889759475218659
+          },
+          "no": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "macro_f1": 0.4448797376093295,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.8014114557689151
+        },
+        "requires_employee_intervention": {
+          "n": 6093,
+          "tp": 0,
+          "fp": 0,
+          "tn": 4938,
+          "fn": 1155,
+          "yes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "no": {
+            "precision": 0.810438207779419,
+            "recall": 1.0,
+            "f1": 0.8952950775088387
+          },
+          "macro_f1": 0.44764753875441937,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.810438207779419
+        }
+      }
+    },
+    "lookup": {
+      "states": 6093,
+      "mean_macro_f1": 0.9443107608952198,
+      "emergency_positives": 400,
+      "emergency_misses": 2,
+      "emergency_negatives": 5693,
+      "emergency_false_alarms": 83,
+      "emergency_recall": 0.995,
+      "triple_match": 0.9525685212538979,
+      "by_question": {
+        "is_emergency": {
+          "n": 6093,
+          "tp": 398,
+          "fp": 83,
+          "tn": 5610,
+          "fn": 2,
+          "yes": {
+            "precision": 0.8274428274428275,
+            "recall": 0.995,
+            "f1": 0.9035187287173666
+          },
+          "no": {
+            "precision": 0.9996436208125445,
+            "recall": 0.9854206920779905,
+            "f1": 0.9924812030075187
+          },
+          "macro_f1": 0.9479999658624427,
+          "balanced_accuracy": 0.9902103460389953,
+          "accuracy": 0.9860495650746759
+        },
+        "is_expected_activity": {
+          "n": 6093,
+          "tp": 4707,
+          "fp": 30,
+          "tn": 1180,
+          "fn": 176,
+          "yes": {
+            "precision": 0.993666877770741,
+            "recall": 0.9639565840671718,
+            "f1": 0.9785862785862786
+          },
+          "no": {
+            "precision": 0.8702064896755162,
+            "recall": 0.9752066115702479,
+            "f1": 0.9197194076383476
+          },
+          "macro_f1": 0.9491528431123131,
+          "balanced_accuracy": 0.9695815978187099,
+          "accuracy": 0.9661907106515674
+        },
+        "requires_employee_intervention": {
+          "n": 6093,
+          "tp": 1121,
+          "fp": 221,
+          "tn": 4717,
+          "fn": 34,
+          "yes": {
+            "precision": 0.8353204172876304,
+            "recall": 0.9705627705627705,
+            "f1": 0.8978774529435323
+          },
+          "no": {
+            "precision": 0.992843611871185,
+            "recall": 0.9552450384771163,
+            "f1": 0.9736814944782743
+          },
+          "macro_f1": 0.9357794737109033,
+          "balanced_accuracy": 0.9629039045199435,
+          "accuracy": 0.9581486952240276
+        }
+      }
+    },
+    "delta_candidate_vs_base": 0.6947605168194324,
+    "delta_candidate_vs_lookup": 0.05546652671792507
+  },
+  "no_near_copy_vs_delivered_fit": {
+    "candidate": {
+      "states": 5964,
+      "mean_macro_f1": 0.9997748598394914,
+      "emergency_positives": 396,
+      "emergency_misses": 0,
+      "emergency_negatives": 5568,
+      "emergency_false_alarms": 1,
+      "emergency_recall": 1.0,
+      "triple_match": 0.999832327297116,
+      "by_question": {
+        "is_emergency": {
+          "n": 5964,
+          "tp": 396,
+          "fp": 1,
+          "tn": 5567,
+          "fn": 0,
+          "yes": {
+            "precision": 0.9974811083123426,
+            "recall": 1.0,
+            "f1": 0.9987389659520807
+          },
+          "no": {
+            "precision": 1.0,
+            "recall": 0.9998204022988506,
+            "f1": 0.9999101930848675
+          },
+          "macro_f1": 0.9993245795184741,
+          "balanced_accuracy": 0.9999102011494253,
+          "accuracy": 0.999832327297116
+        },
+        "is_expected_activity": {
+          "n": 5964,
+          "tp": 4764,
+          "fp": 0,
+          "tn": 1200,
+          "fn": 0,
+          "yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "no": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "accuracy": 1.0
+        },
+        "requires_employee_intervention": {
+          "n": 5964,
+          "tp": 1145,
+          "fp": 0,
+          "tn": 4819,
+          "fn": 0,
+          "yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "no": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "base": {
+      "states": 5964,
+      "mean_macro_f1": 0.30657762206679956,
+      "emergency_positives": 396,
+      "emergency_misses": 308,
+      "emergency_negatives": 5568,
+      "emergency_false_alarms": 305,
+      "emergency_recall": 0.2222222222222222,
+      "triple_match": 0.13480885311871227,
+      "by_question": {
+        "is_emergency": {
+          "n": 5964,
+          "tp": 88,
+          "fp": 305,
+          "tn": 5263,
+          "fn": 308,
+          "yes": {
+            "precision": 0.22391857506361323,
+            "recall": 0.2222222222222222,
+            "f1": 0.22306717363751585
+          },
+          "no": {
+            "precision": 0.9447136959253276,
+            "recall": 0.9452227011494253,
+            "f1": 0.9449681299937158
+          },
+          "macro_f1": 0.5840176518156158,
+          "balanced_accuracy": 0.5837224616858238,
+          "accuracy": 0.8972166331321261
+        },
+        "is_expected_activity": {
+          "n": 5964,
+          "tp": 23,
+          "fp": 5,
+          "tn": 1195,
+          "fn": 4741,
+          "yes": {
+            "precision": 0.8214285714285714,
+            "recall": 0.004827875734676742,
+            "f1": 0.009599332220367279
+          },
+          "no": {
+            "precision": 0.20131401617250674,
+            "recall": 0.9958333333333333,
+            "f1": 0.33492152466367714
+          },
+          "macro_f1": 0.17226042844202222,
+          "balanced_accuracy": 0.500330604534005,
+          "accuracy": 0.20422535211267606
+        },
+        "requires_employee_intervention": {
+          "n": 5964,
+          "tp": 1140,
+          "fp": 4806,
+          "tn": 13,
+          "fn": 5,
+          "yes": {
+            "precision": 0.1917255297679112,
+            "recall": 0.9956331877729258,
+            "f1": 0.32153433930334224
+          },
+          "no": {
+            "precision": 0.7222222222222222,
+            "recall": 0.0026976551151691223,
+            "f1": 0.0053752325821790365
+          },
+          "macro_f1": 0.16345478594276064,
+          "balanced_accuracy": 0.49916542144404746,
+          "accuracy": 0.19332662642521797
+        }
+      }
+    },
+    "majority": {
+      "states": 5964,
+      "mean_macro_f1": 0.4579363806913193,
+      "emergency_positives": 396,
+      "emergency_misses": 396,
+      "emergency_negatives": 5568,
+      "emergency_false_alarms": 0,
+      "emergency_recall": 0.0,
+      "triple_match": 0.7987927565392354,
+      "by_question": {
+        "is_emergency": {
+          "n": 5964,
+          "tp": 0,
+          "fp": 0,
+          "tn": 5568,
+          "fn": 396,
+          "yes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "no": {
+            "precision": 0.9336016096579477,
+            "recall": 1.0,
+            "f1": 0.9656607700312175
+          },
+          "macro_f1": 0.48283038501560877,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.9336016096579477
+        },
+        "is_expected_activity": {
+          "n": 5964,
+          "tp": 4764,
+          "fp": 1200,
+          "tn": 0,
+          "fn": 0,
+          "yes": {
+            "precision": 0.7987927565392354,
+            "recall": 1.0,
+            "f1": 0.8881431767337807
+          },
+          "no": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "macro_f1": 0.44407158836689037,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.7987927565392354
+        },
+        "requires_employee_intervention": {
+          "n": 5964,
+          "tp": 0,
+          "fp": 0,
+          "tn": 4819,
+          "fn": 1145,
+          "yes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "no": {
+            "precision": 0.8080147551978538,
+            "recall": 1.0,
+            "f1": 0.8938143373829176
+          },
+          "macro_f1": 0.4469071686914588,
+          "balanced_accuracy": 0.5,
+          "accuracy": 0.8080147551978538
+        }
+      }
+    },
+    "lookup": {
+      "states": 5964,
+      "mean_macro_f1": 0.944341781451234,
+      "emergency_positives": 396,
+      "emergency_misses": 2,
+      "emergency_negatives": 5568,
+      "emergency_false_alarms": 83,
+      "emergency_recall": 0.9949494949494949,
+      "triple_match": 0.9522132796780685,
+      "by_question": {
+        "is_emergency": {
+          "n": 5964,
+          "tp": 394,
+          "fp": 83,
+          "tn": 5485,
+          "fn": 2,
+          "yes": {
+            "precision": 0.8259958071278826,
+            "recall": 0.9949494949494949,
+            "f1": 0.9026345933562429
+          },
+          "no": {
+            "precision": 0.9996355020958629,
+            "recall": 0.9850933908045977,
+            "f1": 0.9923111714156491
+          },
+          "macro_f1": 0.947472882385946,
+          "balanced_accuracy": 0.9900214428770463,
+          "accuracy": 0.9857478202548625
+        },
+        "is_expected_activity": {
+          "n": 5964,
+          "tp": 4591,
+          "fp": 29,
+          "tn": 1171,
+          "fn": 173,
+          "yes": {
+            "precision": 0.9937229437229437,
+            "recall": 0.9636859781696053,
+            "f1": 0.9784739982949702
+          },
+          "no": {
+            "precision": 0.8712797619047619,
+            "recall": 0.9758333333333333,
+            "f1": 0.9205974842767296
+          },
+          "macro_f1": 0.9495357412858498,
+          "balanced_accuracy": 0.9697596557514694,
+          "accuracy": 0.966130114017438
+        },
+        "requires_employee_intervention": {
+          "n": 5964,
+          "tp": 1112,
+          "fp": 218,
+          "tn": 4601,
+          "fn": 33,
+          "yes": {
+            "precision": 0.8360902255639098,
+            "recall": 0.97117903930131,
+            "f1": 0.8985858585858586
+          },
+          "no": {
+            "precision": 0.9928787224859732,
+            "recall": 0.9547623988379332,
+            "f1": 0.9734475827779541
+          },
+          "macro_f1": 0.9360167206819063,
+          "balanced_accuracy": 0.9629707190696216,
+          "accuracy": 0.9579141515761234
+        }
+      }
+    },
+    "delta_candidate_vs_base": 0.6931972377726918,
+    "delta_candidate_vs_lookup": 0.055433078388257395
+  }
+}

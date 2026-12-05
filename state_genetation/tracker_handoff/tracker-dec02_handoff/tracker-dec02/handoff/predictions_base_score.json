@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "states": 8590,
+  "probabilities": 25770,
+  "all_finite_in_unit_interval": true,
+  "problem_ids": [],
+  "load_s": 5.344041347503662,
+  "score_s": 199.6647424697876,
+  "states_per_s": 43.022117444194244,
+  "batch_size": 32,
+  "precision": "fp32",
+  "predictions_sha256": "a18b28a136fd9409a41b6206391437521f1d802457cfd89afe9d99091082d009",
+  "total_s": 207.1560845375061,
+  "gpu_peak_allocated_gb": 2.80232448,
+  "gpu_peak_reserved_gb": 5.21142272,
+  "ram_peak_gb": 3.184689152,
+  "wall_s": 208.00514006614685,
+  "model": "base@891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c"
+}

@@ -1,0 +1,21 @@
+{
+  "majority_per_question": {
+    "is_emergency": false,
+    "is_expected_activity": true,
+    "requires_employee_intervention": false
+  },
+  "majority_triple": [
+    false,
+    true,
+    false
+  ],
+  "lookup_keys": 269,
+  "test_states_with_unseen_key": 4,
+  "lookup_key": [
+    "motion level",
+    "count of 'moving fast' tracks",
+    "people count",
+    "has 'close to'"
+  ],
+  "fitted_on": "frozen train split"
+}

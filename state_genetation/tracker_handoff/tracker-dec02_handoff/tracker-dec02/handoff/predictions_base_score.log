@@ -1,0 +1,3 @@
+C:\Users\Sasha\Documents\ondevice_ml\state_genetation\train_tracker.py:405: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  agent = ExactAgent(spec["model"], device=spec["device"])
+scored 8590 states in 199.7s (43.0 states/s), reload 5.3s

@@ -1,0 +1,585 @@
+
+########## versions ##########
+laya 0.4.13  torch 2.14.1+cpu  transformers 5.20.2
+
+########## handoff/REPORT.md ##########
+# Tracker-state Laya handoff
+
+Agreement with the recorded labels on the frozen test split. The split is random over deduplicated tracker strings, and overlapping windows from the same video can fall on both sides, so these numbers give limited evidence about new recordings.
+
+- Delivered: **final_fit** (final/checkpoint), encoder lr 2.5e-05, 2 epoch(s); weights SHA-256 `44f48325fa1564450735123a3e7d1f8ac848c57458f12f98d3896053cc8aa58d`; dtype check {'F32': 206}
+- Base: `convaiinnovations/laya` at commit `f2a2644799bd06e89079b984c1a91fc23f0cb96e`
+- Sweep sample: N = 12331 training states (full_grid)
+- Test scoring: FP32, unrounded P(yes) >= 0.5; candidate 42.1 states/s, base 43.0 states/s
+
+## All test states (8590 states)
+
+| Model | Mean macro-F1 | Emergency misses | False alarms | Triple match |
+|---|---:|---:|---:|---:|
+| candidate | 0.9996 | 0 / 424 | 1 / 8166 | 0.9997 |
+| base | 0.2833 | 330 / 424 | 407 / 8166 | 0.1059 |
+| lookup | 0.9455 | 2 / 424 | 83 / 8166 | 0.9617 |
+| majority | 0.4683 | 424 / 424 | 0 / 8166 | 0.8445 |
+
+Change in mean macro-F1: +0.7164 vs base, +0.0542 vs lookup.
+
+| Model | Question | Macro-F1 | Bal. acc. | Acc. | P/R/F1 yes | P/R/F1 no | TP | FP | TN | FN |
+|---|---|---:|---:|---:|---|---|---:|---:|---:|---:|
+| candidate | is_emergency | 0.9994 | 0.9999 | 0.9999 | 0.998/1.000/0.999 | 1.000/1.000/1.000 | 424 | 1 | 8165 | 0 |
+| candidate | is_expected_activity | 0.9996 | 0.9999 | 0.9998 | 1.000/1.000/1.000 | 0.999/1.000/0.999 | 7252 | 0 | 1336 | 2 |
+| candidate | requires_employee_intervention | 1.0000 | 1.0000 | 1.0000 | 1.000/1.000/1.000 | 1.000/1.000/1.000 | 1281 | 0 | 7309 | 0 |
+| base | is_emergency | 0.5790 | 0.5859 | 0.9142 | 0.188/0.222/0.203 | 0.959/0.950/0.955 | 94 | 407 | 7759 | 330 |
+| base | is_expected_activity | 0.1388 | 0.5003 | 0.1586 | 0.861/0.004/0.009 | 0.156/0.996/0.269 | 31 | 5 | 1331 | 7223 |
+| base | requires_employee_intervention | 0.1320 | 0.4993 | 0.1506 | 0.149/0.996/0.259 | 0.783/0.002/0.005 | 1276 | 7291 | 18 | 5 |
+| lookup | is_emergency | 0.9516 | 0.9926 | 0.9901 | 0.836/0.995/0.909 | 1.000/0.990/0.995 | 422 | 83 | 8083 | 2 |
+| lookup | is_expected_activity | 0.9482 | 0.9717 | 0.9714 | 0.995/0.971/0.983 | 0.861/0.972/0.914 | 7045 | 37 | 1299 | 209 |
+| lookup | requires_employee_intervention | 0.9366 | 0.9666 | 0.9657 | 0.830/0.968/0.894 | 0.994/0.965/0.980 | 1240 | 254 | 7055 | 41 |
+| majority | is_emergency | 0.4873 | 0.5000 | 0.9506 | 0.000/0.000/0.000 | 0.951/1.000/0.975 | 0 | 0 | 8166 | 424 |
+| majority | is_expected_activity | 0.4578 | 0.5000 | 0.8445 | 0.844/1.000/0.916 | 0.000/0.000/0.000 | 7254 | 1336 | 0 | 0 |
+| majority | requires_employee_intervention | 0.4597 | 0.5000 | 0.8509 | 0.000/0.000/0.000 | 0.851/1.000/0.919 | 0 | 0 | 7309 | 1281 |
+
+## Test states with no digit-masked match in the train split (6093 states)
+
+| Model | Mean macro-F1 | Emergency misses | False alarms | Triple match |
+|---|---:|---:|---:|---:|
+| candidate | 0.9998 | 0 / 400 | 1 / 5693 | 0.9998 |
+| base | 0.3050 | 312 / 400 | 312 / 5693 | 0.1328 |
+| lookup | 0.9443 | 2 / 400 | 83 / 5693 | 0.9526 |
+| majority | 0.4585 | 400 / 400 | 0 / 5693 | 0.8014 |
+
+Change in mean macro-F1: +0.6948 vs base, +0.0555 vs lookup.
+
+## Test states with no digit-masked match in the states used to fit or calibrate the delivered model (5964 states)
+
+| Model | Mean macro-F1 | Emergency misses | False alarms | Triple match |
+|---|---:|---:|---:|---:|
+| candidate | 0.9998 | 0 / 396 | 1 / 5568 | 0.9998 |
+| base | 0.3066 | 308 / 396 | 305 / 5568 | 0.1348 |
+| lookup | 0.9443 | 2 / 396 | 83 / 5568 | 0.9522 |
+| majority | 0.4579 | 396 / 396 | 0 / 5568 | 0.7988 |
+
+Change in mean macro-F1: +0.6932 vs base, +0.0554 vs lookup.
+
+The previously observed 96.3% is an in-sample triple match (motivation only); the tables above are held-out.
+
+## Validation leaderboard
+
+| Trial | Status | Mean macro-F1 | Emergency recall |
+|---|---|---:|---:|
+| lr1em05_ep1 | complete | 0.9918 | 0.9882 |
+| lr1em05_ep2 | complete | 0.9958 | 0.9976 |
+| lr2p5em05_ep1 | complete | 0.9940 | 0.9764 |
+| lr2p5em05_ep2 | complete | 0.9975 | 0.9976 |
+| lr5em05_ep1 | complete | 0.9941 | 0.9953 |
+| lr5em05_ep2 | complete | 0.9960 | 0.9929 |
+
+## Pilot timings
+
+43.0 training decisions/s (micro-batch 8 x 8), 41.1 FP32 three-question states/s, reload 5.9s, checkpoint 1.69 GB, fit GPU peak reserved 8.8 GB.
+
+
+
+########## handoff/locked_candidate.json ##########
+{
+  "kind": "final_fit",
+  "lr": 2.5e-05,
+  "epochs": 2,
+  "checkpoint": "final/checkpoint",
+  "fit_ids_file": "final/fit_ids.json",
+  "settings": {
+    "loss": "soft-ce",
+    "head_lr": 0.0001,
+    "weight_decay": 0.01,
+    "freeze_encoder": false,
+    "seed": 0,
+    "calib_frac": 0.1,
+    "calib_max": 400,
+    "encoder_lr": 2.5e-05,
+    "epochs": 2,
+    "micro_batch": 8,
+    "grad_accum": 8
+  },
+  "weights_sha256": "44f48325fa1564450735123a3e7d1f8ac848c57458f12f98d3896053cc8aa58d",
+  "fp32": {
+    "dtypes": {
+      "F32": 206
+    },
+    "all_float_f32": true
+  },
+  "locked_at": "2026-12-02T16:58:15.918648-05:00"
+}
+
+
+########## data/train.jsonl (first 2 lines, truncated) ##########
+{"id": "dc05c535d759135029c4eadc1a4d398be0e877a2bf89c11b8c09b42cbae6c195", "state": "Window: 3s | People: 5 | track1: moving, right to left, center | track2: moving fast, left to right, center | track3: stationary, bottom-center | track4: moving fast, away from camera, middle-right | track5: stationary, middle-right | track1 close to track2 for 0.9s | Objects: car, no person nearby | Motion: medium", "questions": {"is_emergency": {"type": "noul", "instructions": "Does the described current situation require immediate emergency assessment under the site policy?", "criteria": {"false": "Routine activity without an indicated emergency.", "true": "Current serious danger or an urgent need for emergency assessment."}}, "is_expected_activity": {"type": "noul", "instructions": "Is the current observed activity expected under the stated site policy?", "criteria": {"false": "The current activity conflicts with the policy or is a hazardous incident.", "true": "The current activity is permitted routine activity or an appropriate response."}}, "requires_employee_intervention": {"type": "noul", "instructions": "Does the situation require additional employee checking, assistance or notification under the site policy?", "criteria": {"false": "No additional action is indicated.", "true": "An employee should safely check, assist or notify a responder."}}}, "expected": {"is_emergency": false, "is_expected_activity": false, "requires_employee_intervention": false}}
+{"id": "733618f92d1a21afe0a6fad9ae370ab32e22224b08d48abba050f89a5f298ba4", "state": "Window: 3s | People: 6 | track1: stationary, bottom-right | track2: moving fast, left to right, bottom-right | track3: moving, bottom-right | track4: stationary, middle-right | track5: moving fast, bottom-left | track1 close to track3 for 0.7s | track1 close to track2 for 0.5s | Objects: truck, no person nearby; car, no person nearby; car near track3; motorcycle near track5 | Motion: medium", "questions": {"is_emergency": {"type": "noul", "instructions": "Does the described current situation require immediate emergency assessment under the site policy?", "criteria": {"false": "Routine activity without an indicated emergency.", "true": "Current serious danger or an urgent need for emergency assessment."}}, "is_expected_activity": {"type": "noul", "instructions": "Is the current observed activity expected under the stated site policy?", "criteria": {"false": "The current activity conflicts with the policy or is a hazardous incident.", "true": "The current activity is permitted routine activity or an appropriate response."}}, "requires_employee_intervention": {"type": "noul", "instructions": "Does the situation require additional employee checking, assistance or notification under the site policy?", "criteria": {"false": "No additional action is indicated.", "true": "An employee should safely check, assist or notify a responder."}}}, "expected": {"is_emergency": false, "is_expected_activity": fa
+
+########## handoff/predictions_candidate.jsonl (first 2 lines, truncated) ##########
+{"id": "d4986fe2e8fef50cbaedec524cfab741c2788b9af1cf591ee9e07b2919c20387", "question": "is_emergency", "p_yes": 3.271564861684079e-05, "predicted": false, "expected": false, "answer": {"type": "noul", "noul": 0.0, "confidence": 1.0, "answer_confidence": 1.0, "action": {"act_probability": 1.0}}}
+{"id": "d4986fe2e8fef50cbaedec524cfab741c2788b9af1cf591ee9e07b2919c20387", "question": "is_expected_activity", "p_yes": 0.0016634654569151804, "predicted": false, "expected": false, "answer": {"type": "noul", "noul": 0.0017, "confidence": 0.9983, "answer_confidence": 0.9983, "action": {"act_probability": 1.0}}}
+
+########## export hits and nn.Module classes ##########
+common.py:575: class DecisionModel(nn.Module):
+
+########## common.py: build_sequence ##########
+def build_sequence(
+    tok,
+    state: Union[str, dict, list],
+    q: Dict,
+    max_len: int = 512,
+    head_max_len: int = 192,
+    option_order: Optional[List[int]] = None,
+    truncate_left: bool = False,
+    state_ids: Optional[List[int]] = None,
+    return_stats: bool = False,
+    return_truncation_stats: bool = False,
+    return_layout: bool = False,
+):
+    """Format: [CLS] <type> instructions [SEP] [MASK] opt0 [MASK] opt1 ... [SEP] state [SEP].
+
+    `state_ids` lets a caller tokenize the shared state once and reuse it across every question,
+    instead of re-serializing and re-tokenizing the same document per question.
+
+    `return_stats` adds a third return value describing what the head budget did to the options:
+    `options` (how many the question defines), `options_distinct` (how many still have a token
+    span of their own) and `tokens_per_option` (the cap applied to each, or None when none was).
+
+    The state is clamped to whatever room is left after the head, so a long state loses tokens
+    here silently. `return_truncation_stats=True` adds one more return value, after the option
+    stats when both are asked for, reporting that clamp:
+
+        {"state_tokens": int, "state_tokens_used": int, "state_tokens_dropped": int,
+         "truncated": bool}
+
+    Callers cannot reconstruct this from the outside. The budget is in tokens, not characters,
+    and the room left for the state depends on `max_len`, `head_max_len`, the instruction and
+    the rendered options - so it moves per checkpoint and per question. A caller guessing with a
+    fixed character threshold is wrong in both directions: it reports truncation that did not
+    happen, and stays silent while evidence is being dropped (issue #174).
+
+    The question half is `build_head`; `state_room` reports how much of `max_len` is left for the
+    state after it, which is what a caller must size a window against.
+
+    `return_layout=True` adds one last return value, the parallel option layout from
+    `parallel_layout`: `{"position_ids": [...], "option_ids": [...]}`, one entry per token.
+    """
+    ids, markers, stats = build_head(tok, q, head_max_len, option_order=option_order)
+    head_len = len(ids)
+    room = max(0, max_len - len(ids) - 1)
+    if state_ids is None:
+        state_ids = encode_text(tok, serialize_state(state).replace(tok.mask_token, " "),
+                                add_special_tokens=False)["input_ids"]
+    # not state_ids[-room:]: with no room left, state_ids[-0:] is the whole state rather than none of it
+    st = state_ids[max(0, len(state_ids) - room):] if truncate_left else state_ids[:room]
+    ids = ids + st + [tok.sep_token_id]
+    # Laid out before the clamp: a dropped trailing option must not widen the last surviving span
+    layout = parallel_layout(markers, head_len, len(ids)) if return_layout else None
+    ids, markers = ids[:max_len], [m for m in markers if m < max_len]
+    extra = ()
+    if return_truncation_stats:
+        # `room` leaves space for the closing [SEP], so every token in `st` survives the [:max_len] clamp
+        extra = ({
+            "state_tokens": len(state_ids),
+            "state_tokens_used": len(st),
+            "state_tokens_dropped": len(state_ids) - len(st),
+            "truncated": len(st) < len(state_ids),
+        },)
+    if return_layout:
+        extra += ({k: v[:max_len] for k, v in layout.items()},)
+    if not return_stats:
+        return (ids, markers) + extra
+    return (ids, markers, stats) + extra
+
+########## common.py: build_head ##########
+def build_head(tok, q: Dict, head_max_len: int = 192, option_order: Optional[List[int]] = None):
+    """The question half of a sequence: `[CLS] <type> instructions [SEP] [MASK] opt0 [MASK] opt1 ... [SEP]`.
+
+    `build_sequence` appends the state to this and `state_room` measures what is left over for it,
+    so neither can disagree with the other about what the head costs.
+
+    Returns `(ids, markers, stats)`: the head token ids, the `[MASK]` position of each option in
+    `option_order`, and the stats dict `build_sequence` returns for `return_stats`.
+    """
+    mask_tok = tok.mask_token
+    opts = render_options(q)
+    order = option_order if option_order is not None else list(range(len(opts)))
+    ins = str(q["ins"]).replace(mask_tok, " ")
+    head_ids = _encode_question_text(tok, "%s question: %s" % (q["t"], ins), add_special_tokens=False)
+    opt_ids = []
+    for i in order:
+        # Cap at the tokenizer, not after the fact: `[:48]` still makes the tokenizer process the
+        # whole (possibly long) description. truncation=True, max_length=48 keeps the first 48
+        # tokens, which is exactly what the previous slice produced.
+        opt_tokens = _encode_question_text(
+            tok,
+            " " + opts[i].replace(mask_tok, " "),
+            add_special_tokens=False,
+            truncation=True,
+            max_length=48,
+        )
+        opt_ids.append([tok.mask_token_id] + opt_tokens)
+    opt_budget = head_max_len - sum(len(o) for o in opt_ids)
+    per_option = None
+    if opt_budget < 16:
+        per = max(4, (head_max_len - 16) // max(1, len(opt_ids)))
+        per_option = per
+        opt_ids = [o[:per] for o in opt_ids]
+        opt_budget = head_max_len - sum(len(o) for o in opt_ids)
+    head_ids = head_ids[: max(8, opt_budget)]
+    ids = [tok.cls_token_id] + head_ids + [tok.sep_token_id]
+    markers = []
+    for o in opt_ids:
+        markers.append(len(ids))
+        ids.extend(o)
+    ids.append(tok.sep_token_id)
+    # Two options that share a prefix can come out of the cut as the same token span: the marker
+    # count still matches the option count, so the guard in `Agent._encode_state` passes and
+    # nothing downstream can tell that the question lost the ability to name them apart. Counted
+    # on the capped option ids, before assembly: re-slicing the finished sequence cannot close
+    # the last option's span -- it runs on into the serialized state, which differs per request,
+    # so the last option always looks distinguishable however it collided (#538).
+    return ids, markers, {
+        "options": len(opt_ids),
+        "options_distinct": len({tuple(o) for o in opt_ids}),
+        "tokens_per_option": per_option,
+    }
+
+########## common.py: uses_parallel_layout ##########
+def uses_parallel_layout(cfg: Dict) -> bool:
+    """Whether a checkpoint config asks for the parallel option layout (`parallel_layout`).
+
+    The layout is a property of the weights -- a checkpoint trained on one layout reads the other
+    as a different input -- so it lives in the config, defaulting to the sequential layout every
+    published checkpoint was trained on. The parallel masks go through ModernBERT's per-layer-type
+    mask argument, which transformers 4.x does not have.
+    """
+    layout = cfg.get("option_layout", "sequential")
+    if layout not in OPTION_LAYOUTS:
+        raise ValueError("option_layout must be one of %s, got %r" % (", ".join(OPTION_LAYOUTS), layout))
+    if layout == "parallel":
+        import transformers
+        if int(transformers.__version__.split(".")[0]) < 5:
+            raise RuntimeError("option_layout='parallel' needs transformers>=5, found %s" % transformers.__version__)
+    return layout == "parallel"
+
+########## common.py: DecisionModel ##########
+class DecisionModel(nn.Module):
+    """Bidirectional transformer encoder backbone + typed decision head."""
+
+    def __init__(self, encoder: nn.Module, head_layers: int = 2, n_act: int = 2, dropout: float = 0.1,
+                 no_init: bool = False):
+        super().__init__()
+        self.encoder = encoder
+        d = encoder.config.hidden_size
+        # `no_init` means the caller is about to load every parameter from a checkpoint, so the
+        # head's initial values are pure overhead -- and not just time. transformers'
+        # `no_init_weights()` patches the torch.nn.init functions, but something inside
+        # nn.TransformerEncoderLayer draws from the RNG outside them, so building it still
+        # advanced the global generator and made `load()` a visible side effect. On the meta
+        # device no initialisation kernel runs at all; the layers are materialised empty and the
+        # load fills them.
+        with torch.device("meta") if no_init else nullcontext():
+            nhead = max(1, d // 64)
+            layer = nn.TransformerEncoderLayer(d, nhead, 4 * d, dropout, batch_first=True, norm_first=True)
+            # The stock attention bakes the traced length into an exported graph; see
+            # _DynamicMultiheadAttention. Same parameters, same maths, traceable shapes.
+            layer.self_attn = _DynamicMultiheadAttention(d, nhead, dropout=dropout, batch_first=True)
+            self.head = nn.TransformerEncoder(layer, head_layers, enable_nested_tensor=False) if head_layers > 0 else None
+            self.type_emb = nn.Embedding(3, d)
+            self.scorer = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, d), nn.GELU(), nn.Linear(d, 1))
+            self.act_head = nn.Sequential(nn.Linear(d + 4, 256), nn.GELU(), nn.Linear(256, n_act))
+            self.register_buffer("temperature", torch.ones(3))
+        if no_init:
+            # Only the modules created above are on the meta device; the encoder is already real
+            # and may hold non-persistent buffers (RoPE frequencies) that to_empty would wipe.
+            for module in (self.head, self.type_emb, self.scorer, self.act_head):
+                if module is not None:
+                    module.to_empty(device="cpu")
+            self.temperature = torch.empty_like(self.temperature, device="cpu")
+        self.head_checkpointing = False
+
+    def forward(self, input_ids, attention_mask, marker_pos, marker_mask, qtype, detach_encoder: bool = False,
+                position_ids=None, option_ids=None):
+        if option_ids is None:
+            h = self.encoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+        else:
+            # Parallel option layout (`parallel_layout`). The head below has no positional
+            # encoding, so with order-blind marker embeddings the logits permute with the options.
+            masks = parallel_option_masks(attention_mask, position_ids, option_ids,
+                                          getattr(self.encoder.config, "sliding_window", None))
+            h = self.encoder(input_ids=input_ids, attention_mask=masks, position_ids=position_ids).last_hidden_state
+        if detach_encoder:
+            h = h.detach()
+        h = h + self.type_emb(qtype)[:, None, :]
+        if self.head is not None:
+            pad = ~attention_mask.bool()
+            for layer in self.head.layers:
+                if self.head_checkpointing and self.training and torch.is_grad_enabled():
+                    # Non-reentrant checkpointing also trains the head when its input
+                    # is frozen. Default RNG preservation keeps dropout consistent.
+                    h = checkpoint(layer, h, src_key_padding_mask=pad, use_reentrant=False)
+                else:
+                    h = layer(h, src_key_padding_mask=pad)
+        idx = marker_pos.clamp(min=0)[:, :, None].expand(-1, -1, h.size(-1))
+        m = torch.gather(h, 1, idx)
+        logits = self.scorer(m).squeeze(-1).float()
+        logits = logits.masked_fill(~marker_mask, -1e4)
+
+        p = torch.softmax(logits.detach(), -1)
+        k = marker_mask.sum(-1).clamp(min=2).float()
+        ent = -(p * torch.log(p.clamp_min(1e-9))).sum(-1) / torch.log(k)
+        if p.size(-1) >= 2:
+            top2 = p.topk(2, -1).values
+        else:
+            # A single-option question has exactly one marker, so p.topk(2, ...)
+            # has nothing to select for the second slot and raises. The answer
+            # is still well-defined: softmax over one logit is 1.0 regardless of
+            # its value, so pad the missing second entry with 0.0 - that gives
+            # the act head top1 - top2 == 1.0, the same "fully decided" signal
+            # it would see for any other unambiguous top-1-vs-rest gap.
+            top1 = p.topk(1, -1).values
+            top2 = torch.cat([top1, torch.zeros_like(top1)], dim=-1)
+        feats = torch.stack([top2[:, 0], top2[:, 0] - top2[:, 1], ent, k / 255.0], -1)
+        pooled = h[:, 0].float()
+        act_input = torch.cat([pooled, feats], -1)
+        # Explicit-dtype exports run without autocast; keep the confidence maths in fp32,
+        # then match the head's weights. Autocast already chooses the linear's input dtype.
+        if not _autocast_enabled(h.device.type):
+            act_input = act_input.to(self.act_head[0].weight.dtype)
+        act_logits = self.act_head(act_input)
+        return logits, act_logits
+
+########## fast.py: FastLaya ##########
+class FastLaya:
+    def __init__(self, model, max_len=1024, use_graphs=True, verbose=False, dtype=torch.bfloat16):
+        """`dtype` is the 16-bit type of the weights and the activations between kernels (the residual stream
+        and every accumulation stay fp32).  Pass the agent's autocast dtype so the fast path runs in the same
+        precision as the stock forward it replaces: bf16 (the shipped checkpoints' default) or fp16."""
+        if dtype not in _KERNEL_DTYPES:
+            raise ValueError("laya fast path supports torch.bfloat16 and torch.float16, got %s" % (dtype,))
+        self.dtype = dt = dtype
+        kd = _KERNEL_DTYPES[dtype]
+        self.m = model
+        enc = model.encoder
+        cfg = enc.config
+        dev = next(model.parameters()).device
+        self.dev = dev
+        self.use_graphs = use_graphs
+        # CUDA graphs reuse static input/output buffers.  Keep the complete
+        # forward under one lock so concurrent callers cannot overwrite those
+        # buffers between replay and head decoding.
+        self._forward_lock = threading.RLock()
+        self.verbose = verbose
+        self.H, self.Dh, self.D = cfg.num_attention_heads, cfg.hidden_size // cfg.num_attention_heads, cfg.hidden_size
+        # The decision head is a separate nn.TransformerEncoderLayer built with its OWN head count
+        # (common.py: `nhead = max(1, d // 64)`), not the encoder's `cfg.num_attention_heads`. The
+        # two agree only when the encoder's head_dim is exactly 64 (every shipped checkpoint), so
+        # reusing `self.H`/`self.Dh` for the head's attention silently mixed the wrong channels on
+        # any checkpoint with a non-64 encoder head_dim. Partition the head by its own heads.
+        self.H_head = max(1, self.D // 64)
+        self.Dh_head = self.D // self.H_head
+        self.F = cfg.intermediate_size
+        self.eps = cfg.norm_eps
+        self.max_len = max_len
+        f32 = lambda t: t.detach().float().contiguous()
+        b16 = lambda t: t.detach().to(dt).contiguous()
+        zeros = torch.zeros(self.D, device=dev)
+        self.zeros = {self.D: zeros, 3 * self.D: torch.zeros(3 * self.D, device=dev), 4 * self.D: torch.zeros(4 * self.D, device=dev),
+                      2 * self.F: torch.zeros(2 * self.F, device=dev)}
+        # --- encoder weights
+        # embeddings are gathered from an exact fp16 copy of the checkpoint values and upcast to fp32, like the stock path
+        self.emb_w = enc.embeddings.tok_embeddings.weight.detach().to(torch.float16).contiguous()
+        self.emb_ln = f32(enc.embeddings.norm.weight)
+        # HF's bidirectional sliding mask keeps keys with |i - j| <= config.sliding_window (= local_attention // 2);
+        # ModernBertAttention.sliding_window is that value + 1 (flash-attn's inclusive convention) and must NOT be used here.
+        win = getattr(cfg, "sliding_window", None) or cfg.local_attention // 2
+        self.layers = []
+        for i, lyr in enumerate(enc.layers):
+            self.layers.append(dict(
+                attn_ln=None if i == 0 else f32(lyr.attn_norm.weight),
+                wqkv=b16(lyr.attn.Wqkv.weight), wo=b16(lyr.attn.Wo.weight),
+                mlp_ln=f32(lyr.mlp_norm.weight), wi=b16(lyr.mlp.Wi.weight), wo2=b16(lyr.mlp.Wo.weight),
+                window=(win if lyr.attention_type == "sliding_attention" else 0), ltype=lyr.attention_type))
+        self.final_ln = f32(enc.final_norm.weight)
+        # --- rotary tables (rounded through the 16-bit dtype exactly like HF does before applying)
+        rot = enc.rotary_emb
+        pos = torch.arange(max_len, device=dev).float()
+        self.rope = {}
+        for lt in set(cfg.layer_types):
+            inv = getattr(rot, f"{lt}_inv_freq").float()
+            scl = getattr(rot, f"{lt}_attention_scaling")
+            fr = torch.outer(pos, inv)
+            self.rope[lt] = ((fr.cos() * scl).to(dt).float().contiguous(), (fr.sin() * scl).to(dt).float().contiguous())
+        # --- decision head (nn.TransformerEncoderLayer, norm_first, relu)
+        self.type_emb = b16(model.type_emb.weight)
+        self.head = []
+        for lyr in model.head.layers:
+            sa = lyr.self_attn
+            self.head.append(dict(
+                n1w=f32(lyr.norm1.weight), n1b=f32(lyr.norm1.bias), n2w=f32(lyr.norm2.weight), n2b=f32(lyr.norm2.bias),
+                in_w=b16(sa.in_proj_weight), in_b=f32(sa.in_proj_bias), out_w=b16(sa.out_proj.weight), out_b=f32(sa.out_proj.bias),
+                l1w=b16(lyr.linear1.weight), l1b=f32(lyr.linear1.bias), l2w=b16(lyr.linear2.weight), l2b=f32(lyr.linear2.bias)))
+        # --- kernels (M is dynamic, so these compile once)
+        D, F = self.D, self.F
+        self.kdtype = kd
+        self.k_qkv = K.gemm_kernel(3 * D, D, dtype=kd)
+        self.k_o = K.gemm_kernel(D, D, dtype=kd)
+        self.k_geglu = K.gemm_geglu_kernel(F, D, dtype=kd)
+        self.k_o2 = K.gemm_kernel(D, F, dtype=kd)
+        self.k_addln = K.add_ln_kernel(D, residual=True, bias=False, eps=self.eps, dtype=kd)
+        self.k_addln_b = K.add_ln_kernel(D, residual=True, bias=True, eps=1e-5, dtype=kd)
+        self.k_ln_b = K.add_ln_kernel(D, residual=False, bias=True, eps=1e-5, dtype=kd)
+        self.k_in = K.gemm_kernel(3 * D, D, bias=True, dtype=kd)
+        self.k_out = K.gemm_kernel(D, D, bias=True, dtype=kd)
+        self.k_ffn1 = K.gemm_kernel(4 * D, D, bias=True, act="relu", dtype=kd)
+        self.k_ffn2 = K.gemm_kernel(D, 4 * D, bias=True, dtype=kd)
+        self._rope_k, self._rope_tab, self._attn_k = None, {}, {}
+        self.graphs = {}
+
+    # ------------------------------------------------------------------ kernels per shape
+    DYNAMIC_MAX_L = 256   # up to here one dynamic-shape attention kernel is as fast as a static one
+    LONG_BUCKET = 64      # beyond it, static kernels per (B, L) bucket of this size
+
+    def rope_k(self):
+        if self._rope_k is None:
+            self._rope_k = K.rope_kernel(self.H, self.Dh, dtype=self.kdtype)
+        return self._rope_k
+
+    def rope_tab(self, ltype, L):
+        key = (ltype, L)
+        if key not in self._rope_tab:
+            cos, sin = self.rope[ltype]
+            self._rope_tab[key] = (cos[:L].contiguous(), sin[:L].contiguous())
+        return self._rope_tab[key]
+
+    def attn_k(self, B, L, window):
+        key = (None, None, window) if L <= self.DYNAMIC_MAX_L else (B, L, window)
+        if key not in self._attn_k:
+            self._attn_k[key] = K.attn_kernel(key[0], key[1], self.H, self.Dh, window=window, dtype=self.kdtype)
+        return self._attn_k[key]
+
+    def attn_k_head(self, B, L):
+        # The decision head's full attention, partitioned by the head's own heads (self.H_head),
+        # not the encoder's. Cached apart from `attn_k` so the two never share a kernel built for
+        # the wrong partition. The head always uses full attention (window 0).
+        key = (None, None, 0, "head") if L <= self.DYNAMIC_MAX_L else (B, L, 0, "head")
+        if key not in self._attn_k:
+            self._attn_k[key] = K.attn_kernel(key[0], key[1], self.H_head, self.Dh_head, window=0, dtype=self.kdtype)
+        return self._attn_k[key]
+
+    # ------------------------------------------------------------------ encoder + head on padded [B, L]
+    def _encode(self, ids, lens, qtype):
+        """ids [B,L] long (padded), lens [B] int32, qtype [B] long -> hidden [B, L, D] fp32"""
+        B, L = ids.shape
+        M, D = B * L, self.D
+        dev = self.dev
+        emb = torch.nn.functional.embedding(ids, self.emb_w).view(M, D).float()
+        # residual stream = embeddings.norm(emb), kept in fp32 exactly like the stock autocast path
+        X = torch.nn.functional.layer_norm(emb, (D,), self.emb_ln, None, self.eps)
+        Y = X.to(self.dtype)                                                            # layer 0 attends to it directly (attn_norm = Identity)
+        qkv = torch.empty(M, 3 * D, device=dev, dtype=self.dtype)
+        O = torch.empty(M, D, device=dev, dtype=self.dtype)
+        G = torch.empty(M, self.F, device=dev, dtype=self.dtype)
+        z = self.zeros
+        nl = len(self.layers)
+        for i, ly in enumerate(self.layers):
+            self.k_qkv(Y, ly["wqkv"], z[3 * D], qkv)                            # Y = attn_norm(X) (layer 0: X itself)
+            cos, sin = self.rope_tab(ly["ltype"], L)
+            self.rope_k()(qkv, cos, sin)
+            self.attn_k(B, L, ly["window"])(qkv.view(B, L, 3, self.H, self.Dh), lens, O.view(B, L, D))
+            self.k_o(O, ly["wo"], z[D], Y)                                      # Y = attn out
+            self.k_addln(X, Y, ly["mlp_ln"], z[D], Y)                           # X += Y ; Y = mlp_norm(X)
+            self.k_geglu(Y, ly["wi"], G)
+            self.k_o2(G, ly["wo2"], z[D], Y)                                    # Y = mlp out
+            nxt = self.layers[i + 1]["attn_ln"] if i + 1 < nl else self.final_ln
+            self.k_addln(X, Y, nxt, z[D], Y)                                    # X += Y ; Y = next norm(X)
+        # decision head: h = final_norm(x) + type_emb ; 2 x pre-norm transformer layers (relu ffn)
+        X = (Y.view(B, L, D).float() + self.type_emb[qtype].float()[:, None, :]).view(M, D).contiguous()   # fp32 stream for the head
+        F1 = torch.empty(M, 4 * D, device=dev, dtype=self.dtype)
+        for j, h in enumerate(self.head):
+            self.k_ln_b(X, Y, h["n1w"], h["n1b"], Y)
+            self.k_in(Y, h["in_w"], h["in_b"], qkv)
+            self.attn_k_head(B, L)(qkv.view(B, L, 3, self.H_head, self.Dh_head), lens, O.view(B, L, D))
+            self.k_out(O, h["out_w"], h["out_b"], Y)
+            self.k_addln_b(X, Y, h["n2w"], h["n2b"], Y)                         # X += attn ; Y = norm2(X)
+            self.k_ffn1(Y, h["l1w"], h["l1b"], F1)
+            self.k_ffn2(F1, h["l2w"], h["l2b"], Y)
+            X = X + Y.float()                                                   # residual (fp32, torch, last op)
+        return X.view(B, L, D)
+
+    def _encode_graphed(self, ids, lens, qtype):
+        key = tuple(ids.shape)
+        g = self.graphs.get(key)
+        if g is None:
+            s_ids, s_lens, s_q = ids.clone(), lens.clone(), qtype.clone()
+            st = torch.cuda.Stream()
+            st.wait_stream(torch.cuda.current_stream())
+            with torch.cuda.stream(st):
+                for _ in range(2):
+                    self._encode(s_ids, s_lens, s_q)       # warm-up (compiles kernels, allocs)
+            torch.cuda.current_stream().wait_stream(st)
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph):
+                s_out = self._encode(s_ids, s_lens, s_q)
+            g = self.graphs[key] = (graph, s_ids, s_lens, s_q, s_out)
+            if self.verbose:
+                print(f"[fast_laya] captured CUDA graph for shape {key}", file=sys.stderr)
+        graph, s_ids, s_lens, s_q, s_out = g
+        s_ids.copy_(ids); s_lens.copy_(lens); s_q.copy_(qtype)
+        graph.replay()
+        return s_out
+
+    # ------------------------------------------------------------------ DecisionModel.forward replacement
+    @torch.no_grad()
+    def forward(self, input_ids, attention_mask, marker_pos, marker_mask, qtype, detach_encoder=False):
+        with self._forward_lock:
+            return self._forward_unlocked(input_ids, attention_mask, marker_pos, marker_mask, qtype, detach_encoder)
+
+    @torch.no_grad()
+    def _forward_unlocked(self, input_ids, attention_mask, marker_pos, marker_mask, qtype, detach_encoder=False):
+        m = self.m
+        N, L0 = input_ids.shape
+        g = 16 if L0 <= self.DYNAMIC_MAX_L else self.LONG_BUCKET
+        L = min(self.max_len, ((L0 + g - 1) // g) * g)
+        B = _bucket_n(N)
+        ids = torch.zeros(B, L, dtype=torch.long, device=self.dev)
+        ids[:N, :L0] = input_ids
+        lens = torch.zeros(B, dtype=torch.int32, device=self.dev)
+        lens[:N] = attention_mask.sum(1).to(torch.int32)
+        qt = torch.zeros(B, dtype=torch.long, device=self.dev)
+        qt[:N] = qtype
+        h = (self._encode_graphed if self.use_graphs else self._encode)(ids, lens, qt)
+        h = h[:N, :L0].float()
+        # ---- scorer / act head (tiny; identical to laya.common.DecisionModel.forward)
+        idx = marker_pos.clamp(min=0)[:, :, None].expand(-1, -1, h.size(-1))
+        mk = torch.gather(h, 1, idx)
+        logits = m.scorer(mk).squeeze(-1).float()
+        logits = logits.masked_fill(~marker_mask, -1e4)
+        p = torch.softmax(logits, -1)
+        k = marker_mask.sum(-1).clamp(min=2).float()
+        ent = -(p * torch.log(p.clamp_min(1e-9))).sum(-1) / torch.log(k)
+        # Choice questions are allowed to contain one criterion.  The stock
+        # DecisionModel handles that case, but topk(2) raises when the marker
+        # dimension has width one.
+        top2 = _top_two(p)
+        feats = torch.stack([top2[:, 0], top2[:, 0] - top2[:, 1], ent, k / 255.0], -1)
+        pooled = h[:, 0].float()
+        act_logits = m.act_head(torch.cat([pooled, feats], -1))
+        return logits, act_logits
+
+########## train.py: load_checkpoint ##########
+def load_checkpoint(model_dir: str):
+    """`(model, tokenizer, cfg)` from a local checkpoint directory or Hub ID, model on CPU in fp32."""
+    from safetensors.torch import load_file
+    from transformers import AutoTokenizer
+
+    from .agent import _fix_tokenizer_config
+
+    model_dir = resolve_checkpoint_dir(model_dir)
+    _fix_tokenizer_config(model_dir)
+    with open(os.path.join(model_dir, "rl_agent_config.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    tok = AutoTokenizer.from_pretrained(os.path.join(model_dir, "tokenizer"))
+    model = build_model(cfg, encoder_dir=os.path.join(model_dir, "encoder"))
+    model.load_state_dict(load_file(os.path.join(model_dir, "model.safetensors")), strict=True)
+    return model.float(), tok, cfg

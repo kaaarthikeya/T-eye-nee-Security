@@ -1,0 +1,28 @@
+{
+  "kind": "final_fit",
+  "lr": 2.5e-05,
+  "epochs": 2,
+  "checkpoint": "final/checkpoint",
+  "fit_ids_file": "final/fit_ids.json",
+  "settings": {
+    "loss": "soft-ce",
+    "head_lr": 0.0001,
+    "weight_decay": 0.01,
+    "freeze_encoder": false,
+    "seed": 0,
+    "calib_frac": 0.1,
+    "calib_max": 400,
+    "encoder_lr": 2.5e-05,
+    "epochs": 2,
+    "micro_batch": 8,
+    "grad_accum": 8
+  },
+  "weights_sha256": "44f48325fa1564450735123a3e7d1f8ac848c57458f12f98d3896053cc8aa58d",
+  "fp32": {
+    "dtypes": {
+      "F32": 206
+    },
+    "all_float_f32": true
+  },
+  "locked_at": "2026-12-02T16:58:15.918648-05:00"
+}

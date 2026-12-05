@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "checkpoint": "final/checkpoint",
+  "settings": {
+    "loss": "soft-ce",
+    "head_lr": 0.0001,
+    "weight_decay": 0.01,
+    "freeze_encoder": false,
+    "seed": 0,
+    "calib_frac": 0.1,
+    "calib_max": 400,
+    "encoder_lr": 2.5e-05,
+    "epochs": 2,
+    "micro_batch": 8,
+    "grad_accum": 8
+  },
+  "weights_sha256": "44f48325fa1564450735123a3e7d1f8ac848c57458f12f98d3896053cc8aa58d",
+  "fp32": {
+    "dtypes": {
+      "F32": 206
+    },
+    "all_float_f32": true
+  },
+  "fit": {
+    "epoch_loss": [
+      0.01172450019822485,
+      0.0007753097194601222
+    ],
+    "train_items": 231545,
+    "calibration_items": 400,
+    "timings": {
+      "startup_s": 84.67356944084167,
+      "train_loop_s": 9058.897377729416,
+      "save_s": 1.228602409362793
+    },
+    "wall_s": 9154.703413009644
+  },
+  "fit_states": 77315,
+  "reload_check": {
+    "status": "complete",
+    "load_s": 6.324178457260132,
+    "probabilities": 90
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "model": "C:\\Users\\Sasha\\Documents\\ondevice_ml\\state_genetation\\runs\\tracker-dec02\\final\\checkpoint",
+  "data": "C:\\Users\\Sasha\\Documents\\ondevice_ml\\state_genetation\\runs\\tracker-dec02\\data\\board_sample.jsonl",
+  "out": "C:\\Users\\Sasha\\Documents\\ondevice_ml\\state_genetation\\runs\\tracker-dec02\\handoff\\board_reference_scores.jsonl",
+  "device": "cuda:0",
+  "batch_size": 1,
+  "result": "C:\\Users\\Sasha\\Documents\\ondevice_ml\\state_genetation\\runs\\tracker-dec02\\handoff\\board_reference_scores_score.json"
+}
