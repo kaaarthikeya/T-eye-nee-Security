@@ -31,6 +31,9 @@ state_genetation/model_training_data/labeled/all_data.jsonl
 # train_tracker.py run folders: base model, checkpoints, predictions
 state_genetation/runs/
 
+# tracker model compression outputs
+state_genetation/compression/runs/
+
 # UCF-Crime videos (~60 GB), local only
 state_genetation/videos/
 
