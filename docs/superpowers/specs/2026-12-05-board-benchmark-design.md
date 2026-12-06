@@ -122,10 +122,10 @@ scenes are gone.
 
 ## Tonight vs morning
 
-**Tonight** (if the board is plugged in): Phase 0; write the code; checks 1, 3, 4; Phase 1
-framing (camera must not move afterwards); ask the teammate for `laya.fp32.onnx` and B's format.
+**Tonight:** write the code; checks 1, 3, 4; Phase 0 if the board is plugged in; ask the teammate
+for `laya.fp32.onnx` and B's format.
 
-**Morning:** Phase 2 live session (2 actors), Phase 3 replay for A and B, Phase 4 fidelity, start
+**Morning:** Phase 1 framing (camera must not move afterwards), Phase 2 live session (2 actors), Phase 3 replay for A and B, Phase 4 fidelity, start
 Phase 5 for B, `report.py` tables. If the FP32 ONNX hasn't arrived, the live session runs with B
 loaded and A is replayed on the saved states once its file arrives.
 
