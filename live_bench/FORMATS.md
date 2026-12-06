@@ -46,8 +46,10 @@ Frame-mode VIEW also carries `people` (int). Boxes are only people and build_sta
   "detect": {"people": int, "speed": "stationary"|"moving"|"moving fast"|null, "close": bool|null,
   "bag": bool|null} | null, "frame": "frames/0001.jpg", "clip": "clips/0001.mp4",
   "clip_fps": 15.0, "track_frames": 5, "ms": {"capture", "track", "model", "total"},
-  "people": int, "boxes": [...same as VIEW...], "state": str, "answers": {q: float},
+  "people": int, "boxes": [...same as VIEW...], "track_boxes": [[...boxes...] per tracked frame], "state": str, "answers": {q: float},
   "cpu_pct", "rss_mb", "peak_rss_mb", "temp_c", "watts"}`
+  `track_boxes[i]` are the boxes of the i-th tracked frame (clip frame `int((i + 0.5) * n / k)`, see
+  `clipstate.subsample`); `boxes` = `track_boxes[-1]`.
   `detect.bag` means a backpack/handbag/suitcase appears in the state's Objects field.
 - `replay.jsonl` (mode replay), one row per state:
   `{"i", "id", "source": "board_sample"|"live", "state", "expected": {q: bool} | null,

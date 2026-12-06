@@ -21,6 +21,7 @@ pin_training/laya-export-tools/
 # live_bench: local run log and camera framing checks (results/ is tracked)
 live_bench/run.log
 live_bench/framing/
+live_bench/demo/
 
 # actual videos
 *.mp4
@@ -56,3 +57,6 @@ paper/*.synctex.gz
 # model weights (checkpoints live on the shared Drive)
 *.safetensors
 state_genetation/tracker_handoff/tracker-dec02_checkpoint/
+
+# PyTorch checkpoints (model B etc.): ~1 GB, kept out of git
+*.safetensors

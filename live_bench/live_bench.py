@@ -300,7 +300,8 @@ def live_mode():
             row = {"tick": tick, "t": round(time.time(), 3), "scene": scene and scene["name"], "scene_tick": k,
                    "round": rnd, "expected": expected, "detect": scene and scene.get("detect"),
                    "frame": frame_rel, "clip": clip_rel, "clip_fps": round(fps, 2), "track_frames": len(sub),
-                   "ms": ms, "people": sum(b["cls"] == "person" for b in boxes), "boxes": boxes, "state": state,
+                   "ms": ms, "people": sum(b["cls"] == "person" for b in boxes), "boxes": boxes,
+                   "track_boxes": [boxes_of(d) for d in dets], "state": state,
                    "answers": answers, "cpu_pct": cpu, "rss_mb": mem_mb("VmRSS"), "peak_rss_mb": mem_mb("VmHWM"),
                    "temp_c": temp_c(), "watts": power_w()}
             log.write(json.dumps(row) + "\n")
