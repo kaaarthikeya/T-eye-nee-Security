@@ -22,6 +22,7 @@ pin_training/laya-export-tools/
 live_bench/run.log
 live_bench/framing/
 live_bench/demo/
+live_bench/results/*/clips/   # capture clips (source footage), kept off git
 
 # actual videos
 *.mp4
