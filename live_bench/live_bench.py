@@ -3,7 +3,7 @@
 Three modes (formats in FORMATS.md, plan in docs/superpowers/specs/2026-12-05-board-benchmark-design.md):
   frame   live view for framing: track every frame, no Laya          python live_bench.py frame
   live    scripted scenes: 3 s clip -> state -> model, saves clips     python live_bench.py live --model DIR --scenes scenes.json --repeat 2
-  replay  same states through one model: speed, RAM, power            python live_bench.py replay --model DIR --states a.jsonl b.jsonl
+  replay  same states through one model: speed, RAM                   python live_bench.py replay --model DIR --states a.jsonl b.jsonl
 Run from the Mac via ./run.sh (speaks SAY: lines, clicks on CAPTURE, shows VIEW lines in the browser).
 Smoke test without a camera: --camera some_clip.mp4
 """
@@ -34,7 +34,6 @@ ap.add_argument("--ticks", type=int, default=0, help="frame: stop after N frames
 ap.add_argument("--clip-s", type=float, default=3.0, help="live: seconds per clip (= state window)")
 ap.add_argument("--track-frames", type=int, default=5, help="live: frames of each clip that get tracked on the board")
 ap.add_argument("--states", type=Path, nargs="+", help="replay: jsonl files (board_sample.jsonl, a live run's ticks.jsonl)")
-ap.add_argument("--idle-s", type=float, default=60.0, help="replay: idle power baseline before loading")
 ap.add_argument("--out", type=Path, default=HERE / "results")
 args = ap.parse_args()
 if args.mode != "frame" and not args.model:
@@ -58,12 +57,6 @@ def temp_c():
         return int(Path("/sys/class/thermal/thermal_zone0/temp").read_text()) / 1000
     except OSError:
         return None
-
-
-def power_w():
-    """Sum of hwmon power sensors (microwatts) if the board has any, else None."""
-    vals = [int(p.read_text()) for p in Path("/sys/class/hwmon").glob("hwmon*/power*_input")] if Path("/sys/class/hwmon").exists() else []
-    return round(sum(vals) / 1e6, 3) if vals else None
 
 
 def cpu_s():
@@ -113,7 +106,7 @@ name = args.name or (args.model.name if args.model else None)
 run = args.out / f"{stamp}_{args.mode}{'_' + name if name else ''}_t{args.threads}"
 meta = {"run_id": run.name, "mode": args.mode, "started_utc": stamp, "threads": args.threads, "model": None,
         "camera": args.camera, "scenes": None, "repeat": args.repeat, "host": platform.node(),
-        "platform": platform.platform(), "temp_c_at_start": temp_c(), "idle_watts": None,
+        "platform": platform.platform(), "temp_c_at_start": temp_c(),
         "versions": {"onnxruntime": ort.__version__, "opencv": cv2.__version__, "numpy": np.__version__}}
 if args.mode != "frame":
     (run / "frames").mkdir(parents=True)
@@ -239,7 +232,7 @@ def frame_mode():
             boxes = boxes_of(dets)
             view(mode="frame", tick=n, boxes=boxes, people=sum(b["cls"] == "person" for b in boxes),
                  ms={"track": round(ms)}, fps=round(fps, 2), rss_mb=mem_mb("VmRSS"), temp_c=temp_c(),
-                 watts=power_w(), warnings=edge_warnings(boxes), jpeg=jpeg_b64(f))
+                 warnings=edge_warnings(boxes), jpeg=jpeg_b64(f))
             print(f"[{n}] {ms:.0f} ms  {fps:.2f} fps  people {sum(b['cls'] == 'person' for b in boxes)}", flush=True)
     except KeyboardInterrupt:
         pass
@@ -317,7 +310,7 @@ def live_mode():
                    "ms": ms, "people": sum(b["cls"] == "person" for b in boxes), "boxes": boxes,
                    "track_boxes": [boxes_of(d) for d in dets], "state": state,
                    "answers": answers, "cpu_pct": cpu, "rss_mb": mem_mb("VmRSS"), "peak_rss_mb": mem_mb("VmHWM"),
-                   "temp_c": temp_c(), "watts": power_w()}
+                   "temp_c": temp_c()}
             log.write(json.dumps(row) + "\n")
             log.flush()
             view(mode="live", tick=tick, scene=row["scene"], title=scene and scene["title"],
@@ -325,7 +318,7 @@ def live_mode():
                  scene_ticks=scene and scene["ticks"], round=rnd, rounds=args.repeat, state=state, boxes=boxes,
                  answers=answers, expected=expected, model=name, ms=ms,
                  score={"correct": correct, "total": total} if total else None, fps=None,
-                 rss_mb=row["rss_mb"], temp_c=row["temp_c"], watts=row["watts"], warnings=edge_warnings(boxes),
+                 rss_mb=row["rss_mb"], temp_c=row["temp_c"], warnings=edge_warnings(boxes),
                  jpeg=jpeg_b64(sub[-1]))
             where = f" {scene['name']} {k}/{scene['ticks']}" if scene else ""
             print(f"[{tick}/{len(plan)}]{where} capture {ms['capture']} track {ms['track']} model {model_ms:.0f} ms | {state}\n"
@@ -347,30 +340,18 @@ def replay_mode():
                 r = json.loads(line)
                 rows.append({"id": r.get("id") or f"tick{r['tick']:04d}", "source": "live" if "tick" in r else "board_sample",
                              "state": r["state"], "expected": r.get("expected")})
-    sensor = power_w() is not None
-    say(f"Replay of {len(rows)} states on {name}. Idle baseline for {args.idle_s:.0f} seconds."
-        + ("" if sensor else " No power sensor: read the meter now, idle."))
-    samples = []
-    t_end = time.perf_counter() + args.idle_s
-    while time.perf_counter() < t_end:
-        samples.append(power_w())
-        time.sleep(1)
-    meta["idle_watts"] = round(statistics.mean(samples), 3) if sensor else None
+    say(f"Replay of {len(rows)} states on {name}.")
     load_model()
     save_meta()
-    if not sensor:
-        say("Model loaded. Read the meter now, loaded and idle. Inference starts in 15 seconds.")
-        time.sleep(15)
-        say("Inference running. Read the meter now, and once more before it finishes.")
     with (run / "replay.jsonl").open("w") as log:
         for i, r in enumerate(rows, 1):
             answers, ms, cpu = predict(r["state"])
             out = {"i": i, **r, "answers": answers, "ms": ms, "cpu_pct": cpu, "rss_mb": mem_mb("VmRSS"),
-                   "peak_rss_mb": mem_mb("VmHWM"), "temp_c": temp_c(), "watts": power_w()}
+                   "peak_rss_mb": mem_mb("VmHWM"), "temp_c": temp_c()}
             log.write(json.dumps(out) + "\n")
             log.flush()
             view(mode="replay", tick=i, state=r["state"], answers=answers, expected=r["expected"], model=name,
-                 ms={"model": ms}, rss_mb=out["rss_mb"], temp_c=out["temp_c"], watts=out["watts"], boxes=[], jpeg=None)
+                 ms={"model": ms}, rss_mb=out["rss_mb"], temp_c=out["temp_c"], boxes=[], jpeg=None)
             print(f"[{i}/{len(rows)}] {r['source']} {ms:.0f} ms {out['temp_c']}°C", flush=True)
     meds = statistics.median(json.loads(l)["ms"] for l in open(run / "replay.jsonl"))
     say(f"Replay finished. {name} took {meds / 1000:.1f} seconds per decision.")

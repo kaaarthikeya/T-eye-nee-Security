@@ -21,8 +21,7 @@ python3 live_bench/report.py live_bench/results/*_replay_A_* \
   --pc-ref state_genetation/compression/runs/tracker-dec02/check2a_board_sample.jsonl
 ```
 
-Pass: **Board = PC 0/90 mismatches**. `live_bench/board_survey.txt` says whether there is a power
-sensor (an `hwmon` line with `power*`). If not: USB-C meter between charger and board.
+Pass: **Board = PC 0/90 mismatches**.
 
 If the replay of A is killed or swaps hard (FP32 ~1.6 GB on a 3.6 GB board), that is a result:
 note peak RSS from `replay.jsonl` and move on; the live session then runs with B.
@@ -79,16 +78,17 @@ scp -r "$HOST:laya/live_bench/results/*_live_A_*" live_bench/results/
 
 ## 3. Replay per model on the board (you start it in Terminal, ~20–30 min each, unattended)
 
-The same 78 states (30 frozen + 48 from the live session) through each model, with a power
-baseline first. No sensor: the board speaks "read the meter now" at idle / loaded / inference;
-type the readings into `results/<run>/power.json` as `{"idle_w": .., "loaded_w": .., "infer_w": ..}`.
+The same 78 states (30 frozen + 48 from the live session) through each model. No camera, no
+speech, no browser preview: plain ssh from the repo root, `VIEW` lines dropped.
 
 ```sh
-LIVE=$(ssh $HOST 'ls -d ~/laya/live_bench/results/*_live_A_* | tail -1')
-cd live_bench && ./run.sh replay --model $A --name A --states board_sample.jsonl $LIVE/ticks.jsonl
-# B, after: HOST=$HOST live_bench/setup_board.sh <B bundle dir> B
-./run.sh replay --model /home/arduino/laya/models/B --name B --states board_sample.jsonl $LIVE/ticks.jsonl
-scp -r "$HOST:laya/live_bench/results/*_replay_*" results/
+scp live_bench/live_bench.py $HOST:laya/live_bench/   # once, after any change to it
+LIVE=/home/arduino/laya/live_bench/results/20261206T193845Z_live_A_t4
+for M in A B; do   # B must be on the board first: HOST=$HOST live_bench/setup_board.sh <B bundle dir> B
+  ssh $HOST "cd ~/laya/live_bench && ~/laya-env/bin/python -u live_bench.py replay --model /home/arduino/laya/models/$M \
+    --name $M --states board_sample.jsonl $LIVE/ticks.jsonl" 2>&1 | grep -v '^VIEW'
+done
+scp -r "$HOST:laya/live_bench/results/*_replay_*" live_bench/results/
 ```
 
 ## 4. Fidelity (Claude, Mac, ~5 min)

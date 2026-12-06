@@ -14,8 +14,7 @@ run() { ssh -o ConnectTimeout=10 "$HOST" "$@"; }
 
 echo "== survey"
 run 'hostname; uname -m; ~/laya-env/bin/python --version; free -m; df -h ~ | tail -1; nproc;
-     echo hwmon:; for d in /sys/class/hwmon/hwmon*; do echo " $d $(cat $d/name 2>/dev/null): $(ls $d | grep -E "^(power|curr|in|energy)[0-9]+_input" | tr "\n" " ")"; done;
-     echo power_supply: $(ls /sys/class/power_supply 2>/dev/null); echo temp $(cat /sys/class/thermal/thermal_zone0/temp);
+     echo temp $(cat /sys/class/thermal/thermal_zone0/temp);
      v4l2-ctl --list-devices 2>/dev/null | head -8;
      ~/laya-env/bin/pip list 2>/dev/null | grep -i -E "^(torch|ultralytics|onnxruntime|laya|opencv|numpy) "' | tee live_bench/board_survey.txt
 
@@ -35,9 +34,9 @@ run "cd ~/laya/models/$NAME && sha256sum laya.onnx* | head -2; cat sha256.txt"
 echo "== YOLO + tracker speed on the camera (20 frames, nothing saved)"
 run "cd ~/laya/live_bench && $PY -u live_bench.py frame --ticks 20 2>&1 | grep -E '^\[|Error|error' | tail -6"
 
-echo "== check 3: replay the 30 board states on $NAME (power baseline 30 s)"
+echo "== check 3: replay the 30 board states on $NAME"
 run "cd ~/laya/live_bench && $PY -u live_bench.py replay --model ~/laya/models/$NAME --name $NAME \
-     --states board_sample.jsonl --idle-s 30 2>&1 | grep -v '^VIEW' | tail -12"
+     --states board_sample.jsonl 2>&1 | grep -v '^VIEW' | tail -12"
 mkdir -p live_bench/results
 scp -rq "$HOST:laya/live_bench/results/*_replay_${NAME}_*" live_bench/results/
 echo "done; compare with: python live_bench/report.py live_bench/results/*_replay_${NAME}_* --pc-ref <PC answers for this file>"

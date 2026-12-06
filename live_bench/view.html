@@ -70,7 +70,7 @@
       <div class="stat"><b id="s_ms"></b><span>s per decision</span></div>
       <div class="stat"><b id="s_score"></b><span>correct / total</span></div>
       <div class="stat"><b id="s_ram"></b><span>RAM</span></div>
-      <div class="stat"><b id="s_env"></b><span>temp · power</span></div>
+      <div class="stat"><b id="s_env"></b><span>temp</span></div>
     </div>
   </div>
 </div>
@@ -99,7 +99,7 @@ function framing(v) {
   const ms = v.ms || {};
   $("fv").querySelector(".strip").innerHTML =
     `FRAMING · people ${people} · motion ${esc(motion)}<br>` +
-    `track ${num(ms.track, 0, " ms")} · ${num(v.fps, 1, " fps")} · ${num(v.temp_c, 0, " °C")} · ${num(v.watts, 1, " W")}`;
+    `track ${num(ms.track, 0, " ms")} · ${num(v.fps, 1, " fps")} · ${num(v.temp_c, 0, " °C")}`;
   const hud = $("fv").querySelector(".hud"), w = v.warnings || [];
   hud.innerHTML = w.map(x => "⚠ " + esc(x)).join("<br>");
   hud.classList.toggle("hidden", !w.length);
@@ -128,7 +128,7 @@ function run(v) {
   $("s_ms").textContent = num(ms.model == null ? null : ms.model / 1000, 1, " s");
   $("s_score").textContent = v.score ? `${v.score.correct} / ${v.score.total}` : "–";
   $("s_ram").textContent = num(v.rss_mb == null ? null : v.rss_mb / 1024, 1, " GB");
-  $("s_env").textContent = `${num(v.temp_c, 0, "°")} · ${num(v.watts, 1, " W")}`;
+  $("s_env").textContent = num(v.temp_c, 0, "°");
 }
 
 new EventSource("/events").onmessage = ev => {

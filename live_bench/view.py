@@ -72,7 +72,7 @@ def tick_to_view(row, run_dir, rows, score, model):
         "round": row.get("round"), "rounds": max((r.get("round") or 1 for r in rows), default=1),
         "state": row.get("state"), "boxes": row.get("boxes") or [], "answers": ans, "expected": exp,
         "model": model, "ms": row.get("ms") or {}, "score": dict(score), "fps": None,
-        "rss_mb": row.get("rss_mb"), "temp_c": row.get("temp_c"), "watts": row.get("watts"),
+        "rss_mb": row.get("rss_mb"), "temp_c": row.get("temp_c"),
         "warnings": [], "jpeg": jpeg,
     }
 

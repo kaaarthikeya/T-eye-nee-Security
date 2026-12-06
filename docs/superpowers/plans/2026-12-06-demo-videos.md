@@ -518,7 +518,7 @@ git commit -m "render_demo.py: title and scene cards, full.mp4 YouTube cut"
 ### Task 4: `report.py`: sources, "not run" stubs, B vs A table; runbook
 
 **Files:**
-- Modify: `live_bench/report.py` (`table`, `power`, `main`; add `joules`, `b_vs_a`, `sources`, `report`, `selftest`)
+- Modify: `live_bench/report.py` (`table`, `main`; add `b_vs_a`, `sources`, `report`, `selftest`)
 - Modify: `live_bench/RUNBOOK.md` (new section after step 4)
 - Modify: `docs/superpowers/specs/2026-12-06-demo-videos-design.md` (`--md` → stdout redirect)
 
@@ -560,23 +560,9 @@ Expected: `NameError: name 'report' is not defined`.
         return f"### {title}\n\n_not run: no input for this table_\n"
 ```
 
-Replace `power` with:
+Add:
 
 ```python
-def joules(run):
-    """(idle W, inference W, J per decision); None where unknown."""
-    idle = run["meta"].get("idle_watts") or run["power"].get("idle_w")
-    w = [r["watts"] for r in run["rows"] if r.get("watts") is not None]
-    infer = statistics.fmean(w) if w else run["power"].get("infer_w")
-    s = med([secs(r) for r in run["rows"]])
-    return idle, infer, (infer - idle) * s if None not in (idle, infer, s) else None
-
-
-def power(replays):
-    out = [[run["name"], model_name(run)] + [f(v) for v in joules(run)] for run in replays]
-    return table("Power (replay)", ["run", "model", "idle W", "inference W", "J per decision"], out)
-
-
 def b_vs_a(replays):
     """First replay of each of the first two models, side by side, with the ratio second / first."""
     by = {}
@@ -592,8 +578,7 @@ def b_vs_a(replays):
         return {"median s/state": (med(s), "{:.2f}"), "p90 s/state": (p90(s), "{:.2f}"),
                 "file MB": (m.get("size_mb"), "{:.0f}"), "load s": (m.get("load_s"), "{:.1f}"),
                 "peak RSS MB": (max((r["peak_rss_mb"] for r in rows if r.get("peak_rss_mb") is not None),
-                                    default=None), "{:.0f}"),
-                "J per decision": (joules(run)[2], "{:.1f}")}
+                                    default=None), "{:.0f}")}
     sa, sb = stats(a), stats(b)
     rows = [[k, f(va, fmt), f(sb[k][0], fmt), f"{sb[k][0] / va:.2f}×" if va and sb[k][0] is not None else DASH]
             for k, (va, fmt) in sa.items()]
@@ -611,7 +596,7 @@ def report(run_dirs, pc_refs, test_metrics):
     runs = [r for r in map(load, run_dirs) if r]
     lives, replays = [r for r in runs if r["live"]], [r for r in runs if not r["live"]]
     parts = [sources(runs, pc_refs, test_metrics), b_vs_a(replays), detection(lives), fidelity_table(lives),
-             decisions(lives, replays), board_pc(replays, pc_refs), speed(replays), power(replays),
+             decisions(lives, replays), board_pc(replays, pc_refs), speed(replays),
              end_to_end(lives), test_set(test_metrics)]
     return "\n".join(p for p in parts if p)
 ```

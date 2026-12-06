@@ -84,7 +84,6 @@ models have a value:
 |---|---|
 | Speed | s per decision (median, p90), load + warm-up, camera → decision (live, A only) |
 | Resources | peak RAM, model file size, CPU %, max °C |
-| Power | idle W, inference W, J per decision |
 | Accuracy | live per scene and per question; 8,590-state test set; Board = PC agreement |
 | CV pipeline | detection accuracy per scene; board vs PC state agreement (fidelity) |
 

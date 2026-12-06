@@ -32,7 +32,7 @@ def load(d):
     live = (d / "ticks.jsonl").exists()
     rows = jsonl(d / ("ticks.jsonl" if live else "replay.jsonl"))
     return {"name": meta.get("run_id", d.name), "meta": meta, "live": live, "rows": rows,
-            "dir": str(d), "fidelity": maybe(d / "fidelity.json"), "power": maybe(d / "power.json") or {}}
+            "dir": str(d), "fidelity": maybe(d / "fidelity.json")}
 
 
 def med(xs):
@@ -178,20 +178,6 @@ def speed(replays):
                                                   "median s/state", "p90 s/state", "peak RSS MB", "CPU %", "max °C"], out)
 
 
-def joules(run):
-    """(idle W, inference W, J per decision); None where unknown."""
-    idle = run["meta"].get("idle_watts") or run["power"].get("idle_w")
-    w = [r["watts"] for r in run["rows"] if r.get("watts") is not None]
-    infer = statistics.fmean(w) if w else run["power"].get("infer_w")
-    s = med([secs(r) for r in run["rows"]])
-    return idle, infer, (infer - idle) * s if None not in (idle, infer, s) else None
-
-
-def power(replays):
-    out = [[run["name"], model_name(run)] + [f(v) for v in joules(run)] for run in replays]
-    return table("Power (replay)", ["run", "model", "idle W", "inference W", "J per decision"], out)
-
-
 def b_vs_a(replays, pc_refs):
     """First replay of each of the first two models, side by side, with the ratio second / first."""
     by = {}
@@ -204,12 +190,11 @@ def b_vs_a(replays, pc_refs):
     def stats(run):
         m, rows = run["meta"].get("model") or {}, run["rows"]
         s = [secs(r) for r in rows]
-        idle, infer, j = joules(run)
         return {"median s/state": (med(s), "{:.2f}"), "p90 s/state": (p90(s), "{:.2f}"),
                 "file MB": (m.get("size_mb"), "{:.0f}"), "load s": (m.get("load_s"), "{:.1f}"),
-                "peak RSS MB": (peak_rss(rows), "{:.0f}"), "J per decision": (j, "{:.1f}"),
+                "peak RSS MB": (peak_rss(rows), "{:.0f}"),
                 "warmup s": (m.get("warmup_s"), "{:.1f}"), "CPU %": (cpu(rows), "{:.0f}"),
-                "max °C": (max_temp(rows), "{:.1f}"), "idle W": (idle, "{:.2f}"), "inference W": (infer, "{:.2f}")}
+                "max °C": (max_temp(rows), "{:.1f}")}
     sa, sb = stats(a), stats(b)
     rows = [[k, f(va, fmt), f(sb[k][0], fmt), f"{sb[k][0] / va:.2f}×" if va and sb[k][0] is not None else DASH]
             for k, (va, fmt) in sa.items()]
@@ -239,7 +224,7 @@ def report(run_dirs, pc_refs, test_metrics):
     runs = [r for r in map(load, run_dirs) if r]
     lives, replays = [r for r in runs if r["live"]], [r for r in runs if not r["live"]]
     parts = [sources(runs, pc_refs, test_metrics, missing), b_vs_a(replays, pc_refs), detection(lives), fidelity_table(lives),
-             decisions(lives, replays), board_pc(replays, pc_refs), speed(replays), power(replays),
+             decisions(lives, replays), board_pc(replays, pc_refs), speed(replays),
              end_to_end(lives), test_set(test_metrics)]
     return "\n".join(p for p in parts if p)
 

@@ -75,9 +75,7 @@ unchanged from the shared Drive).
       `mem_mb`, `temp_c`, `sha12`; `mem_mb` / `temp_c` return `None` off Linux so the Mac smoke test runs.
 - [ ] `VIEW {json}` line per frame/capture, printed after the timed section: `mode, tick, scene,
       scene_tick, scene_ticks, title, state, boxes[[x1,y1,x2,y2,id,cls,lying?]], answers{q:p},
-      expected, ms{capture,track,model}, rss_mb, temp_c, watts, score{correct,total}, jpeg (base64)`.
-- [ ] `power_w()`: sum of any `power*_input` (µW) in `/sys/class/hwmon/*`, else `None`; when
-      `None`, `replay` speaks "read the meter now" at idle / loaded / inferring.
+      expected, ms{capture,track,model}, rss_mb, temp_c, score{correct,total}, jpeg (base64)`.
 - [ ] `scenes.json`: the six scenes from the spec with `expected` and `detect`.
 - [ ] Smoke test (spec check 4): `live --camera prototypes/method_a/clip.mp4 --ticks 3 --model
       <A export>` on the Mac, then `replay --states handoff/board_sample.jsonl` on 3 states.
@@ -102,8 +100,8 @@ unchanged from the shared Drive).
       with the board state in `ticks.jsonl`: identical %, per field (people, track speed words,
       close-to, objects, motion).
 - [ ] `report.py <run_dirs...>`: the metric tables from the spec (CV, state, accuracy, speed,
-      resources, power, end to end), reading `ticks.jsonl`, `replay.jsonl`, `fidelity.json`,
-      `power.json`, `*_test_metrics.json`.
+      resources, end to end), reading `ticks.jsonl`, `replay.jsonl`, `fidelity.json`,
+      `*_test_metrics.json`.
 - [ ] Run on the smoke-test outputs; commit.
 
 ### Task 6: Runbook + board Phase 0

@@ -6,7 +6,7 @@ Date: 2026-12-05. Status: design approved in conversation, waiting on spec revie
 
 Measure, for the report, how the trained tracker-state Laya model (**A**) and the teammate's
 pruned/quantized model (**B**) perform on the Arduino UNO Q: inference speed, resource use,
-power/energy, accuracy after compression, and the CV stages that feed them (detection, state
+accuracy after compression, and the CV stages that feed them (detection, state
 extraction). Hands-on time for A: about 2 h. When B arrives: about 30 min on the board, plus a PC
 accuracy run.
 
@@ -41,7 +41,6 @@ the check against the PyTorch checkpoint, not from who ran the export.
 | Decision | live accuracy | correct answers per scene vs scene `expected` | board, live states replayed |
 | Decision | speed | median / p90 s per three-question state, 4 threads, after warm-up; load + warm-up s | board |
 | Resources | file MB, peak RSS MB, CPU %, max °C | `/proc`, sysfs | board |
-| Power | idle W, inference W, J per decision = (W_infer − W_idle) × s per decision | sysfs sensor if present, else USB-C meter | board |
 | End to end | camera → decision s | capture + track + model | board |
 
 Probabilities are near 0 or 1 (temperatures stayed 1.0), so flips and ΔP(yes) are the measures that
@@ -56,10 +55,10 @@ board), and B never needs the scenes re-acted.
 
 | Phase | What | Runs | Time |
 |---|---|---|---|
-| 0 | Board setup: power sensor check, Ultralytics/torch install, copy files, YOLO+track speed, FP32 fits? | once | ~30 min |
+| 0 | Board setup: Ultralytics/torch install, copy files, YOLO+track speed, FP32 fits? | once | ~30 min |
 | 1 | Framing with the live Mac preview | once | ~10 min |
 | 2 | Live session, model A: 6 scenes × 4 captures × 2 rounds = 48 | once | ~40 min |
-| 3 | Board replay: 30 frozen + 48 live states, with power phases | per model | ~20–30 min |
+| 3 | Board replay: 30 frozen + 48 live states | per model | ~20–30 min |
 | 4 | PC fidelity on saved clips | once | ~5 min |
 | 5 | PC accuracy on 8,590 test states (≈3 h on teammate's PC CPU) | B only | unattended |
 
@@ -86,7 +85,7 @@ scenes are gone.
 - `live --model A --scenes scenes.json --repeat 2`: per capture record 3 s at 15 fps → save
   `clips/NNNN.mp4` → track 5 evenly spaced frames → `build_state(frames, fps=5/3, window_s=3)` →
   predict → `ticks.jsonl` row + `VIEW` line.
-- `replay --model X --states F.jsonl`: 60 s idle power baseline → load → warm-up → predict each
+- `replay --model X --states F.jsonl`: load → warm-up → predict each
   state → `replay.jsonl` + `summary.json`.
 - Detection and tracking: `ultralytics.YOLO("yolo11n.onnx").track(conf=0.3, imgsz=640,
   tracker="bytetrack.yaml", persist=True)`, the training settings. `build_state()` is imported
@@ -115,8 +114,6 @@ scenes are gone.
 - FP32 OOM or heavy swap: `replay` records peak RSS and the failure as the result; the demo uses B.
 - Ctrl-C: everything captured so far is saved; `report.py` rebuilds from it.
 - Temperature is logged per capture; let the board cool between replays if above ~80 °C.
-- No power sensor: the script speaks "read the meter now" at idle / load / inference and the
-  readings go into `power.json` by hand.
 
 ## Checks
 
@@ -147,8 +144,8 @@ measured on the first 50 states and the estimate updated.
 | Claude | Check 1 (serializer on a UCF clip), check 4 (smoke test on a clip), check 5 (viewer replay) | code | ~20 min |
 | Claude | Write `live_bench/RUNBOOK.md` for tomorrow: exact commands, scene script, what you'll hear | code | ~15 min |
 | Claude, **overnight** | Phase 5 for A on the Mac: A's ONNX on all 8,590 test states, so A and B get accuracy from the same runtime | export, check 2 passed | ~2–4 h unattended |
-| Claude, **overnight**, only if the board is plugged in | Phase 0: read power sensors, install Ultralytics/torch in `~/laya-env`, copy A bundle + YOLO + code, measure YOLO+track fps, load A once to see if FP32 fits | board on network | ~1 h unattended |
-| You | Optional: plug the board in (power + camera + WiFi) and tell Claude, so Phase 0 runs overnight | | 5 min |
+| Claude, **overnight**, only if the board is plugged in | Phase 0: install Ultralytics/torch in `~/laya-env`, copy A bundle + YOLO + code, measure YOLO+track fps, load A once to see if FP32 fits | board on network | ~1 h unattended |
+| You | Optional: plug the board in (camera + WiFi) and tell Claude, so Phase 0 runs overnight | | 5 min |
 | You | Ask the pruning teammate what B will be: pruned checkpoint? quantized by them or by us? ETA? | | 5 min |
 | You | Line up the second actor and a backpack/handbag prop | | |
 
@@ -160,12 +157,11 @@ measured on the first 50 states and the estimate updated.
 | Claude | Phase 0, if it didn't run overnight | board on network | ~1 h, you can do Phase 1 prep meanwhile |
 | You | Phase 1 framing: place camera, mark the acting area, check the live preview, then don't move the camera | board + Phase 0 | ~10 min |
 | You (+ 2nd actor) | Phase 2 live session with A: follow the spoken scene script | framing done | ~40 min |
-| You, only if no power sensor | Read the USB-C meter when the script says so (idle / load / inference) | meter | a few readings per replay |
 | Claude | Phase 3 replay of A on the board (30 frozen + 48 live states) | Phase 2 | ~30 min unattended |
 | Claude | Phase 4 fidelity: re-track the saved clips on the Mac at 15 fps, compare with board states | Phase 2 | ~5 min |
 | You | Get B from the teammate (files onto this Mac or the Drive) | teammate | |
 | Claude | Export B (if it's a checkpoint), check 2 for B, Phase 3 replay of B, Phase 5 for B on the Mac | B files | ~30 min board + ~2–4 h unattended |
-| Claude | `report.py` tables for the report: CV, state, accuracy, speed, resources, power, end to end | all phases | ~15 min |
+| Claude | `report.py` tables for the report: CV, state, accuracy, speed, resources, end to end | all phases | ~15 min |
 | You | Read the tables, decide what goes in the report | | |
 
 If B arrives late, everything for A is finished and B's rows are filled in whenever its files land:
@@ -179,5 +175,4 @@ no scenes to re-act.
 | torch/Ultralytics won't install or costs too much RAM on the board | numpy ByteTrack; the fidelity metric shows the cost |
 | Our `torch.onnx` export doesn't match `ONNXAgent`'s expected graph, or fails check 2 | read `onnx_agent.py` for the exact I/O; fall back to asking the teammate for `laya-export-tools` and run check 2 on its output |
 | FP32 doesn't fit in RAM | reported as a result |
-| No power sensor | USB-C meter + spoken prompts |
 | B's format unknown | pruned checkpoint → our exporter; their ONNX accepted only if it passes checks 2–3 |
