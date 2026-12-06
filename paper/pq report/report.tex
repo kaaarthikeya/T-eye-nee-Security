@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+
+\usepackage{booktabs,array,longtable,xcolor,enumitem,listings}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible}
+\setlist{itemsep=2pt,topsep=4pt}
+\title{Pruning and Quantizing a ModernBERT-Large Tracker-State Classifier\\for On-Device Deployment}
+\author{\TODO{author name, course, date}}
+\date{}
+\sloppy\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We reduced a fine-tuned 421M-parameter ModernBERT-large decision model (Laya) to 252M parameters by structured pruning of the feed-forward networks, recovered its accuracy by retraining, and exported it as an ONNX file with INT8 weights for an Arduino UNO~Q. On a held-out test set of 8,590 states (424 emergencies) the pruned FP32 model reached macro-F1 0.9998 with 0/424 missed emergencies, against 0.9996 and 0/424 for the original. Layer dropping and ONNX Runtime's dynamic INT8 quantization both failed and are documented with the reasons. The quantized ONNX file was verified on 200 to 500 test states only; speed and memory on the target board were not measured.
+\end{abstract}
+
+\section{Objective and approach}
+The task was to make an existing fine-tuned model smaller and faster for deployment, and to deliver it as a model file. The work followed the order prune $\rightarrow$ retrain $\rightarrow$ quantize, because quantization must come last: INT8 weights give coarse importance scores, and structured pruning of an already quantized graph is error-prone.
+
+\begin{enumerate}
+\item Verify the starting checkpoint and reproduce its saved outputs.
+\item Score pruning variants (FFN width, layer dropping) without retraining, to choose one.
+\item Retrain the chosen variant on a GPU to recover accuracy.
+\item Evaluate on the full held-out test set.
+\item Quantize, export to ONNX, and verify the real file.
+\end{enumerate}
+
+\section{Model and data}
+\subsection{Architecture}
+The checkpoint (\code{model.safetensors}, 1.69~GB, 206 FP32 tensors, SHA-256 \code{44f48325...a58d}) is a Laya \code{DecisionModel}: a ModernBERT-large encoder with a small decision head. It has 421.29M parameters.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrp{7.2cm}}
+\toprule
+Component & Params (M) & Details \\
+\midrule
+Encoder layers (28) & 343.20 & hidden 1024, 16 heads, GLU FFN width 2624, global attention every 3rd layer, local window 128 \\
+Token embeddings & 51.58 & 50,368 $\times$ 1024 \\
+Decision head (2 layers) & 25.19 & pre-norm transformer, FFN width 4096 \\
+Scorer, act head, type embedding & $\approx$1.3 & scorer: LayerNorm--Linear--GELU--Linear(1); act head: Linear(1028,256)--GELU--Linear(256,2) \\
+\bottomrule
+\end{tabular}
+\caption{Parameter breakdown of the original checkpoint.}
+\end{table}
+
+Each state is scored against three yes/no questions (\code{is_emergency}, \code{is_expected_activity}, \code{requires_employee_intervention}). Each question becomes its own sequence: :
+\begin{quote}\small\texttt{[CLS] noul question: <instructions> [SEP]\\ \mbox{} [MASK] <false criterion> [MASK] <true criterion> [SEP]\\ \mbox{} <state> [SEP]}\end{quote}
+ The scorer reads the encoder output at each \code{[MASK]} position, and P(yes) is a softmax over the two option logits. The act head receives the pooled vector plus four features derived from the scorer logits (top-1 probability, top-1 minus top-2 gap, entropy, $k/255$). The input limits are 512 tokens in total and 192 for the question head. Sequences averaged about 128 tokens in a 300-sequence sample.
+
+\subsection{Data}
+\begin{table}[h]\centering
+\begin{tabular}{lrrr}
+\toprule
+ & Train & Validation & Test \\
+\midrule
+Distinct states & 68,724 & 8,591 & 8,590 \\
+Emergency states & 3,392 & 424 & 424 \\
+\bottomrule
+\end{tabular}
+\caption{Deduplicated 80/10/10 split from 195,623 source rows (stratified by answer triple). The original final fit used train+val (77,315 states); the test split was never used for training in either the original run or our retraining.}
+\end{table}
+
+A state is a compact summary such as \emph{Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low}. The labels were drafted from each video's source event class (label origin: \texttt{draft\_from\_source\_event\_class}), not from human review of each window. All accuracy figures therefore measure agreement with those drafted labels.
+
+\section{Environment}
+\begin{itemize}
+\item Local machine: Windows, NVIDIA GeForce RTX 3050 laptop GPU (4~GB), PyTorch 2.15.0+cu132 (initially a CPU-only build), Laya 0.4.13, transformers 5.20.2.
+\item Original training used Laya 0.4.8; we verified that 0.4.13 reproduces its saved outputs (Section~\ref{sec:baseline}).
+\item Retraining: UMass Unity cluster (Slurm), NVIDIA L4 GPU, PyTorch 2.15.0+cu132, Laya 0.4.13, transformers 5.26.0.
+\end{itemize}
+
+\section{Baseline verification}\label{sec:baseline}
+Scoring the unpruned checkpoint on the GPU in FP32 and comparing with the saved candidate outputs gave 0 decision flips on 100 and 300 test states, with a maximum probability difference of $5\times10^{-5}$, below Laya's four-decimal rounding. Every difference measured later is therefore due to our changes and not to the library version.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model (full test, 8,590 states) & Macro-F1 & Emerg. misses & False alarms & Triple match \\
+\midrule
+Original fine-tuned (candidate) & 0.9996 & 0 / 424 & 1 / 8,166 & 0.9997 \\
+Lookup table (4 features) & 0.9455 & 2 / 424 & 83 / 8,166 & 0.9617 \\
+Majority class & 0.4683 & 424 / 424 & 0 / 8,166 & 0.8445 \\
+Base Laya, not fine-tuned & 0.2833 & 330 / 424 & 407 / 8,166 & 0.1059 \\
+\bottomrule
+\end{tabular}
+\caption{Reference results from the original handoff report.}
+\end{table}
+Because a four-feature lookup already scores 0.9455, the task is easy relative to the model's capacity, which motivated aggressive pruning.
+
+\section{Pruning}
+\subsection{Method}
+Pruning was done directly on the safetensors weights with a custom script. Torch-Pruning was not used because ModernBERT's fused layers are awkward for it.
+
+\paragraph{FFN pruning.} ModernBERT's MLP is a gated unit: \code{Wi} has $2I$ rows (activated half, gate half) and \code{Wo} has $I$ columns. For each layer we kept the $k$ neurons with the highest importance and removed the same neurons from both halves of \code{Wi} and from \code{Wo}. Importance was the mean absolute activation of the gated hidden unit (measured on 100 training states, 300 sequences) multiplied by the norm of that neuron's outgoing weights. The same $k$ was used in every layer so that the result remains loadable from a single \code{intermediate_size} in the config; $k$ was rounded to a multiple of 8.
+
+\paragraph{Layer dropping.} Layers were ranked by the cosine similarity between each layer's input and output hidden states (Table~\ref{tab:cos}). Layer 0 is never dropped because it has no attention norm, and surviving layers keep their original attention-type entries in \code{layer_types}. The pruner writes a new checkpoint folder in Laya's layout, edits \code{encoder/config.json}, and verifies that Laya's strict loader accepts it. An identity run (nothing pruned) reproduced all tensors bit for bit.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rlrcrlrcrlr}
+\toprule
+L & type & cos & & L & type & cos & & L & type & cos \\
+\midrule
+11 & slid. & .9764 & & 4 & slid. & .9649 & & 20 & slid. & .9484 \\
+3 & full & .9743 & & 13 & slid. & .9643 & & 12 & full & .9463 \\
+8 & slid. & .9692 & & 14 & slid. & .9624 & & 26 & slid. & .9419 \\
+2 & slid. & .9675 & & 17 & slid. & .9620 & & 15 & full & .9415 \\
+10 & slid. & .9659 & & 16 & slid. & .9597 & & 6 & full & .9341 \\
+9 & full & .9596 & & 7 & slid. & .9595 & & 19 & slid. & .9246 \\
+5 & slid. & .9566 & & 1 & slid. & .9492 & & 21 & full & .9235 \\
+22 & slid. & .9140 & & 23 & slid. & .9136 & & 25 & slid. & .9123 \\
+27 & full & .9072 & & 24 & full & .8888 & & 18 & full & .8762 \\
+\bottomrule
+\end{tabular}
+\caption{Layer input/output cosine similarity (higher means a smaller change, so a nominally safer layer to drop). Read column-block by column-block, top to bottom.}\label{tab:cos}
+\end{table}
+
+\subsection{Results before retraining}
+All variants were scored on the same 300 test states (15 emergencies, 900 decisions), without retraining.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Variant & Layers & FFN & Params & File (MB) & Macro-F1 & Emerg. misses & Flips \\
+\midrule
+Unpruned (reference) & 28 & 2624 & 421.3M & 1685 & 1.0000 & 0/15 & 0 \\
+v\_ffn50 & 28 & 1312 & 308.4M & 1234 & 0.9943 & 0/15 & 1 \\
+v\_ffn35 & 28 & 920 & 274.7M & 1099 & 0.9762 & 0/15 & 10 \\
+\textbf{v\_ffn25 (chosen)} & 28 & 656 & 252.0M & 1008 & 0.9395 & 0/15 & 27 \\
+v\_ffn15 & 28 & 392 & 229.3M & 917 & 0.6735 & \textbf{10/15} & 141 \\
+v\_drop6 & 22 & 2624 & 347.8M & 1391 & 0.8773 & 0/15 & 84 \\
+v\_drop12 & 16 & 2624 & 274.2M & 1097 & 0.2340 & 0/15 & 571 \\
+v\_mix & 20 & 1576 & 258.8M & 1035 & 0.6007 & \textbf{15/15} & 109 \\
+\bottomrule
+\end{tabular}
+\caption{Pruning sweep. v\_drop6 removed layers 11, 3, 8, 2, 10, 4; v\_drop12 removed those plus 13, 14, 17, 16, 9, 7; v\_mix removed layers 11, 8, 2, 10, 4, 13, 14, 17 and kept 60\% of the FFN. v\_drop12 flagged all 285 non-emergencies as emergencies.}
+\end{table}
+
+\subsection{Interpretation}
+\begin{itemize}
+\item FFN pruning degrades gradually down to 25\% of neurons kept and then collapses at 15\%, where emergencies are missed. FFN neurons hold about two thirds of each layer's weights, so cutting them saves the most, and many contribute little for this templated task.
+\item Layer dropping was far more damaging than its parameter savings justify. The cosine ranking was a weak guide: a layer that changes its input little on average can still contribute computation the model needs. A more reliable method would score each layer's removal individually, which we did not do.
+\item Our first recommendation (v\_mix, combining two cuts) was wrong; the data showed that the layer drops caused its failure.
+\item v\_ffn25 was chosen as the smallest variant that still caught all emergencies. It sits close to the cliff, so retraining had to be verified on the full test set.
+\item With 15 emergencies in the sample, these results rank variants but do not prove safety.
+\end{itemize}
+
+\section{Recovery retraining}
+\begin{table}[h]\centering
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Tool & Laya \code{finetune()} with FP32 checkpoint saving patched in \\
+Data & train+val states (test excluded) \\
+Loss / epochs & soft cross-entropy, 2 epochs \\
+Learning rates & encoder $2.5\times10^{-5}$, head $10^{-4}$, weight decay 0.01 \\
+Batch & micro-batch 8 $\times$ accumulation 8 (effective 64) \\
+Calibration & 10\% of items (max 400) used to refit temperature \\
+Hardware / time & NVIDIA L4 on Unity, 3 h 45 min, exit code 0:0 \\
+\bottomrule
+\end{tabular}
+\caption{Retraining configuration (same recipe as the original run). The original run on a larger GPU took 1.96 h.}
+\end{table}
+
+\paragraph{Compute path.} A run on the local 4~GB GPU (micro-batch 1) started but was abandoned because its step counter counted micro-batches (about 463,000 for the full run), so it was far too slow. Queued jobs on Unity were submitted for a 2080~Ti and an L4; the L4 job ran. An interactive allocation landed on a Tesla M40 (compute capability 5.2), which the installed PyTorch build does not support, so it was released.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrr}
+\toprule
+Full test set (8,590 states) & Original & Pruned + retrained \\
+\midrule
+Parameters & 421.3M & 252.0M \\
+FP32 file size & 1685 MB & 962 MB \\
+Macro-F1 & 0.9996 & 0.9998 \\
+Emergency misses & 0 / 424 & 0 / 424 \\
+False alarms & 1 / 8,166 & 1 / 8,166 \\
+Triple match & 0.9997 & 0.9999 \\
+Decisions flipped vs.\ original & --- & 2 of 25,770 \\
+Mean / max probability difference & --- & $7.3\times10^{-5}$ / 0.538 \\
+\bottomrule
+\end{tabular}
+\caption{Original and retrained pruned model on the full held-out test set.}
+\end{table}
+
+Before retraining, v\_ffn25 flipped 27 of 900 decisions (3\%). After retraining it flipped 2 of 25,770 (0.008\%). The remaining neurons adapt to the loss of the removed ones, and retraining also refits the temperature calibration that pruning had shifted. The one large probability difference (0.538) is a single decision on which the two models disagree. The original itself made three errors on this set (one false alarm and two on \code{is_expected_activity}), so some flips may be the pruned model agreeing with the labels. We did not inspect them.
+
+\section{Quantization and export}
+\subsection{Simulated INT8 (accuracy test)}
+A script rounded every large two-dimensional weight tensor to INT8 with a symmetric scale per output row and stored the dequantized values back as FP32, leaving the scorer and act head unchanged. This keeps the file size unchanged but gives the model exactly the weight values of a weight-only INT8 model, so it could be scored with the existing evaluation. On 500 test states, the variants with and without the embedding table quantized both gave macro-F1 1.0000, 0/25 emergency misses and 0 decision flips against the retrained FP32 model.
+
+\subsection{ONNX export}
+The retrained model was exported with opset 17 (inputs \texttt{input\_ids}, \texttt{attention\_mask}, \texttt{marker\_pos}, \texttt{marker\_mask}, \texttt{qtype}; outputs \texttt{logits}, \texttt{act\_logits}), with dynamic batch, sequence and option axes. The first attempt failed because PyTorch's fused transformer-encoder fast path cannot be exported, so the fast path had to be disabled. The question type string had to be mapped to an integer index through Laya's \code{QTYPES}. The exported FP32 ONNX file matched PyTorch decisions on the evaluation sample (macro-F1 1.0000, 0/25 emergency misses on 500 states).
+
+\subsection{Dynamic INT8 failed; weight-only INT8 passed}
+\begin{table}[h]\centering
+\small\begin{tabular}{p{3.4cm}rrrrp{3.0cm}}
+\toprule
+File & States & Macro-F1 & Emerg. misses & False alarms & Verdict \\
+\midrule
+FP32 ONNX & 500 & 1.0000 & 0/25 & 0/475 & matches PyTorch \\
+ONNX Runtime dynamic INT8 & 500 & 0.4261 & \textbf{20/25} & 110/475 & \textbf{fail} \\
+Weight-only INT8 ONNX & 200 & 1.0000 & 0/10 & 0/190 & pass (same as FP32 ONNX) \\
+\bottomrule
+\end{tabular}
+\caption{ONNX results, computed on a CPU with ONNX Runtime. The weight-only file was evaluated on a smaller sample than the dynamic one.}
+\end{table}
+
+Dynamic quantization also rounds activations at run time. Transformer activations contain a few very large values, and rounding them to 8 bits corrupted the outputs. The final file instead stores INT8 weights with a per-row scale and inserts a dequantize step, keeping activations in FP32; the scorer and act head remain FP32. This is the same arithmetic as the validated simulation. Because ONNX Runtime converts the weights back to FP32 when executing, the \emph{file} is smaller but memory use and speed on the device are not improved by this format alone.
+
+\section{Deliverables}
+\begin{itemize}
+\item \code{model_int8_wo.onnx}: the quantized model. Expected size 250--300~MB \TODO{state the actual size from \texttt{dir onnx\_out}}.
+\item \code{tokenizer/}, \code{questions.json}, \texttt{rl\_agent\_config.json} (temperatures near 1.0), and \code{onnxkit.py}, which shows how a state becomes model inputs.
+\item Reference: the FP32 ONNX file and the retrained PyTorch checkpoint (962~MB, SHA-256 \TODO{hash}).
+\end{itemize}
+To score a state, build the three question sequences as in \code{onnxkit.py}, run the model, and take question $q$ as ``yes'' when option~1's logit exceeds option~0's.
+
+\section{Limitations}
+\begin{itemize}
+\item The labels are drafted from source video classes. Windows from the same video can fall on both sides of the split, so the results show agreement with the original model on this data and say little about new recordings.
+\item The ONNX files were verified on 200 to 500 states (10 to 25 emergencies). The full test set was run only on the PyTorch FP32 models. A rare emergency miss in the quantized file cannot be excluded.
+\item The abstention threshold (0.9995 for the emergency question) and the act-head output were not re-checked on the ONNX model.
+\item Latency was not demonstrated. Throughput on the GPU did not clearly change in our unstructured timings, which also mixed CPU and GPU runs. Speed and memory on the UNO~Q (quad Cortex-A53, 2--4~GB RAM) were not measured; a rough estimate suggests seconds per state, but this is not a measurement.
+\item The UNO~Q's microcontroller has only 2~MB flash, so the model must run on its Linux side.
+\end{itemize}
+
+\section{Problems encountered and lessons}
+\begin{table}[h]\centering\small
+\begin{tabular}{p{4.2cm}p{5.2cm}p{5.2cm}}
+\toprule
+Problem & Cause & Resolution \\
+\midrule
+\code{ek.tt} / \code{ek.CKPT} missing & an unrelated installed package named \code{evalkit} shadowed our module & renamed our module to \code{pkit.py} \\
+Slow evaluation & CPU-only PyTorch & installed the CUDA build; evaluation then ran on the GPU \\
+Layer-dropped variants collapsed & cosine ranking is a weak guide & kept all 28 layers; pruned FFN width only \\
+Unity job rejected & RTX~8000 nodes are in another partition; some partitions need other accounts & found partitions with \code{sinfo}; used \code{gpu} with GPU constraints \\
+Interactive GPU unusable & Tesla M40 (sm\_52) not supported by the PyTorch build & released it; submitted batch jobs on supported GPUs \\
+ONNX export error & PyTorch fused encoder-layer fast path & disabled the fast path before exporting \\
+\code{qtype} conversion error & string type passed where an index is required & mapped through \code{QTYPES} \\
+Dynamic INT8 broke the model & activation quantization & weight-only INT8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Main lessons: prune width before depth; check every pruning level on a sample before committing compute; keep the test set out of every training step; and validate the real quantized file, not only a simulation of it.
+
+\appendix
+\section{Commands}
+\begin{lstlisting}
+python 09_prune.py --out v_ffn25 --ffn-keep 0.25 --analysis analysis.pt
+python retrain.py --model-dir v_ffn25 --train train.jsonl --val val.jsonl \
+    --out run_l4 --lr 2.5e-5 --micro-batch 8 --grad-accum 8
+python 10_eval_variant.py run_l4\checkpoint 0        # full test set
+python 13_export_onnx.py                              # FP32 ONNX
+python 15_weight_only_int8.py                         # INT8-weight ONNX
+python 14_eval_onnx.py 500
+\end{lstlisting}
+\end{document}
