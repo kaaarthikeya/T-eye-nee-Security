@@ -187,8 +187,8 @@ def encode(frames, path):
 
 def gif(mp4):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp4), "-vf",
-                    "fps=10,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];"
-                    "[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle", str(mp4.with_suffix(".gif"))],
+                    "fps=8,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];"
+                    "[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", str(mp4.with_suffix(".gif"))],
                    check=True)
 
 

@@ -66,7 +66,7 @@ Each answer shows yes/no, P(yes) to 2 decimals and ✓/✗ against the expected 
 
 ### GIF
 
-From the capture MP4: 960 px wide, 10 fps, palette made with ffmpeg `palettegen`/`paletteuse` so the text
+From the capture MP4: 960 px wide, 8 fps, 128-colour palette made with ffmpeg `palettegen`/`paletteuse` so the text
 stays sharp. Target ≤ 4 MB.
 
 ### `full.mp4`
