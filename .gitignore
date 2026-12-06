@@ -52,3 +52,7 @@ paper/*.synctex.gz
 
 # brainstorming companion mockups (contain room photos)
 .superpowers/
+
+# model weights (checkpoints live on the shared Drive)
+*.safetensors
+state_genetation/tracker_handoff/tracker-dec02_checkpoint/
