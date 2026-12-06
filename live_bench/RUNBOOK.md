@@ -87,7 +87,7 @@ type the readings into `results/<run>/power.json` as `{"idle_w": .., "loaded_w":
 LIVE=$(ssh $HOST 'ls -d ~/laya/live_bench/results/*_live_A_* | tail -1')
 cd live_bench && ./run.sh replay --model $A --name A --states board_sample.jsonl $LIVE/ticks.jsonl
 # B, after: HOST=$HOST live_bench/setup_board.sh <B bundle dir> B
-./run.sh replay --model ~/laya/models/B --name B --states board_sample.jsonl $LIVE/ticks.jsonl
+./run.sh replay --model /home/arduino/laya/models/B --name B --states board_sample.jsonl $LIVE/ticks.jsonl
 scp -r "$HOST:laya/live_bench/results/*_replay_*" results/
 ```
 
