@@ -49,3 +49,6 @@ paper/*.synctex.gz
 
 # Claude Code local settings
 .claude/
+
+# brainstorming companion mockups (contain room photos)
+.superpowers/

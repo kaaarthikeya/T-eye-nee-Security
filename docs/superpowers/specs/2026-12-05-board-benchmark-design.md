@@ -1,0 +1,141 @@
+# Board benchmark: tracker-state Laya, FP32 vs teammate's compressed model
+
+Date: 2026-12-05. Status: design approved in conversation, waiting on spec review.
+
+## Goal
+
+Measure, for the report, how the trained tracker-state Laya model (**A**) and the teammate's
+pruned/quantized model (**B**) perform on the Arduino UNO Q: inference speed, resource use,
+power/energy, accuracy after compression, and the CV stages that feed them (detection, state
+extraction). Hands-on time for A: about 2 h. When B arrives: about 30 min on the board, plus a PC
+accuracy run.
+
+## Models
+
+| | What | Board file | PC accuracy |
+|---|---|---|---|
+| A | `tracker-dec02/final/checkpoint` (FP32, SHA-256 `44f48325…a58d`) | FP32 ONNX export (`laya.fp32.onnx`, teammate's PC; not shared yet) | already in `handoff/REPORT.md` + `predictions_candidate.jsonl` |
+| B | teammate's final pruned/quantized model | any Laya ONNX + bundle (`rl_agent_config.json`, `tokenizer/`, `questions.json`) | `score_onnx.py` on `data/test.jsonl` |
+
+The default Laya and UCA models are dropped. The existing INT8 encoder
+(`laya.int8.encoder.onnx`, shared Drive) is used only to test the harness, not reported.
+A PyTorch-only B (e.g. `v_ffn25`) must be exported to ONNX first.
+
+## Metrics
+
+| Stage | Metric | How | Where |
+|---|---|---|---|
+| Detection | person count accuracy | detected count vs scene `detect.people` | board, live |
+| Detection | YOLO+track latency, fps | ms per frame | board |
+| State | field accuracy | people, track1 speed word, "close to" present, bag object present vs scene `detect` | board, live |
+| State | board vs PC fidelity | same 3 s clip: board state (5 frames) vs PC state (15 fps, `video_to_states.py`): % identical, per-field agreement | clips from board, PC |
+| State | time to build a state | 3 s capture + tracking | board |
+| Decision | accuracy | mean macro-F1, emergency misses /424, false alarms /8,166, flipped decisions vs FP32 /25,770, mean abs ΔP(yes) | PC CPU, `data/test.jsonl` |
+| Decision | board = PC | 30 frozen states × 3 questions, mismatches /90 vs PC answers for the same file | board |
+| Decision | live accuracy | correct answers per scene vs scene `expected` | board, live states replayed |
+| Decision | speed | median / p90 s per three-question state, 4 threads, after warm-up; load + warm-up s | board |
+| Resources | file MB, peak RSS MB, CPU %, max °C | `/proc`, sysfs | board |
+| Power | idle W, inference W, J per decision = (W_infer − W_idle) × s per decision | sysfs sensor if present, else USB-C meter | board |
+| End to end | camera → decision s | capture + track + model | board |
+
+Probabilities are near 0 or 1 (temperatures stayed 1.0), so flips and ΔP(yes) are the measures that
+show compression damage, not accuracy alone.
+
+## Approach: record once, replay per model
+
+A live session is acted out **once** with model A loaded. Every capture saves the 3 s clip and the
+exact state string. Each model is then benchmarked by **replaying** those states on the board, so
+A and B see identical input, only one model is in RAM at a time (FP32 alone is ~1.7 GB on a 3.6 GB
+board), and B never needs the scenes re-acted.
+
+| Phase | What | Runs | Time |
+|---|---|---|---|
+| 0 | Board setup: power sensor check, Ultralytics/torch install, copy files, YOLO+track speed, FP32 fits? | once | ~30 min |
+| 1 | Framing with the live Mac preview | once | ~10 min |
+| 2 | Live session, model A: 6 scenes × 4 captures × 2 rounds = 48 | once | ~40 min |
+| 3 | Board replay: 30 frozen + 48 live states, with power phases | per model | ~20–30 min |
+| 4 | PC fidelity on saved clips | once | ~5 min |
+| 5 | PC accuracy on 8,590 test states (≈3 h on teammate's PC CPU) | B only | unattended |
+
+## Live scenes (2 actors)
+
+Truth follows `state_genetation/label.py`: normal → no/yes/no; fighting/assault/robbery →
+emergency yes; stealing/shoplifting → no/no/yes. The tracker string has no lying field, so lying
+scenes are gone.
+
+| Scene | Do | expected (emergency / expected / employee) | detect |
+|---|---|---|---|
+| empty | nobody in view | no / yes / no | people 0 |
+| walking | one person walks across | no / yes / no | people 1, moving |
+| standing | one person stands still | no / yes / no | people 1, stationary |
+| running | one person runs through | no / yes / no | people 1, moving fast |
+| grab_bag | one person picks up a backpack/handbag (prop needed) and walks off | no / no / yes | people 1, bag object |
+| scuffle | two people close together, fast arm motion | yes / no / yes | people 2, "close to" |
+
+## Components
+
+**Board: `live_bench/live_bench.py`** (rewritten in place)
+
+- `frame`: grab → YOLO + ByteTrack → `VIEW` line to the Mac. No Laya.
+- `live --model A --scenes scenes.json --repeat 2`: per capture record 3 s at 15 fps → save
+  `clips/NNNN.mp4` → track 5 evenly spaced frames → `build_state(frames, fps=5/3, window_s=3)` →
+  predict → `ticks.jsonl` row + `VIEW` line.
+- `replay --model X --states F.jsonl`: 60 s idle power baseline → load → warm-up → predict each
+  state → `replay.jsonl` + `summary.json`.
+- Detection and tracking: `ultralytics.YOLO("yolo11n.onnx").track(conf=0.3, imgsz=640,
+  tracker="bytetrack.yaml", persist=True)`, the training settings. `build_state()` is imported
+  from `state_genetation/video_to_states.py` (frozen serializer), never copied.
+- Kept: `SAY:` / `CAPTURE` protocol, thread pinning, `mem_mb`, `temp_c`, `sha12`, crash-safe
+  `ticks.jsonl`. Removed: `describe()`, policy prefix, default/UCA models, `ActProbsSession`,
+  on-board `annotate()` / `VideoWriter`.
+- No policy prefix; `questions.json` from the model bundle, unchanged.
+
+**Mac**
+
+- `run.sh`: speaks `SAY:` lines, clicks on `CAPTURE`, and pipes `VIEW {json}` lines (state,
+  boxes, answers, timings, base64 JPEG) to `view.py`.
+- `view.py`: stdlib HTTP server, one HTML page, server-sent events. Two modes, as approved in the
+  mockups: **framing** (boxes, outline of the acting area, edge warnings, fps/°C/W) and **run**
+  (video left; right panel: scene + capture count, state string, one card per question with a
+  P(yes) bar per model and a 0.5 tick, ✓/✗ vs truth, four stats: s per decision, running score,
+  RAM, °C · W). All drawing happens on the Mac; the board sends data after the timed section.
+- `report.py`: rewritten. Reads `ticks.jsonl`, `replay.jsonl`, the fidelity output, prints the
+  metric tables. Rebuilds `annotated.mp4` on the Mac if needed.
+
+**PC:** teammate's `score_onnx.py` copied into the repo unchanged.
+
+## Failure handling
+
+- FP32 OOM or heavy swap: `replay` records peak RSS and the failure as the result; the demo uses B.
+- Ctrl-C: everything captured so far is saved; `report.py` rebuilds from it.
+- Temperature is logged per capture; let the board cool between replays if above ~80 °C.
+- No power sensor: the script speaks "read the meter now" at idle / load / inference and the
+  readings go into `power.json` by hand.
+
+## Checks
+
+1. Serializer: the new tracker path, run on a UCF clip already in the training CSVs, reproduces
+   the training state strings exactly (on the Mac, no board).
+2. Board = PC: 0 mismatches of 90 on the 30 frozen states for the same ONNX file.
+3. Smoke test: `live --camera clip.mp4` runs the whole path with no camera or actors.
+4. Viewer: a saved `ticks.jsonl` played through `view.py` shows the approved layout.
+
+## Tonight vs morning
+
+**Tonight** (if the board is plugged in): Phase 0; write the code; checks 1, 3, 4; Phase 1
+framing (camera must not move afterwards); ask the teammate for `laya.fp32.onnx` and B's format.
+
+**Morning:** Phase 2 live session (2 actors), Phase 3 replay for A and B, Phase 4 fidelity, start
+Phase 5 for B, `report.py` tables. If the FP32 ONNX hasn't arrived, the live session runs with B
+loaded and A is replayed on the saved states once its file arrives.
+
+## Risks
+
+| Risk | Fallback |
+|---|---|
+| Board unreachable | power on, find its new IP |
+| torch/Ultralytics won't install or costs too much RAM on the board | numpy ByteTrack; the fidelity metric shows the cost |
+| No FP32 ONNX | teammate shares `laya.fp32.onnx`, or get `laya-export-tools` |
+| FP32 doesn't fit in RAM | reported as a result |
+| No power sensor | USB-C meter + spoken prompts |
+| B's format unknown | harness takes any Laya ONNX + bundle; PyTorch checkpoints need export |
