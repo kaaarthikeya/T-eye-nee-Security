@@ -82,7 +82,7 @@ scp live_bench/live_bench.py arduino@192.168.29.17:laya/live_bench/
 
 **Interfaces:**
 - Consumes: `ticks.jsonl` rows (FORMATS.md, plus `track_boxes` from Task 1, optional); live `meta.json` (`model.name`, `scenes`); replay dirs' `meta.json` (`model.name`, `model.size_mb`) and `replay.jsonl` rows with `id == "tick%04d"`, `source == "live"`.
-- Produces: `load(run, replays) -> (meta, ticks, models, info)` with `models: {name: {tick:int: (answers:dict, model_ms:float)}}` (live model first) and `info: {name: model meta dict}`; `tag(tick, models) -> str`; `boxes_at(tick, j, n) -> list`; `frame(...) -> np.ndarray (H, W, 3) uint8 RGB`; `encode(frames_iter, path)`; `still(img, seconds, path)`; `render(run: Path, replays: list[Path], out: Path)`. Task 3 extends `render`.
+- Produces: `load(run, replays) -> (meta, ticks, models, info)` with `models: {name: {tick:int: (answers:dict, model_ms:float)}}` (live model first) and `info: {name: model meta dict}`; `tag(tick, models) -> str`; `boxes_at(tick, j, n) -> list`; `frame(...) -> np.ndarray (H, W, 3) uint8 RGB`; `encode(frames_iter, path)`; `render_captures(run, ticks, scenes, models, out) -> [(tick, mp4)]`; `render(run: Path, replays: list[Path], out: Path)`. Task 3 extends `render`.
 
 - [ ] **Step 1: Write the file with the self-test first, and `render` as a stub** so the test fails:
 
