@@ -14,7 +14,7 @@ run() { ssh -o ConnectTimeout=10 "$HOST" "$@"; }
 
 echo "== survey"
 run 'hostname; uname -m; ~/laya-env/bin/python --version; free -m; df -h ~ | tail -1; nproc;
-     echo hwmon:; for d in /sys/class/hwmon/hwmon*; do echo " $d $(cat $d/name 2>/dev/null): $(ls $d | grep -E "power|curr|in[0-9]|energy" | tr "\n" " ")"; done;
+     echo hwmon:; for d in /sys/class/hwmon/hwmon*; do echo " $d $(cat $d/name 2>/dev/null): $(ls $d | grep -E "^(power|curr|in|energy)[0-9]+_input" | tr "\n" " ")"; done;
      echo power_supply: $(ls /sys/class/power_supply 2>/dev/null); echo temp $(cat /sys/class/thermal/thermal_zone0/temp);
      v4l2-ctl --list-devices 2>/dev/null | head -8;
      ~/laya-env/bin/pip list 2>/dev/null | grep -i -E "^(torch|ultralytics|onnxruntime|laya|opencv|numpy) "' | tee live_bench/board_survey.txt
@@ -29,7 +29,7 @@ run "mkdir -p ~/laya/live_bench ~/laya/models/$NAME"
 scp -q live_bench/live_bench.py live_bench/clipstate.py live_bench/scenes.json \
     state_genetation/video_to_states.py state_genetation/compression/runs/yolo/yolo11n.onnx \
     "$HANDOFF/board_sample.jsonl" "$HOST:laya/live_bench/"
-rsync -a --progress "$BUNDLE"/ "$HOST:laya/models/$NAME/"
+scp -r "$BUNDLE"/* "$HOST:laya/models/$NAME/"   # the board has no rsync
 run "cd ~/laya/models/$NAME && sha256sum laya.onnx* | head -2; cat sha256.txt"
 
 echo "== YOLO + tracker speed on the camera (20 frames, nothing saved)"
