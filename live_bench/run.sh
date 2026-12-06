@@ -2,8 +2,8 @@
 # Run live_bench.py on the board, speak its "SAY: " prompts out loud on this Mac, and show a live
 # preview in the browser (view.py; PORT=8000 by default, NOVIEW=1 to not open the browser).
 #   ./run.sh frame
-#   ./run.sh live --model ~/laya/models/A --scenes scenes.json --repeat 2
-#   ./run.sh replay --model ~/laya/models/A --states board_sample.jsonl results/<live run>/ticks.jsonl
+#   ./run.sh live --model /home/arduino/laya/models/A --scenes scenes.json --repeat 2
+#   ./run.sh replay --model /home/arduino/laya/models/A --states board_sample.jsonl results/<live run>/ticks.jsonl
 #   BOARD="ssh arduino@192.168.29.17" ./run.sh ...    # over WiFi instead of adb (USB)
 # Afterwards: adb pull /home/arduino/laya/live_bench/results .   (or scp -r) && python3 report.py results/*/
 PORT=${PORT:-8000}

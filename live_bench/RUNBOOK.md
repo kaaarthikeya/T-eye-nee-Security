@@ -10,7 +10,7 @@ repo (`... 2>&1 | tee live_bench/<step>.log`) so Claude can read it. Phase 0 is 
 ```sh
 export HOST=arduino@192.168.29.17          # board; `ssh $HOST` must work without a password
 export BOARD="ssh $HOST"                   # used by run.sh
-A=~/laya/models/A                          # paths ON THE BOARD
+A=/home/arduino/laya/models/A                         # paths ON THE BOARD
 ```
 
 ## 0. Board setup (once, ~20–35 min, unattended)
