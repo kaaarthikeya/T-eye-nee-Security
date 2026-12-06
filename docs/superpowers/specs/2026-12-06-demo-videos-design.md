@@ -77,7 +77,7 @@ user adds their own charts. ~48 × 6 s + 13 cards ≈ 5.5 min. Encoded H.264, yu
 
 ## `perf.md`
 
-`report.py --md perf.md` writes the tables it already builds, with an A | B | B vs A layout where both
+`report.py ... > perf.md` (it already prints markdown) writes the tables it already builds, with an A | B | B vs A layout where both
 models have a value:
 
 | Section | Rows |
@@ -96,7 +96,7 @@ instead of failing.
 - `live_bench/render_demo.py` (new, Mac): `render_demo.py RUN_DIR [--replay DIR ...] [--out DIR]`.
   Pillow draws frames (system SF/Helvetica and Menlo fonts), cv2 reads clips, frames are piped to
   `ffmpeg` (rawvideo → H.264). Model names come from each replay's `meta.json`.
-- `live_bench/report.py`: add `--md PATH`.
+- `live_bench/report.py`: sources list, "not run" stubs, B vs A table, `--selftest`.
 - `live_bench/live_bench.py`: add `track_boxes` to each `ticks.jsonl` row; `FORMATS.md` documents it.
 - `.gitignore`: add `live_bench/demo/`.
 

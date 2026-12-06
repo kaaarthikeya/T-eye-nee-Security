@@ -83,6 +83,18 @@ scp -r "$HOST:laya/live_bench/results/*_replay_*" results/
 .venv/bin/python live_bench/fidelity.py live_bench/results/<live run>
 ```
 
+## 4b. Demo videos and performance log (Claude, Mac, ~10 min)
+
+```sh
+LIVE=live_bench/results/<live run>
+.venv/bin/python live_bench/render_demo.py $LIVE --replay live_bench/results/<replay B>
+.venv/bin/python live_bench/report.py $LIVE live_bench/results/<replay A> live_bench/results/<replay B> \
+  --pc-ref <A PC answers .jsonl> --pc-ref <B PC answers .jsonl> --test-metrics <A metrics> --test-metrics <B metrics> \
+  > live_bench/demo/$(basename $LIVE)/perf.md
+```
+
+Output in `live_bench/demo/<live run>/`: `captures/` (MP4 + GIF per capture, tag in the name), `full.mp4`, `perf.md`.
+
 ## 5. Accuracy on the 8,590 test states (Claude, Mac, ~2.6 h per model, unattended)
 
 ```sh

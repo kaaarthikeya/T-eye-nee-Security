@@ -1,10 +1,10 @@
 """Markdown tables for the board benchmark report (stdlib only; formats in FORMATS.md).
 
-  python live_bench/report.py RUN_DIR [RUN_DIR ...] [--pc-ref PC.jsonl ...] [--test-metrics M.json ...]
+  python live_bench/report.py RUN_DIR [RUN_DIR ...] [--pc-ref PC.jsonl ...] [--test-metrics M.json ...] > perf.md
 
 A run dir is a live run (ticks.jsonl) or a replay run (replay.jsonl). Live runs with fidelity.json
 (from fidelity.py) also get the fidelity table. --pc-ref is score_onnx.py's .jsonl for the
-board_sample states; --test-metrics is score_onnx.py's .json. A table with no input is skipped.
+board_sample states; --test-metrics is score_onnx.py's .json. A table with no input prints a "not run" stub.
 """
 import argparse, json, math, statistics
 from pathlib import Path
@@ -32,7 +32,7 @@ def load(d):
     live = (d / "ticks.jsonl").exists()
     rows = jsonl(d / ("ticks.jsonl" if live else "replay.jsonl"))
     return {"name": meta.get("run_id", d.name), "meta": meta, "live": live, "rows": rows,
-            "fidelity": maybe(d / "fidelity.json"), "power": maybe(d / "power.json") or {}}
+            "dir": str(d), "fidelity": maybe(d / "fidelity.json"), "power": maybe(d / "power.json") or {}}
 
 
 def med(xs):
@@ -56,7 +56,7 @@ def frac(hits):
 
 def table(title, header, rows):
     if not rows:
-        return ""
+        return f"### {title}\n\n_not run: no input for this table_\n"
     return "\n".join([f"### {title}", "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
                      + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]) + "\n"
 
@@ -165,16 +165,57 @@ def speed(replays):
                                                   "median s/state", "p90 s/state", "peak RSS MB", "CPU %", "max °C"], out)
 
 
+def joules(run):
+    """(idle W, inference W, J per decision); None where unknown."""
+    idle = run["meta"].get("idle_watts") or run["power"].get("idle_w")
+    w = [r["watts"] for r in run["rows"] if r.get("watts") is not None]
+    infer = statistics.fmean(w) if w else run["power"].get("infer_w")
+    s = med([secs(r) for r in run["rows"]])
+    return idle, infer, (infer - idle) * s if None not in (idle, infer, s) else None
+
+
 def power(replays):
-    out = []
-    for run in replays:
-        idle = run["meta"].get("idle_watts") or run["power"].get("idle_w")
-        w = [r["watts"] for r in run["rows"] if r.get("watts") is not None]
-        infer = statistics.fmean(w) if w else run["power"].get("infer_w")
-        s = med([secs(r) for r in run["rows"]])
-        j = (infer - idle) * s if None not in (idle, infer, s) else None
-        out.append([run["name"], model_name(run), f(idle), f(infer), f(j)])
+    out = [[run["name"], model_name(run)] + [f(v) for v in joules(run)] for run in replays]
     return table("Power (replay)", ["run", "model", "idle W", "inference W", "J per decision"], out)
+
+
+def b_vs_a(replays):
+    """First replay of each of the first two models, side by side, with the ratio second / first."""
+    by = {}
+    for run in replays:
+        by.setdefault(model_name(run), run)
+    if len(by) < 2:
+        return table("B vs A (replay)", [], [])
+    (na, a), (nb, b) = list(by.items())[:2]
+
+    def stats(run):
+        m, rows = run["meta"].get("model") or {}, run["rows"]
+        s = [secs(r) for r in rows]
+        return {"median s/state": (med(s), "{:.2f}"), "p90 s/state": (p90(s), "{:.2f}"),
+                "file MB": (m.get("size_mb"), "{:.0f}"), "load s": (m.get("load_s"), "{:.1f}"),
+                "peak RSS MB": (max((r["peak_rss_mb"] for r in rows if r.get("peak_rss_mb") is not None),
+                                    default=None), "{:.0f}"),
+                "J per decision": (joules(run)[2], "{:.1f}")}
+    sa, sb = stats(a), stats(b)
+    rows = [[k, f(va, fmt), f(sb[k][0], fmt), f"{sb[k][0] / va:.2f}×" if va and sb[k][0] is not None else DASH]
+            for k, (va, fmt) in sa.items()]
+    return table(f"{nb} vs {na} (replay)", ["metric", na, nb, f"{nb} / {na}"], rows)
+
+
+def sources(runs, pc_refs, test_metrics):
+    lines = [f"- `{r['dir']}`: {'live' if r['live'] else 'replay'}, model {model_name(r)}, {len(r['rows'])} rows"
+             for r in runs]
+    lines += [f"- `{p}`: PC reference answers" for p in pc_refs] + [f"- `{p}`: test-set metrics" for p in test_metrics]
+    return "### Sources\n\n" + "\n".join(lines or ["- none"]) + "\n"
+
+
+def report(run_dirs, pc_refs, test_metrics):
+    runs = [r for r in map(load, run_dirs) if r]
+    lives, replays = [r for r in runs if r["live"]], [r for r in runs if not r["live"]]
+    parts = [sources(runs, pc_refs, test_metrics), b_vs_a(replays), detection(lives), fidelity_table(lives),
+             decisions(lives, replays), board_pc(replays, pc_refs), speed(replays), power(replays),
+             end_to_end(lives), test_set(test_metrics)]
+    return "\n".join(p for p in parts if p)
 
 
 def end_to_end(lives):
@@ -199,17 +240,34 @@ def test_set(paths):
                                                    "false alarms", "flips vs FP32", "mean abs dP"], out)
 
 
+def selftest():
+    import tempfile
+    tmp, dirs = Path(tempfile.mkdtemp()), []
+    for name, ms, mb in (("A", 20000.0, 1608.0), ("B", 10000.0, 1008.0)):
+        d = tmp / f"replay_{name}"
+        d.mkdir()
+        dirs.append(str(d))
+        (d / "meta.json").write_text(json.dumps({"run_id": d.name, "model": {"name": name, "size_mb": mb, "load_s": 10.0}}))
+        (d / "replay.jsonl").write_text(json.dumps({"i": 1, "id": "x", "source": "board_sample", "state": "s",
+                                                    "expected": None, "answers": {q: 0.0 for q in QS}, "ms": ms,
+                                                    "peak_rss_mb": 100.0}) + "\n")
+    out = report(dirs, [], [])
+    assert "| median s/state | 20.00 | 10.00 | 0.50× |" in out, out
+    assert "| file MB | 1608 | 1008 | 0.63× |" in out, out
+    assert "not run" in out and "replay_B" in out, out
+    print("selftest ok")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="*")
     ap.add_argument("--pc-ref", action="extend", nargs="+", default=[])
     ap.add_argument("--test-metrics", action="extend", nargs="+", default=[])
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
-    runs = [r for r in map(load, a.runs) if r]
-    lives, replays = [r for r in runs if r["live"]], [r for r in runs if not r["live"]]
-    parts = [detection(lives), fidelity_table(lives), decisions(lives, replays), board_pc(replays, a.pc_ref),
-             speed(replays), power(replays), end_to_end(lives), test_set(a.test_metrics)]
-    print("\n".join(p for p in parts if p))
+    if a.selftest:
+        return selftest()
+    print(report(a.runs, a.pc_ref, a.test_metrics))
 
 
 if __name__ == "__main__":
