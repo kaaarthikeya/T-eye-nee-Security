@@ -227,11 +227,63 @@ def render_captures(run, ticks, scenes, models, out):
     return done
 
 
+def card(lines):
+    """A text card: lines of (text, size, bold, colour), centred block, left-aligned."""
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    x, wrapped = 200, []
+    for text, size, bold, colour in lines:
+        f = font(size, bold)
+        wrapped += [(l, f, colour, size) for l in wrap(d, text, f, W - 2 * x)] + [("", f, colour, size // 2)]
+    y = (H - sum(int(s * 1.35) for *_, s in wrapped)) / 2
+    for text, f, colour, size in wrapped:
+        d.text((x, y), text, font=f, fill=colour)
+        y += int(size * 1.35)
+    return np.asarray(im)
+
+
+def still(img, seconds, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    encode([img] * round(seconds * FPS), path)
+    return path
+
+
+def title_card(meta, info):
+    models = " · ".join(f"{n} ({m['size_mb']:.0f} MB)" if m.get("size_mb") else n for n, m in info.items())
+    day = meta.get("started_utc", "")[:8]
+    return card([("Laya on the Arduino UNO Q", 72, True, TEXT),
+                 ("Camera > YOLO11n tracker > one line of text > a language model answers three yes/no "
+                  "questions: emergency? expected activity? needs an employee?", 36, False, TEXT),
+                 (f"Models: {models}", 32, False, BOX),
+                 (f"Live run {day[:4]}-{day[4:6]}-{day[6:]} · board {meta.get('host', '')} · "
+                  "everything runs on the board's CPU", 28, False, MUTED)])
+
+
+def scene_card(scene, rnd, idx, total):
+    exp = scene.get("expected") or {}
+    return card([(f"Round {rnd} · scene {idx} of {total}", 30, False, MUTED),
+                 (scene["title"], 80, True, TEXT),
+                 (scene["do"], 36, False, TEXT),
+                 ("Expected:  " + " · ".join(f"{QLABEL[q]}: {yn(exp[q])}" for q in QS if q in exp), 32, False, BOX)])
+
+
 def render(run, replays, out):
     run, out = Path(run), Path(out)
     meta, ticks, models, info = load(run, [Path(r) for r in replays])
+    order = [s["name"] for s in meta.get("scenes") or []]
     scenes = {s["name"]: s for s in meta.get("scenes") or []}
-    render_captures(run, ticks, scenes, models, out)
+    done = render_captures(run, ticks, scenes, models, out)
+    parts = [still(title_card(meta, info), CARD_S, out / "cards" / "title.mp4")]
+    for t, mp4 in done:
+        s = scenes.get(t.get("scene"))
+        if s and t.get("scene_tick") == 1:
+            parts.append(still(scene_card(s, t["round"], order.index(s["name"]) + 1, len(order)), CARD_S,
+                               out / "cards" / f"r{t['round']}_{s['name']}.mp4"))
+        parts.append(mp4)
+    (out / "concat.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "concat.txt"),
+                    "-c", "copy", "-movflags", "+faststart", str(out / "full.mp4")], check=True)
+    print("full:", out / "full.mp4")
 
 
 def selftest():
@@ -275,6 +327,11 @@ def selftest():
     assert abs(n - (45 * 2 + THINK_S * FPS + HOLD_S * FPS)) <= 2, n
     gif = caps[0].with_suffix(".gif")
     assert gif.exists() and gif.stat().st_size <= 4e6, gif
+    full = out / "full.mp4"
+    assert full.exists(), full
+    secs = cv2.VideoCapture(str(full)).get(cv2.CAP_PROP_FRAME_COUNT) / FPS
+    want = 2 * CARD_S + 2 * (3 + THINK_S + HOLD_S)          # title + 1 scene card + 2 captures
+    assert abs(secs - want) < 0.5, (secs, want)
     print("selftest ok:", out)
 
 
