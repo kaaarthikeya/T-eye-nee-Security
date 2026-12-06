@@ -3,16 +3,20 @@
 Design: [`docs/superpowers/specs/2026-12-05-board-benchmark-design.md`](../docs/superpowers/specs/2026-12-05-board-benchmark-design.md).
 Formats: [`FORMATS.md`](FORMATS.md). All commands from the repo root on the Mac unless noted.
 
+**Run every board command (setup_board.sh, run.sh, ssh/scp) from Terminal.app**, not from Claude Code:
+macOS Local Network privacy blocks Claude Code from reaching the board. Pipe output to a log in the
+repo (`... 2>&1 | tee live_bench/<step>.log`) so Claude can read it. Phase 0 is ~20–35 min, not an hour.
+
 ```sh
 export HOST=arduino@192.168.29.17          # board; `ssh $HOST` must work without a password
 export BOARD="ssh $HOST"                   # used by run.sh
 A=~/laya/models/A                          # paths ON THE BOARD
 ```
 
-## 0. Board setup (once, ~30–60 min, mostly unattended)
+## 0. Board setup (once, ~20–35 min, unattended)
 
 ```sh
-HOST=$HOST live_bench/setup_board.sh       # survey, install ultralytics, copy code + YOLO + A, fps check, check 3
+HOST=$HOST live_bench/setup_board.sh 2>&1 | tee live_bench/setup_board.log   # survey, install, copy, fps, check 3
 python3 live_bench/report.py live_bench/results/*_replay_A_* \
   --pc-ref state_genetation/compression/runs/tracker-dec02/check2a_board_sample.jsonl
 ```
@@ -59,7 +63,7 @@ Ctrl-C is safe: every capture is already in `ticks.jsonl`. Then copy the run bac
 scp -r "$HOST:laya/live_bench/results/*_live_A_*" live_bench/results/
 ```
 
-## 3. Replay per model on the board (Claude, ~20–30 min each, unattended)
+## 3. Replay per model on the board (you start it in Terminal, ~20–30 min each, unattended)
 
 The same 78 states (30 frozen + 48 from the live session) through each model, with a power
 baseline first. No sensor: the board speaks "read the meter now" at idle / loaded / inference;
