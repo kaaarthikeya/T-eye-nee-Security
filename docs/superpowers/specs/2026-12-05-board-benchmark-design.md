@@ -14,12 +14,18 @@ accuracy run.
 
 | | What | Board file | PC accuracy |
 |---|---|---|---|
-| A | `tracker-dec02/final/checkpoint` (FP32, SHA-256 `44f48325…a58d`) | FP32 ONNX export (`laya.fp32.onnx`, teammate's PC; not shared yet) | already in `handoff/REPORT.md` + `predictions_candidate.jsonl` |
-| B | teammate's final pruned/quantized model | any Laya ONNX + bundle (`rl_agent_config.json`, `tokenizer/`, `questions.json`) | `score_onnx.py` on `data/test.jsonl` |
+| A | `tracker-dec02/final/checkpoint` (PyTorch safetensors, FP32, SHA-256 `44f48325…a58d`, Drive `tracker-dec02_checkpoint.zip`) | our own FP32 ONNX export of it | PyTorch numbers in `handoff/REPORT.md`; the export must match them (see Checks) |
+| B | teammate's model, pruned first, then compressed | our export of their pruned checkpoint, plus whatever quantization they specify; or their ONNX if it passes the same checks | `score_onnx.py` on all of `data/test.jsonl` |
 
-The default Laya and UCA models are dropped. The existing INT8 encoder
-(`laya.int8.encoder.onnx`, shared Drive) is used only to test the harness, not reported.
-A PyTorch-only B (e.g. `v_ffn25`) must be exported to ONNX first.
+Dropped: the default Laya and UCA models, the teammate's earlier INT8 encoder
+(`laya.int8.encoder.onnx`: quantized without pruning) and the teammate's `laya.fp32.onnx` (made
+with `laya-export-tools`, whose source isn't recorded; not trusted).
+
+**Export (`live_bench/export_onnx.py`, Mac):** load a Laya checkpoint folder, export with
+`torch.onnx` to the inputs/outputs `laya.onnx_agent.ONNXAgent` expects, copy the bundle files
+(`rl_agent_config.json`, `tokenizer/`, `questions.json`) next to it, write the file's SHA-256. The
+same script exports A and B's pruned checkpoint, so both go through the same path. Trust comes from
+the check against the PyTorch checkpoint, not from who ran the export.
 
 ## Metrics
 
@@ -116,18 +122,22 @@ scenes are gone.
 
 1. Serializer: the new tracker path, run on a UCF clip already in the training CSVs, reproduces
    the training state strings exactly (on the Mac, no board).
-2. Board = PC: 0 mismatches of 90 on the 30 frozen states for the same ONNX file.
-3. Smoke test: `live --camera clip.mp4` runs the whole path with no camera or actors.
-4. Viewer: a saved `ticks.jsonl` played through `view.py` shows the approved layout.
+2. Export: the ONNX file and the PyTorch checkpoint give the same decisions on the 30 board
+   states and a seed-0 subset of 1,000 test states (0 flips; report max |ΔP(yes)|). For A the
+   PyTorch reference is `handoff/board_reference_scores.jsonl` / `predictions_candidate.jsonl`.
+3. Board = PC: 0 mismatches of 90 on the 30 frozen states for the same ONNX file.
+4. Smoke test: `live --camera clip.mp4` runs the whole path with no camera or actors.
+5. Viewer: a saved `ticks.jsonl` played through `view.py` shows the approved layout.
 
 ## Tonight vs morning
 
-**Tonight:** write the code; checks 1, 3, 4; Phase 0 if the board is plugged in; ask the teammate
-for `laya.fp32.onnx` and B's format.
+**Tonight:** unzip the A checkpoint and check its SHA-256; write the code; export A and run
+checks 1, 2, 4, 5 on the Mac; Phase 0 if the board is plugged in; ask the pruning teammate what
+B will be (pruned checkpoint, and which quantization after it).
 
 **Morning:** Phase 1 framing (camera must not move afterwards), Phase 2 live session (2 actors), Phase 3 replay for A and B, Phase 4 fidelity, start
-Phase 5 for B, `report.py` tables. If the FP32 ONNX hasn't arrived, the live session runs with B
-loaded and A is replayed on the saved states once its file arrives.
+Phase 5 for B, `report.py` tables. The live session runs with A loaded; B is replayed on the saved states
+whenever it arrives.
 
 ## Risks
 
@@ -135,7 +145,7 @@ loaded and A is replayed on the saved states once its file arrives.
 |---|---|
 | Board unreachable | power on, find its new IP |
 | torch/Ultralytics won't install or costs too much RAM on the board | numpy ByteTrack; the fidelity metric shows the cost |
-| No FP32 ONNX | teammate shares `laya.fp32.onnx`, or get `laya-export-tools` |
+| Our `torch.onnx` export doesn't match `ONNXAgent`'s expected graph, or fails check 2 | read `onnx_agent.py` for the exact I/O; fall back to asking the teammate for `laya-export-tools` and run check 2 on its output |
 | FP32 doesn't fit in RAM | reported as a result |
 | No power sensor | USB-C meter + spoken prompts |
-| B's format unknown | harness takes any Laya ONNX + bundle; PyTorch checkpoints need export |
+| B's format unknown | pruned checkpoint → our exporter; their ONNX accepted only if it passes checks 2–3 |
