@@ -43,14 +43,20 @@ cd live_bench && ./run.sh frame            # browser opens on the live view; Ctr
 Copy and verify the tracker script first (Terminal.app, repo root):
 
 ```sh
-scp live_bench/live_bench.py $HOST:laya/live_bench/ && ssh $HOST grep -c track_boxes laya/live_bench/live_bench.py   # expect 1
+scp live_bench/live_bench.py $HOST:laya/live_bench/ && ssh $HOST grep -c wait_for_cue laya/live_bench/live_bench.py   # expect 2
 ```
 
 The board copy must have `track_boxes` or the demo videos' boxes freeze on the last tracked frame; `run.sh` doesn't sync files.
 
 ```sh
-cd live_bench && ./run.sh live --model $A --name A --scenes scenes.json --repeat 2
+cd live_bench && ./run.sh live --model $A --name A --scenes scenes.json --repeat 2 --wait
 ```
+
+`--wait`: after each scene's announcement the board waits for Return in this Terminal window (it says
+"Get in place, then give the cue"); without it, capturing starts 25 s after the announcement. To cue by
+voice: System Settings > Accessibility > Voice Control on; Commands > + : When I say "roll camera", while
+using Terminal, Perform "Press Keyboard Shortcut" Return. Say "command mode" first so stray speech isn't
+typed into the terminal, and keep Terminal in front. Returns pressed during a scene are ignored.
 
 You'll hear each scene's instructions, then "Capturing now", then a click per capture (each
 capture records 3 s, then the board tracks and decides: ~20 s apart). Hold the scene until the

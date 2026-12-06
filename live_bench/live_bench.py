@@ -28,6 +28,8 @@ ap.add_argument("--camera", default="2", help="V4L2 index, or a video file path"
 ap.add_argument("--scenes", type=Path, help="live: scene script")
 ap.add_argument("--repeat", type=int, default=1)
 ap.add_argument("--settle", type=float, default=25.0, help="live: seconds between a scene prompt and its first capture")
+ap.add_argument("--wait", action="store_true", help="live: instead of --settle, start each scene when a line arrives on "
+                "stdin (Return in the Mac terminal, or a macOS Voice Control command that presses Return)")
 ap.add_argument("--ticks", type=int, default=0, help="frame: stop after N frames (0 = until Ctrl-C); live without --scenes: N captures")
 ap.add_argument("--clip-s", type=float, default=3.0, help="live: seconds per clip (= state window)")
 ap.add_argument("--track-frames", type=int, default=5, help="live: frames of each clip that get tracked on the board")
@@ -244,6 +246,14 @@ def frame_mode():
     cap.release()
 
 
+def wait_for_cue():
+    import select
+    while select.select([0], [], [], 0)[0] and os.read(0, 4096):  # drop Returns sent during the last scene
+        pass
+    print("waiting for the cue (Return)", flush=True)
+    os.read(0, 4096)  # ponytail: any line is the cue; EOF (no terminal) returns at once
+
+
 def live_mode():
     from clipstate import clip_state, subsample
     scenes = json.loads(args.scenes.read_text()) if args.scenes else None
@@ -267,8 +277,12 @@ def live_mode():
                 rtxt = f"Round {rnd} of {args.repeat}, " if args.repeat > 1 else ""
                 say(f"{lead}{rtxt}scene {i + 1} of {len(scenes)}. {scene['title']}. {scene['do']} "
                     f"Capturing starts when you hear: capturing now. It lasts about {scene['ticks'] * tick_s:.0f} seconds, "
-                    f"{scene['ticks']} clicks. Keep doing this until the next announcement.")
-                time.sleep(args.settle)
+                    f"{scene['ticks']} clicks. Keep doing this until the next announcement."
+                    + (" Get in place, then give the cue." if args.wait else ""))
+                if args.wait:
+                    wait_for_cue()
+                else:
+                    time.sleep(args.settle)
                 say(f"Capturing now. {scene['title']}.")
             print("CAPTURE", flush=True)
             t0 = time.perf_counter()
