@@ -30,6 +30,9 @@ Questions (always these three keys, this order): `is_emergency`, `is_expected_ac
 }
 ```
 
+Frame-mode VIEW also carries `people` (int). Boxes are only people and build_state's object classes.
+`cpu_pct` = process CPU time / wall time / cores x 100 during the model call.
+
 `box` coordinates are normalized to 0–1 of the frame (x1, y1 top-left; x2, y2 bottom-right).
 `mode: "frame"` has no state/answers/expected/score. `mode: "replay"` has no boxes or jpeg.
 
@@ -44,11 +47,11 @@ Questions (always these three keys, this order): `is_emergency`, `is_expected_ac
   "bag": bool|null} | null, "frame": "frames/0001.jpg", "clip": "clips/0001.mp4",
   "clip_fps": 15.0, "track_frames": 5, "ms": {"capture", "track", "model", "total"},
   "people": int, "boxes": [...same as VIEW...], "state": str, "answers": {q: float},
-  "rss_mb", "peak_rss_mb", "temp_c", "watts"}`
+  "cpu_pct", "rss_mb", "peak_rss_mb", "temp_c", "watts"}`
   `detect.bag` means a backpack/handbag/suitcase appears in the state's Objects field.
 - `replay.jsonl` (mode replay), one row per state:
   `{"i", "id", "source": "board_sample"|"live", "state", "expected": {q: bool} | null,
-  "answers": {q: float}, "ms", "rss_mb", "peak_rss_mb", "temp_c", "watts"}`
+  "answers": {q: float}, "ms" (number), "cpu_pct", "rss_mb", "peak_rss_mb", "temp_c", "watts"}`
 - `power.json` (optional, typed by hand when there is no sensor):
   `{"idle_w": float, "loaded_w": float, "infer_w": float}`
 - `fidelity.json` (written by fidelity.py on the Mac).
