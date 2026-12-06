@@ -129,15 +129,47 @@ scenes are gone.
 4. Smoke test: `live --camera clip.mp4` runs the whole path with no camera or actors.
 5. Viewer: a saved `ticks.jsonl` played through `view.py` shows the approved layout.
 
-## Tonight vs morning
+## Schedule: who does what, tonight vs tomorrow
 
-**Tonight:** unzip the A checkpoint and check its SHA-256; write the code; export A and run
-checks 1, 2, 4, 5 on the Mac; Phase 0 if the board is plugged in; ask the pruning teammate what
-B will be (pruned checkpoint, and which quantization after it).
+**Claude** = runs without you (code, exports, checks, unattended runs). **You** = needs your hands,
+your body in front of the camera, or a decision. Times are estimates; Mac CPU scoring speed is
+measured on the first 50 states and the estimate updated.
 
-**Morning:** Phase 1 framing (camera must not move afterwards), Phase 2 live session (2 actors), Phase 3 replay for A and B, Phase 4 fidelity, start
-Phase 5 for B, `report.py` tables. The live session runs with A loaded; B is replayed on the saved states
-whenever it arrives.
+### Tonight
+
+| Who | Task | Needs | Time |
+|---|---|---|---|
+| ✅ done | Unzip A checkpoint, SHA-256 `44f48325…a58d` verified, weights git-ignored | | |
+| Claude | Install `ultralytics`, `onnx`, `onnxruntime` into the repo `.venv` (Mac only) | | ~5 min |
+| Claude | Write `export_onnx.py`; export A to FP32 ONNX + bundle folder ready to `scp` | A checkpoint | ~30 min |
+| Claude | Check 2 on the Mac: A's ONNX vs PyTorch on 30 board states + 1,000 test states | export | ~20–40 min |
+| Claude | Write `live_bench.py` (3 modes), `view.py`, `report.py`, new `scenes.json`, copy `score_onnx.py` | | ~2 h |
+| Claude | Check 1 (serializer on a UCF clip), check 4 (smoke test on a clip), check 5 (viewer replay) | code | ~20 min |
+| Claude | Write `live_bench/RUNBOOK.md` for tomorrow: exact commands, scene script, what you'll hear | code | ~15 min |
+| Claude, **overnight** | Phase 5 for A on the Mac: A's ONNX on all 8,590 test states, so A and B get accuracy from the same runtime | export, check 2 passed | ~2–4 h unattended |
+| Claude, **overnight**, only if the board is plugged in | Phase 0: read power sensors, install Ultralytics/torch in `~/laya-env`, copy A bundle + YOLO + code, measure YOLO+track fps, load A once to see if FP32 fits | board on network | ~1 h unattended |
+| You | Optional: plug the board in (power + camera + WiFi) and tell Claude, so Phase 0 runs overnight | | 5 min |
+| You | Ask the pruning teammate what B will be: pruned checkpoint? quantized by them or by us? ETA? | | 5 min |
+| You | Line up the second actor and a backpack/handbag prop | | |
+
+### Tomorrow
+
+| Who | Task | Needs | Time |
+|---|---|---|---|
+| Claude | Morning summary: overnight results (A accuracy on ONNX, Phase 0 findings), anything that failed | | before you start |
+| Claude | Phase 0, if it didn't run overnight | board on network | ~1 h, you can do Phase 1 prep meanwhile |
+| You | Phase 1 framing: place camera, mark the acting area, check the live preview, then don't move the camera | board + Phase 0 | ~10 min |
+| You (+ 2nd actor) | Phase 2 live session with A: follow the spoken scene script | framing done | ~40 min |
+| You, only if no power sensor | Read the USB-C meter when the script says so (idle / load / inference) | meter | a few readings per replay |
+| Claude | Phase 3 replay of A on the board (30 frozen + 48 live states) | Phase 2 | ~30 min unattended |
+| Claude | Phase 4 fidelity: re-track the saved clips on the Mac at 15 fps, compare with board states | Phase 2 | ~5 min |
+| You | Get B from the teammate (files onto this Mac or the Drive) | teammate | |
+| Claude | Export B (if it's a checkpoint), check 2 for B, Phase 3 replay of B, Phase 5 for B on the Mac | B files | ~30 min board + ~2–4 h unattended |
+| Claude | `report.py` tables for the report: CV, state, accuracy, speed, resources, power, end to end | all phases | ~15 min |
+| You | Read the tables, decide what goes in the report | | |
+
+If B arrives late, everything for A is finished and B's rows are filled in whenever its files land:
+no scenes to re-act.
 
 ## Risks
 
