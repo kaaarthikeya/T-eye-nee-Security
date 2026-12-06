@@ -4,7 +4,7 @@
 
 A run dir is a live run (ticks.jsonl) or a replay run (replay.jsonl). Live runs with fidelity.json
 (from fidelity.py) also get the fidelity table. --pc-ref is score_onnx.py's .jsonl for the
-board_sample states; --test-metrics is score_onnx.py's .json. A table with no input prints a "not run" stub.
+board_sample states, paired by position in B vs A (first ref -> first model, so give A's ref first and replay A before replay B); --test-metrics is score_onnx.py's .json. A table with no input prints a "not run" stub.
 """
 import argparse, json, math, statistics
 from pathlib import Path
@@ -135,19 +135,35 @@ def decisions(lives, replays):
     return table("Decision accuracy, live states", ["run", "model", "kind", "scene"] + list(QS) + ["all"], out)
 
 
+def pc_check(run, ref):
+    """(mismatches, pairs, max abs dP) of a replay's board_sample rows against a PC .jsonl; pairs is 0 if none match."""
+    pc = {(d["id"], d["question"]): d for d in jsonl(ref)}
+    pairs = [(r["answers"][q], pc[(r["id"], q)]) for r in run["rows"] if r.get("source") == "board_sample"
+             for q in QS if (r["id"], q) in pc]
+    return (sum((b >= .5) != d["predicted"] for b, d in pairs), len(pairs),
+            max((abs(b - d["p_yes"]) for b, d in pairs), default=0))
+
+
 def board_pc(replays, refs):
     out = []
     for ref in refs:
-        pc = {(d["id"], d["question"]): d for d in jsonl(ref)}
         for run in replays:
-            pairs = [(r["answers"][q], pc[(r["id"], q)]) for r in run["rows"] if r.get("source") == "board_sample"
-                     for q in QS if (r["id"], q) in pc]
-            if not pairs:
-                continue
-            miss = sum((b >= .5) != d["predicted"] for b, d in pairs)
-            out.append([run["name"], model_name(run), Path(ref).name, f"{miss}/{len(pairs)}",
-                        f"{max(abs(b - d['p_yes']) for b, d in pairs):.2g}"])
+            miss, n, dp = pc_check(run, ref)
+            if n:
+                out.append([run["name"], model_name(run), Path(ref).name, f"{miss}/{n}", f"{dp:.2g}"])
     return table("Board = PC (board_sample states)", ["run", "model", "PC reference", "mismatches", "max abs dP"], out)
+
+
+def peak_rss(rows):
+    return max((r["peak_rss_mb"] for r in rows if r.get("peak_rss_mb") is not None), default=None)
+
+
+def cpu(rows):
+    return med([r["cpu_pct"] for r in rows if r.get("cpu_pct") is not None])
+
+
+def max_temp(rows):
+    return max((r["temp_c"] for r in rows if r.get("temp_c") is not None), default=None)
 
 
 def speed(replays):
@@ -157,10 +173,7 @@ def speed(replays):
         s = [secs(r) for r in rows]
         out.append([run["name"], model_name(run), f(m.get("size_mb"), "{:.0f}"), f(m.get("load_s")),
                     f(m.get("warmup_s")), len(rows), f(med(s)), f(p90(s)),
-                    f(max((r["peak_rss_mb"] for r in rows if r.get("peak_rss_mb") is not None), default=None),
-                      "{:.0f}"),
-                    f(med([r["cpu_pct"] for r in rows if r.get("cpu_pct") is not None]), "{:.0f}"),
-                    f(max((r["temp_c"] for r in rows if r.get("temp_c") is not None), default=None), "{:.1f}")])
+                    f(peak_rss(rows), "{:.0f}"), f(cpu(rows), "{:.0f}"), f(max_temp(rows), "{:.1f}")])
     return table("Speed and resources (replay)", ["run", "model", "file MB", "load s", "warmup s", "states",
                                                   "median s/state", "p90 s/state", "peak RSS MB", "CPU %", "max °C"], out)
 
@@ -179,7 +192,7 @@ def power(replays):
     return table("Power (replay)", ["run", "model", "idle W", "inference W", "J per decision"], out)
 
 
-def b_vs_a(replays):
+def b_vs_a(replays, pc_refs):
     """First replay of each of the first two models, side by side, with the ratio second / first."""
     by = {}
     for run in replays:
@@ -191,14 +204,23 @@ def b_vs_a(replays):
     def stats(run):
         m, rows = run["meta"].get("model") or {}, run["rows"]
         s = [secs(r) for r in rows]
+        idle, infer, j = joules(run)
         return {"median s/state": (med(s), "{:.2f}"), "p90 s/state": (p90(s), "{:.2f}"),
                 "file MB": (m.get("size_mb"), "{:.0f}"), "load s": (m.get("load_s"), "{:.1f}"),
-                "peak RSS MB": (max((r["peak_rss_mb"] for r in rows if r.get("peak_rss_mb") is not None),
-                                    default=None), "{:.0f}"),
-                "J per decision": (joules(run)[2], "{:.1f}")}
+                "peak RSS MB": (peak_rss(rows), "{:.0f}"), "J per decision": (j, "{:.1f}"),
+                "warmup s": (m.get("warmup_s"), "{:.1f}"), "CPU %": (cpu(rows), "{:.0f}"),
+                "max °C": (max_temp(rows), "{:.1f}"), "idle W": (idle, "{:.2f}"), "inference W": (infer, "{:.2f}")}
     sa, sb = stats(a), stats(b)
     rows = [[k, f(va, fmt), f(sb[k][0], fmt), f"{sb[k][0] / va:.2f}×" if va and sb[k][0] is not None else DASH]
             for k, (va, fmt) in sa.items()]
+    ha, hb = [[correct(r)[q] for r in run["rows"] if r.get("source") == "live" and r.get("expected") for q in QS]
+              for run in (a, b)]
+    rows.append(["live accuracy", frac(ha), frac(hb),
+                 f"{(sum(hb) / len(hb) - sum(ha) / len(ha)) * 100:+.0f} pp" if ha and hb else DASH])
+    if pc_refs:  # ponytail: refs pair with models by position (A's first)
+        pc = [(lambda m, n, _: f"{m}/{n}" if n else DASH)(*pc_check(run, ref)) if ref else DASH
+              for run, ref in zip((a, b), list(pc_refs) + [None, None])]
+        rows.append(["Board = PC mismatches", pc[0], pc[1], DASH])
     return table(f"{nb} vs {na} (replay)", ["metric", na, nb, f"{nb} / {na}"], rows)
 
 
@@ -212,7 +234,7 @@ def sources(runs, pc_refs, test_metrics):
 def report(run_dirs, pc_refs, test_metrics):
     runs = [r for r in map(load, run_dirs) if r]
     lives, replays = [r for r in runs if r["live"]], [r for r in runs if not r["live"]]
-    parts = [sources(runs, pc_refs, test_metrics), b_vs_a(replays), detection(lives), fidelity_table(lives),
+    parts = [sources(runs, pc_refs, test_metrics), b_vs_a(replays, pc_refs), detection(lives), fidelity_table(lives),
              decisions(lives, replays), board_pc(replays, pc_refs), speed(replays), power(replays),
              end_to_end(lives), test_set(test_metrics)]
     return "\n".join(p for p in parts if p)
@@ -242,19 +264,32 @@ def test_set(paths):
 
 def selftest():
     import tempfile
-    tmp, dirs = Path(tempfile.mkdtemp()), []
-    for name, ms, mb in (("A", 20000.0, 1608.0), ("B", 10000.0, 1008.0)):
-        d = tmp / f"replay_{name}"
-        d.mkdir()
-        dirs.append(str(d))
-        (d / "meta.json").write_text(json.dumps({"run_id": d.name, "model": {"name": name, "size_mb": mb, "load_s": 10.0}}))
-        (d / "replay.jsonl").write_text(json.dumps({"i": 1, "id": "x", "source": "board_sample", "state": "s",
-                                                    "expected": None, "answers": {q: 0.0 for q in QS}, "ms": ms,
-                                                    "peak_rss_mb": 100.0}) + "\n")
-    out = report(dirs, [], [])
-    assert "| median s/state | 20.00 | 10.00 | 0.50× |" in out, out
-    assert "| file MB | 1608 | 1008 | 0.63× |" in out, out
-    assert "not run" in out and "replay_B" in out, out
+    with tempfile.TemporaryDirectory() as t:
+        tmp, dirs, refs = Path(t), [], []
+        # A: 2/3 live answers right, B: 3/3; board_sample row matches PC for A, all wrong for B
+        for name, ms, mb, cpu_pct, live_ans, pc_pred in (
+                ("A", 20000.0, 1608.0, (50, 70), (0.0, 1.0, 1.0), False), ("B", 10000.0, 1008.0, (20, 40), (1.0,) * 3, True)):
+            d = tmp / f"replay_{name}"
+            d.mkdir()
+            dirs.append(str(d))
+            (d / "meta.json").write_text(json.dumps({"run_id": d.name, "model": {"name": name, "size_mb": mb, "load_s": 10.0}}))
+            base = {"ms": ms, "peak_rss_mb": 100.0}
+            (d / "replay.jsonl").write_text("\n".join(json.dumps(r) for r in (
+                dict(base, i=1, id="x", source="board_sample", state="s", expected=None, cpu_pct=cpu_pct[0],
+                     answers={q: 0.0 for q in QS}),
+                dict(base, i=2, id="y", source="live", state="s", expected={q: True for q in QS}, cpu_pct=cpu_pct[1],
+                     answers=dict(zip(QS, live_ans))))) + "\n")
+            (tmp / f"pc_{name}.jsonl").write_text("\n".join(json.dumps({"id": "x", "question": q, "predicted": pc_pred,
+                                                                       "p_yes": 0.0}) for q in QS) + "\n")
+            refs.append(str(tmp / f"pc_{name}.jsonl"))
+        out = report(dirs, refs, [])
+        for want in (f"- `{dirs[0]}`: replay, model A, 2 rows", f"- `{dirs[1]}`: replay, model B, 2 rows",
+                     "| median s/state | 20.00 | 10.00 | 0.50× |", "| file MB | 1608 | 1008 | 0.63× |",
+                     "| CPU % | 60 | 30 | 0.50× |", "| live accuracy | 2/3 (67%) | 3/3 (100%) | +33 pp |",
+                     f"| Board = PC mismatches | 0/3 | 3/3 | {DASH} |"):
+            assert want in out, (want, out)
+        one = report(dirs[:1], [], [])
+        assert "### B vs A (replay)\n\n_not run" in one
     print("selftest ok")
 
 

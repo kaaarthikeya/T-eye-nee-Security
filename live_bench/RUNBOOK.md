@@ -93,6 +93,8 @@ LIVE=live_bench/results/<live run>
   > live_bench/demo/$(basename $LIVE)/perf.md
 ```
 
+`--pc-ref` files pair with models by position in B vs A: pass A's first, then B's, and replay A before replay B.
+
 Output in `live_bench/demo/<live run>/`: `captures/` (MP4 + GIF per capture, tag in the name), `full.mp4`, `perf.md`.
 
 ## 5. Accuracy on the 8,590 test states (Claude, Mac, ~2.6 h per model, unattended)

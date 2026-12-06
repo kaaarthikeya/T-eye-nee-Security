@@ -88,7 +88,7 @@ models have a value:
 | Accuracy | live per scene and per question; 8,590-state test set; Board = PC agreement |
 | CV pipeline | detection accuracy per scene; board vs PC state agreement (fidelity) |
 
-Each table names the files it came from and the row count. Missing inputs leave a "not run" line
+A Sources block at the top lists every input file and its row count. Missing inputs leave a "not run" line
 instead of failing.
 
 ## Components
