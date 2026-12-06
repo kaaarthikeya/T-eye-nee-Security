@@ -40,6 +40,14 @@ cd live_bench && ./run.sh frame            # browser opens on the live view; Ctr
 
 ## 2. Live session with A (you + second actor, ~40 min)
 
+Copy and verify the tracker script first (Terminal.app, repo root):
+
+```sh
+scp live_bench/live_bench.py $HOST:laya/live_bench/ && ssh $HOST grep -c track_boxes laya/live_bench/live_bench.py   # expect 1
+```
+
+The board copy must have `track_boxes` or the demo videos' boxes freeze on the last tracked frame; `run.sh` doesn't sync files.
+
 ```sh
 cd live_bench && ./run.sh live --model $A --name A --scenes scenes.json --repeat 2
 ```

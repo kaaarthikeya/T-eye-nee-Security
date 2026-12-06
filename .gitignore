@@ -59,4 +59,3 @@ paper/*.synctex.gz
 state_genetation/tracker_handoff/tracker-dec02_checkpoint/
 
 # PyTorch checkpoints (model B etc.): ~1 GB, kept out of git
-*.safetensors

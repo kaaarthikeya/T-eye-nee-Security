@@ -158,9 +158,15 @@ def frame(img, tick, scene, models, boxes, reveal, think=False):
     mf = font(24, mono=True)
     for part in tick["state"].split(" | "):
         for line in wrap(d, part, mf, pw):
+            if y > H - 134:  # keep clear of the timing line
+                d.text((x, y), "…", font=mf, fill=TEXT)
+                break
             d.text((x, y), line, font=mf, fill=TEXT)
             y += 34
-        y += 10
+        else:
+            y += 10
+            continue
+        break
     ms = tick.get("ms") or {}
     if ms.get("capture") is not None:
         d.text((x, H - 60), f"capture {ms['capture'] / 1000:.1f} s · tracking {ms['track'] / 1000:.1f} s",

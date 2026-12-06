@@ -224,17 +224,21 @@ def b_vs_a(replays, pc_refs):
     return table(f"{nb} vs {na} (replay)", ["metric", na, nb, f"{nb} / {na}"], rows)
 
 
-def sources(runs, pc_refs, test_metrics):
+def sources(runs, pc_refs, test_metrics, missing=()):
     lines = [f"- `{r['dir']}`: {'live' if r['live'] else 'replay'}, model {model_name(r)}, {len(r['rows'])} rows"
              for r in runs]
-    lines += [f"- `{p}`: PC reference answers" for p in pc_refs] + [f"- `{p}`: test-set metrics" for p in test_metrics]
+    lines += [f"- `{p}`: PC reference answers, {len(jsonl(p))} rows" for p in pc_refs]
+    lines += [f"- `{p}`: test-set metrics, {json.loads(Path(p).read_text())['states']} states" for p in test_metrics]
+    lines += [f"- `{p}`: missing, not run" for p in missing]
     return "### Sources\n\n" + "\n".join(lines or ["- none"]) + "\n"
 
 
 def report(run_dirs, pc_refs, test_metrics):
+    missing = [p for p in list(pc_refs) + list(test_metrics) if not Path(p).exists()]
+    pc_refs, test_metrics = [p for p in pc_refs if Path(p).exists()], [p for p in test_metrics if Path(p).exists()]
     runs = [r for r in map(load, run_dirs) if r]
     lives, replays = [r for r in runs if r["live"]], [r for r in runs if not r["live"]]
-    parts = [sources(runs, pc_refs, test_metrics), b_vs_a(replays, pc_refs), detection(lives), fidelity_table(lives),
+    parts = [sources(runs, pc_refs, test_metrics, missing), b_vs_a(replays, pc_refs), detection(lives), fidelity_table(lives),
              decisions(lives, replays), board_pc(replays, pc_refs), speed(replays), power(replays),
              end_to_end(lives), test_set(test_metrics)]
     return "\n".join(p for p in parts if p)
@@ -288,6 +292,9 @@ def selftest():
                      "| CPU % | 60 | 30 | 0.50× |", "| live accuracy | 2/3 (67%) | 3/3 (100%) | +33 pp |",
                      f"| Board = PC mismatches | 0/3 | 3/3 | {DASH} |"):
             assert want in out, (want, out)
+        gone = report(dirs, refs + [str(tmp / "no.jsonl")], [str(tmp / "no.json")])
+        assert f"- `{tmp / 'no.jsonl'}`: missing, not run" in gone and f"- `{tmp / 'no.json'}`: missing, not run" in gone
+        assert "3 rows" in gone
         one = report(dirs[:1], [], [])
         assert "### B vs A (replay)\n\n_not run" in one
     print("selftest ok")
