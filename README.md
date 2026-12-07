@@ -41,7 +41,7 @@ the kind of text it was trained on. Details and the earlier designs: [`docs/arch
 | [`live_bench/`](live_bench/) | Board benchmark: live capture + replay harness (`live_bench.py`), tables (`report.py`), charts (`charts.py`), demo videos (`render_demo.py`), results in `results/`. Steps: [`RUNBOOK.md`](live_bench/RUNBOOK.md); formats: [`FORMATS.md`](live_bench/FORMATS.md) |
 | [`state_genetation/`](state_genetation/) | UCF-Crime videos → 195,623 text states; Laya training (`train_tracker.py`); pruning study (`prune/`); compression notes (`compression/`). Details in its [`README.md`](state_genetation/README.md) |
 | [`pin_training/`](pin_training/) | The earlier caption-trained ("UCA", V1) Laya and its INT8 export |
-| [`docs/`](docs/) | Architecture, tracker model handoff (done), YouTube demo guide |
+| [`docs/`](docs/) | Architecture, tracker model handoff (done), YouTube demo guide, [PowerPoint update instructions](docs/powerpoint_update_instructions.md) for an agent |
 | [`paper/`](paper/) | Final paper (`main_V1.tex`/`.pdf`), the pruning + quantization report (`pq report/`), presentations |
 | [`prototypes/`](prototypes/) | Method A and B prototypes, MNIST warm-up |
 

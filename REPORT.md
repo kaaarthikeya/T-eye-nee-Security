@@ -158,6 +158,14 @@ sentences like *"1 person is in the room. A person appears to be lying on the fl
 |---|--:|--:|
 | s per decision, 4 threads | 16.5 | 7.8 |
 | live answers correct (6 lab scenes, 54 captures) | 46% | 62% |
+| camera → decision | 17.0 s | 8.4 s |
+| RAM per model / model file | 710 / 603 MB | 701 / 571 MB |
+| load + warm-up | 29.5 s | 18.8 s |
+
+Other Nov 22 findings: the lying rule (box wider than 1.3× its height) caught someone rolling on the
+floor in only 33% of captures; 54 captures gave only 19 distinct sentences; small wording changes
+swung UCA a lot ("no one for 18 minutes" → needs an employee 0.99, "20 minutes" → 0.58). Full write-up
+before it was folded in here: `git show 6d10ea5~1:live_bench/RESULTS.md`.
 
 ![Threads](docs/media/chart_threads.png)
 
