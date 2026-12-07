@@ -1,6 +1,6 @@
 # Runbook: board benchmark, model A (FP32) and B (pruned + compressed)
 
-Design: [`docs/superpowers/specs/2026-12-05-board-benchmark-design.md`](../docs/superpowers/specs/2026-12-05-board-benchmark-design.md).
+Results: [`REPORT.md`](../REPORT.md).
 Formats: [`FORMATS.md`](FORMATS.md). All commands from the repo root on the Mac unless noted.
 
 **Run every board command (setup_board.sh, run.sh, ssh/scp) from Terminal.app**, not from Claude Code:
@@ -110,6 +110,9 @@ LIVE=live_bench/results/<live run>
 `--pc-ref` files pair with models by position in B vs A: pass A's first, then B's, and replay A before replay B.
 
 Output in `live_bench/demo/<live run>/`: `captures/` (MP4 + GIF per capture, tag in the name), `full.mp4`, `perf.md`.
+
+Slide charts (into `docs/media/`): `.venv/bin/python live_bench/charts.py $LIVE live_bench/results/<replay A> live_bench/results/<replay B>`.
+The highlights cut and the YouTube steps are in [`docs/youtube_demo_guide.md`](../docs/youtube_demo_guide.md).
 
 ## 5. Accuracy on the 8,590 test states (Claude, Mac, ~2.6 h per model, unattended)
 
