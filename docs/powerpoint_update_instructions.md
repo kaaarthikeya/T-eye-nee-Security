@@ -68,8 +68,8 @@ slideshow mode). If a video is embedded, say so in the final summary: it makes t
 
 - **No invented numbers.** Every number you add must appear in one of the files above. If two sources
   disagree, show both with their sources and flag it in the speaker notes; don't pick one silently.
-  If something was not measured (energy, an autoregressive LLM baseline, model B live on the board,
-  model A's ONNX on the full test set), write "not measured" rather than leaving a blank or guessing.
+  If something was not measured (energy, an autoregressive LLM baseline, model B live on the board),
+  write "not measured" rather than leaving a blank or guessing.
 - **Mark what you add.** Start the speaker notes of every slide you add or change with
   `[UPDATED <date>: <one line on what changed>]` or `[ADDED <date>: cut if not needed]`, then a
   `Sources:` line listing the files the numbers came from. Then write real speaker notes: what to say,
@@ -160,7 +160,7 @@ Place them where they fit the story, and the person will drop what they don't wa
 |---|---|---|
 | A: FP32 ONNX, 421M params | file 1,608 MB, median 12.79 s / p90 24.09 s, peak RSS 2,150 MB, load 26.1 s + warm-up 16.9 s, max 56.5 °C | replay A `meta.json`, `replay.jsonl`; REPORT §4 |
 | B: 75% FFN pruned + weight-only INT8, 252M params | 264 MB, median 7.05 s / p90 12.07 s, peak 1,228 MB, load 14.2 s + warm-up 6.9 s, max 60.9 °C | replay B; REPORT §4 |
-| Test set (8,590 states) | A 0.9996, B 0.9998 macro-F1; 0/424 missed for both; 1/8,166 false alarm for both; B 2/25,770 flips | handoff REPORT.md, `B_test_metrics.json` |
+| Test set (8,590 states) | A 0.9996, B 0.9998 macro-F1; 0/424 missed for both; 1/8,166 false alarm for both; B 2/25,770 flips; A's ONNX file 0/25,770 flips vs PyTorch | handoff REPORT.md, `B_test_metrics.json`, `tracker-dec02/fp32_onnx_test_metrics.json` |
 | Baselines | base Laya 0.2833 (330/424 missed), lookup rule 0.9455, majority class 0.4683 | pq report Table 3 |
 | Board = PC | 0/90 for A and B | REPORT §5 |
 | Live, model A | camera → decision p50 16.0 s, p95 19.8 s; capture 3.0, track 3.2, model 9.4 s (p50) | REPORT §3 |

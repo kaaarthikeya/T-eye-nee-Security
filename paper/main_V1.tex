@@ -408,7 +408,7 @@ The FP32 model needs 2.15\,GB of the board's 3.6\,GB, and the full live pipeline
   \caption{Accuracy after deployment. Host rows: full held-out test set
   (8,590 states). Device rows: 30 frozen states $\times$ 3 questions
   replayed on the board and compared with the PC's answers for the same
-  file. A's ONNX file was not scored on the full test set.}
+  file.}
   \label{tab:degradation}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrr@{}}
@@ -417,6 +417,7 @@ The FP32 model needs 2.15\,GB of the board's 3.6\,GB, and the full live pipeline
                         &          & missed & vs.\ A & $\neq$ PC \\
     \midrule
     A, FP32 PyTorch (host, ref.)  & 0.9996 & 0/424 & --       & -- \\
+    A, FP32 ONNX (host)           & 0.9996 & 0/424 & 0/25,770 & -- \\
     A, FP32 ONNX (device)         & --     & --    & --       & 0/90 \\
     B, pruned INT8 ONNX (host)    & 0.9998 & 0/424 & 2/25,770 & -- \\
     B, pruned INT8 ONNX (device)  & --     & --    & --       & 0/90 \\

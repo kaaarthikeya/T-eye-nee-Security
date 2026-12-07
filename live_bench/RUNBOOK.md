@@ -114,7 +114,7 @@ Output in `live_bench/demo/<live run>/`: `captures/` (MP4 + GIF per capture, tag
 Slide charts (into `docs/media/`): `.venv/bin/python live_bench/charts.py $LIVE live_bench/results/<replay A> live_bench/results/<replay B>`.
 The highlights cut and the YouTube steps are in [`docs/youtube_demo_guide.md`](../docs/youtube_demo_guide.md).
 
-## 5. Accuracy on the 8,590 test states (Claude, Mac, ~2.6 h per model, unattended)
+## 5. Accuracy on the 8,590 test states (Claude, Mac, unattended: A 2.2 h, B 0.8 h)
 
 ```sh
 H=state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02
@@ -122,7 +122,8 @@ H=state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02
   --dataset $H/data/test.jsonl --fp32-predictions $H/handoff/predictions_candidate.jsonl --out <bundle>/../<name>_test_metrics.json
 ```
 
-A: `state_genetation/compression/runs/tracker-dec02/fp32_onnx_test_metrics.json` (run overnight 12-05).
+A: `state_genetation/compression/runs/tracker-dec02/fp32_onnx_test_metrics.json` (run 12-06; 0/25,770 flips vs PyTorch).
+B: `state_genetation/compression/runs/B_test_metrics.json` (run 12-06).
 B: needs its bundle first (`live_bench/export_onnx.py <pruned checkpoint> <out dir>` if it's a PyTorch
 checkpoint; any quantization is applied to that export), then check 2 (`score_onnx.py` on
 `handoff/board_sample.jsonl`, 30 states) gives the PC answers for B's own Board = PC check.

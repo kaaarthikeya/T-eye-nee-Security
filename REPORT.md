@@ -85,10 +85,12 @@ board has no power sensor.
 | Base Laya (not fine-tuned) | 0.2833 | 330 / 424 | 407 / 8,166 | |
 | 4-field lookup rule | 0.9455 | 2 / 424 | 83 / 8,166 | |
 | **A** (PyTorch FP32) | 0.9996 | 0 / 424 | 1 / 8,166 | – |
+| **A** (the FP32 ONNX file that runs on the board) | 0.9996 | 0 / 424 | 1 / 8,166 | 0 / 25,770 |
 | **B** (the ONNX file that runs on the board) | **0.9998** | 0 / 424 | 1 / 8,166 | 2 / 25,770 |
 
 B's 2 flips are both on *expected activity*, which is exactly where A made its 2 errors. B is 100% right on
-that question, so the flips fixed A's mistakes. Mean |ΔP(yes)| vs A is 0.00008.
+that question, so the flips fixed A's mistakes. Mean |ΔP(yes)| vs A is 0.00008. A's ONNX export gives the
+same answer as PyTorch on all 25,770 decisions (mean |ΔP(yes)| 0.000002), so the board's A is the A that was evaluated.
 
 ### Board = PC
 
@@ -209,7 +211,9 @@ How to cut and upload the video: [`docs/youtube_demo_guide.md`](docs/youtube_dem
 | Live session | `live_bench/results/20261206T193845Z_live_A_t4/` (`ticks.jsonl`, `fidelity.json`) |
 | Replays | `live_bench/results/20261206T222854Z_replay_A_t4/`, `20261206T225119Z_replay_B_t4/` |
 | A test set, baselines | `state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md` |
-| B test set | `state_genetation/compression/runs/B_test_metrics.json` (local; copied above) |
+| A ONNX test set | `state_genetation/compression/runs/tracker-dec02/fp32_onnx_test_metrics.json` (+ `.jsonl`, one row per decision) |
+| B test set | `state_genetation/compression/runs/B_test_metrics.json` |
+| All board tables | `live_bench/demo/20261206T193845Z_live_A_t4/perf.md` (`report.py` output) |
 | Compression study | [`paper/pq report/report.tex`](paper/pq%20report/report.tex) |
 | Nov 22 benchmark | `live_bench/results/20261122T*_policy_scenes/` |
 | All tables in one go | `python3 live_bench/report.py <live> <replay A> <replay B> --pc-ref … --test-metrics …` ([`RUNBOOK.md`](live_bench/RUNBOOK.md) §6) |

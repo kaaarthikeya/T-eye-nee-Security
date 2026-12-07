@@ -1,0 +1,37 @@
+{
+  "onnx": "state_genetation/compression/runs/submission_final/model_int8_wo.onnx",
+  "dataset": "state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/board_sample.jsonl",
+  "states": 30,
+  "decisions": 90,
+  "seed": 0,
+  "batch_size": 1,
+  "load_seconds": 2.5424838330363855,
+  "inference_seconds": 10.016031958977692,
+  "emergency_misses": 0,
+  "emergency_positives": 1,
+  "emergency_false_alarms": 0,
+  "emergency_negatives": 29,
+  "by_question": {
+    "is_emergency": {
+      "n": 30,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "flips_vs_fp32": 0,
+      "mean_abs_p_yes_delta_vs_fp32": 2.787815383215922e-06
+    },
+    "is_expected_activity": {
+      "n": 30,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "flips_vs_fp32": 0,
+      "mean_abs_p_yes_delta_vs_fp32": 1.8893688017649373e-06
+    },
+    "requires_employee_intervention": {
+      "n": 30,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "flips_vs_fp32": 0,
+      "mean_abs_p_yes_delta_vs_fp32": 5.906697698228987e-07
+    }
+  }
+}

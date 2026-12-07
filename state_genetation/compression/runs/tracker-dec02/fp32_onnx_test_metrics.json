@@ -1,0 +1,37 @@
+{
+  "onnx": "state_genetation/compression/runs/tracker-dec02/fp32_onnx/laya.onnx",
+  "dataset": "state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02/data/test.jsonl",
+  "states": 8590,
+  "decisions": 25770,
+  "seed": 0,
+  "batch_size": 1,
+  "load_seconds": 5.781464624975342,
+  "inference_seconds": 7788.90832050005,
+  "emergency_misses": 0,
+  "emergency_positives": 424,
+  "emergency_false_alarms": 1,
+  "emergency_negatives": 8166,
+  "by_question": {
+    "is_emergency": {
+      "n": 8590,
+      "accuracy": 0.99988358556461,
+      "macro_f1": 0.9993804552305338,
+      "flips_vs_fp32": 0,
+      "mean_abs_p_yes_delta_vs_fp32": 1.950102305095299e-06
+    },
+    "is_expected_activity": {
+      "n": 8590,
+      "accuracy": 0.99976717112922,
+      "macro_f1": 0.9995570914302503,
+      "flips_vs_fp32": 0,
+      "mean_abs_p_yes_delta_vs_fp32": 2.8270976256753976e-06
+    },
+    "requires_employee_intervention": {
+      "n": 8590,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "flips_vs_fp32": 0,
+      "mean_abs_p_yes_delta_vs_fp32": 1.441345836372633e-06
+    }
+  }
+}
