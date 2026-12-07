@@ -11,7 +11,7 @@
 %     it (or drop it) before it goes into the paper.
 %   * Set \showplaceholdersfalse to check what is still unfilled: any
 %     remaining \fillin then prints as "??" in black.
-%   Build:  latexmk -pdf main.tex
+%   Build:  latexmk -pdf main_V1.tex
 % =====================================================================
 \documentclass[conference,10pt]{IEEEtran}
 
@@ -44,7 +44,6 @@
 \newcommand{\sys}{T-eye-nee Security}          % SRC: midterm slide 1
 \newcommand{\laya}{Laya}                        % the decision model
 \newcommand{\board}{Arduino UNO~Q}
-\newcommand{\prior}{\fillin{PriorMethod}}       % method from the literature, see Sec.~IV-B
 
 \begin{document}
 
@@ -81,7 +80,7 @@ not been designed or evaluated for constrained hardware.
 We combine YOLO11n and ByteTrack with a text-state serializer and fine-tuned Laya, which answers three security questions in one pass. Optimization and implementation of a
 non-autoregressive classifier for embedded systems has not been done
 yet---this project is a first attempt.
-On 8,590 held-out states, the tracker-state model reached 0.9996 mean macro-F1, compared with 0.2833 for base Laya and 0.9455 for a lookup baseline. \fillin{On-device latency, RAM, energy, deployment accuracy change, prior-method comparison.}
+On 8,590 held-out states, the tracker-state model reached 0.9996 mean macro-F1, compared with 0.2833 for base Laya and 0.9455 for a lookup baseline. On the \board{}, a 75\%-FFN-pruned, weight-only INT8 version of the model takes 7.1\,s per three-question decision (12.8\,s for FP32), peaks at 1.23\,GB of RAM (2.15\,GB), and is a 264\,MB file (1.6\,GB), with no accuracy loss: macro-F1 0.9998, 0/424 emergencies missed, and 0/90 differences between board and PC answers. Camera to decision takes 16\,s. In a live test, however, both models answered ``normal'' to 47 of 48 captures, so the text state, not the model, is now the limit.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -108,7 +107,7 @@ Classification happens token-by-token, adding latency at every step. Each
 output token depends on the last, so steps cannot run in parallel. Long,
 unstructured completions burn compute for a simple decision. Freeform
 text---useful for a human, but still needs to be read and interpreted
-before software can act on it. \fillin{Plain classifiers cannot take a site policy or new questions at run time.}
+before software can act on it. Plain classifiers cannot take a site policy or new questions at run time.
 
 % P3 -- The idea: "System One"-style models such as TypeSafe AI's Jev
 % \cite{typesafe2026jev,batch2026jev} answer typed questions in a single
@@ -150,7 +149,7 @@ Our contributions are:
   \item We generate deployment-style text states with YOLO11n, ByteTrack, and a frozen serializer using 3-second windows and a 1-second stride.
   \item We fine-tune Laya on these states for emergency, expected activity, and employee-intervention decisions.
   \item We evaluate the fine-tuned checkpoint against base Laya and a lookup-rule baseline on a held-out set of 8,590 distinct states.
-  \item We export the model to ONNX and apply dynamic INT8 quantization to selected encoder matrix-multiplication nodes.
+  \item We prune 75\% of every encoder feed-forward layer, retrain, and store the weights in INT8, then measure both models on the \board{}: speed, memory, board-vs-PC agreement and a live, acted test.
 \end{itemize}
 
 % =====================================================================
@@ -177,7 +176,7 @@ Typed-decision models score a set of candidate answers together and return struc
 % \cite{han2016deepcompression,michel2019heads}; early exit
 % \cite{teerapittayanon2016branchynet,xin2020deebert}; small LMs on CPU
 % \cite{qwen2025,llamacpp}.
-Integer quantization reduces the precision used by neural-network operations \cite{jacob2018quant}, and pruning reduces the number of retained weights \cite{han2016deepcompression}. We apply dynamic INT8 quantization to selected Laya encoder operations.
+Integer quantization reduces the precision used by neural-network operations \cite{jacob2018quant}, and pruning reduces the number of retained weights \cite{han2016deepcompression}. We prune whole feed-forward neurons (structured pruning), retrain, and quantize only the weights, because dynamic activation quantization broke the model.
 
 % =====================================================================
 \section{System Design}
@@ -186,14 +185,13 @@ Integer quantization reduces the precision used by neural-network operations \ci
 
 \begin{figure*}[t]
   \centering
-  % Replace with your final architecture diagram, e.g.
-  % \includegraphics[width=\textwidth]{figures/architecture.pdf}
-  % SRC: docs/architecture.md, slide 4 of the final presentation.
-  \figplaceholder[0.95\textwidth]{1.6in}
-  % SRC: midterm slide 10.
-  \caption{Camera $\rightarrow$ YOLO + tracker $\rightarrow$ Text state
-  $\rightarrow$ Laya $\rightarrow$ JSON. Detect and track, describe the
-  scene in words, then let Laya answer in one pass.}
+  \includegraphics[width=0.85\textwidth]{../docs/media/pipeline_frame_walking.jpg}
+  \caption{One live capture on the \board{}. Camera $\rightarrow$ YOLO11n +
+  ByteTrack (box) $\rightarrow$ text state (right) $\rightarrow$ Laya
+  $\rightarrow$ three yes/no answers with $P(\text{yes})$ (bottom), for the
+  FP32 model (A) and the pruned INT8 model (B). New in this work: the
+  tracker-state training data, the fine-tuned and compressed models, and
+  running the whole chain on the board.}
   \label{fig:arch}
 \end{figure*}
 
@@ -210,7 +208,7 @@ Capture: $640 \times 480$ at $\sim$27 frames/s. Logitech C920 camera; Debian Lin
 % \cite{zhang2022bytetrack}, 3 s windows, 1 s stride, frozen build_state().
 % Show one example state string. Say why the serializer is frozen
 % (train/deploy match).
-YOLO11n detects people and ByteTrack assigns short-term track IDs. We process every second frame and build 3-second windows at 1-second intervals. The frozen serializer records people, tracked movement, proximity, detected objects, and overall motion; for example: \texttt{Window: 3s | People: 1 | track1: moving, top-left | Objects: none | Motion: low}. Freezing the serializer keeps training and deployment inputs consistent.
+YOLO11n \cite{yolo11} detects people and ByteTrack \cite{zhang2022bytetrack} assigns short-term track IDs. We process every second frame and build 3-second windows at 1-second intervals. The frozen serializer records people, tracked movement, proximity, detected objects, and overall motion; for example: \texttt{Window: 3s | People: 1 | track1: moving, top-left | Objects: none | Motion: low}. Freezing the serializer keeps training and deployment inputs consistent.
 
 \subsection{Non-Autoregressive Decision Model}
 % Explain the Jev-style idea: all questions answered at once, typed
@@ -219,7 +217,7 @@ YOLO11n detects people and ByteTrack assigns short-term track IDs. We process ev
 % SRC: Laya model card (huggingface.co/convaiinnovations/laya): sizes,
 % one forward pass, per-option [MASK] scoring, noul/choice/score types,
 % RLCD training. Check which details apply to the checkpoint you used.
-The checkpoint is a full-precision fine-tune of Laya, using its ModernBERT-large encoder and decision head (about 421 million parameters). It takes a serialized state with the three question definitions and scores the yes/no answers in one forward pass. The checkpoint was fine-tuned for two epochs with soft cross-entropy; the encoder learning rate was $2.5\times10^{-5}$.
+The checkpoint is a full-precision fine-tune of Laya \cite{laya2026}, using its ModernBERT-large encoder and decision head (about 421 million parameters). It takes a serialized state with the three question definitions and scores the yes/no answers in one forward pass. The checkpoint was fine-tuned for two epochs with soft cross-entropy; the encoder learning rate was $2.5\times10^{-5}$.
 % SRC: proposal slide 4 ("How Jev Works", Outputs).
 % CHECKED 2026-12-01 against the Laya model card and docs
 % (nandhakishorm.github.io/laya): Laya has exactly these three types,
@@ -234,7 +232,7 @@ The checkpoint is a full-precision fine-tune of Laya, using its ModernBERT-large
 \begin{itemize}
   \item \textbf{Choice:} Picks the best outcome from a set of defined
   options.
-  \item \textbf{Score:} A percentage rating of how good or bad an input is.
+  \item \textbf{Score:} Places the input on a bounded scale of integer levels.
   \item \textbf{Noul:} A boolean, typed yes / no decision.
 \end{itemize}
 % Example equation slot: probability of option k for question q.
@@ -245,7 +243,7 @@ The checkpoint is a full-precision fine-tune of Laya, using its ModernBERT-large
 Here, $s$ is the serialized camera state, $q$ is one of the three monitoring questions, and $\mathcal{C}_q$ is its answer set. The model scores the answer options for each question.
 
 \subsection{Training Data and Labels}
-% SRC: state_genetation/README.md, docs/superpowers/specs/, docs/label_format.json.
+% SRC: state_genetation/README.md.
 % Clip selection, how states were generated, how labels were made
 % (script / human / infill), splits by video, de-duplication.
 We process 1,374 UCF-Crime source videos with YOLO11n and ByteTrack, producing 195,623 text states: 84,332 from 944 anomaly videos and 111,291 from 430 normal videos. Each state is paired with three binary targets: emergency, expected activity, and employee intervention. After deduplication, the model uses 77,315 distinct states for training and validation and 8,590 distinct states for held-out testing.
@@ -254,7 +252,7 @@ We process 1,374 UCF-Crime source videos with YOLO11n and ByteTrack, producing 1
 % SRC: pin_training/quantize_encoder.py (dynamic INT8 of encoder MatMuls).
 % Describe each stage you applied: INT8, pruning (what: heads / layers /
 % weights, how much), early exit (where the exits are, exit criterion).
-The FP32 checkpoint is exported to ONNX. Post-training dynamic QInt8 quantization is applied per tensor to 112 selected matrix-multiplication nodes in the encoder; 74 other matrix-multiplication nodes remain FP32. The quantized export passes the ONNX checker. \fillin{Pruning and early-exit results.}
+Two models run on the board. \textbf{A} is the FP32 checkpoint exported to ONNX (1.6\,GB). \textbf{B} keeps the 25\% of feed-forward neurons in each of the 28 encoder layers with the highest importance (mean activation $\times$ outgoing weight norm), which leaves 252M of 421M parameters. It is then retrained with the same recipe (train + validation, 2 epochs) and exported with INT8 weights and per-row scales, keeping activations in FP32 (264\,MB). Post-training \emph{dynamic} INT8 quantization, which also quantizes activations, was tried first and failed (Sec.~\ref{sec:ablation}). Early exit was not tried.
 
 % =====================================================================
 \section{Experimental Setup}
@@ -264,19 +262,19 @@ The FP32 checkpoint is exported to ONNX. Post-training dynamic QInt8 quantizatio
 \subsection{Datasets}
 \begin{table}[t]
   \centering
-  \caption{Evaluation data. Evaluation splits and project label source. \fillin{Label review status.}}
+  \caption{Evaluation data. Project labels are drafted from each source video's event class by a rule; no human reviewed individual windows.}
   \label{tab:data}
   \begin{tabular}{@{}lrrl@{}}
     \toprule
     Set & Videos & States & Label source \\
     \midrule
-    Train + validation (unique)   & \tbd & 77,315 & Project labels \\
-    Held-out test (unique)       & \tbd & 8,590 & Project labels \\
-    Live benchmark scenes& \tbd & \tbd & Scene script \\
+    Train + validation (unique)   & 1,374$^\ast$ & 77,315 & Project labels \\
+    Held-out test (unique)       & 1,374$^\ast$ & 8,590 & Project labels \\
+    Live benchmark (1 session)   & 6 scenes & 48 & Scene script \\
     \bottomrule
   \end{tabular}
 \end{table}
-Before de-duplication, the generated source pool contains 195,623 windows: 84,332 from 944 anomaly videos and 111,291 from 430 normal videos. The Train + validation and Held-out test rows report 77,315 and 8,590 distinct state strings, respectively.
+Before de-duplication, the generated source pool contains 195,623 windows: 84,332 from 944 anomaly videos and 111,291 from 430 normal videos. The Train + validation and Held-out test rows report 77,315 and 8,590 distinct state strings, respectively. $^\ast$The split is random over distinct strings, so both sets draw on the same 1,374 videos. The live benchmark is one session in one room with two actors: six scenes (empty, walking, standing still, running, grabbing a bag, a staged scuffle), four 3\,s captures per scene, two rounds.
 
 \subsection{Baselines and Prior Method}
 % GUIDE: the rubric needs at least one method FROM THE LITERATURE beyond a
@@ -319,7 +317,7 @@ review.
 % SRC: proposal slide 11; midterm slide 9.
 On-device latency: Milliseconds per case measured on the actual target
 hardware, not just in a cloud/desktop environment. Camera acquisition, YOLO
-processing and Laya scoring are different rates. \fillin{Latency and throughput protocol/results.}
+processing and Laya scoring are different rates. Each live capture records 3\,s of video at $\sim$15 frames/s, tracks 5 evenly spaced frames, builds the state and runs the model; we log each stage's wall time. Model speed is measured by \emph{replaying} the same 78 states (48 live + 30 frozen test states) through each model, one model in memory at a time, ONNX Runtime 1.32, 4 threads, after one warm-up call. Decisions run one after another, so throughput is the inverse of latency and is not reported separately.
 
 \textbf{Resource use.}
 % Peak RSS (e.g. /proc/<pid>/status VmHWM or psutil), model file size,
@@ -330,7 +328,7 @@ processing and Laya scoring are different rates. \fillin{Latency and throughput 
 % suggestion and needs hardware the team may not have.
 % SRC: proposal slide 11.
 Resource footprint: Memory and power draw during inference---the binding
-constraint for an embedded deployment. \fillin{Memory, CPU, and energy measurements.}
+constraint for an embedded deployment. We report the model file size, the process's peak resident memory (\texttt{VmHWM}), process CPU time over wall time, and the maximum SoC temperature from sysfs. Energy was not measured: the board has no power sensor and no external meter was available.
 
 \textbf{Accuracy after deployment.}
 % Initial model accuracy is NOT the focus. Report the CHANGE from the
@@ -341,7 +339,7 @@ constraint for an embedded deployment. \fillin{Memory, CPU, and energy measureme
 % SRC: proposal slide 11.
 Calibration (ECE): Expected Calibration Error, to
 confirm the model's reported confidence scores are trustworthy for
-automated decisions. \fillin{On-device accuracy degradation results.}
+automated decisions. Because the fine-tuned model's probabilities sit near 0 or 1 (calibration temperatures stayed at 1.0), we did not compute ECE. We count \emph{flipped decisions} and the mean $|\Delta P(\text{yes})|$ relative to the FP32 reference, on the full held-out test set (PC CPU, the exact ONNX file deployed), and the number of the 90 board answers that differ from the PC answers for the same file.
 
 % =====================================================================
 \section{Results}
@@ -352,95 +350,106 @@ automated decisions. \fillin{On-device accuracy degradation results.}
 \subsection{Inference Speed}
 \begin{table}[t]
   \centering
-  \caption{Latency and throughput on the \board{}, 4 threads.
-  Throughput is measured, not $1/\text{latency}$.}
+  \caption{Latency on the \board{}, 4 threads. Live: 48 captures with
+  model A. Replay: the same 78 states through each model.}
   \label{tab:speed}
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Stage / model & Mean & p50 & p95 & Dec./s \\
-                  & (ms) & (ms) & (ms) & \\
+    Stage / model & Mean & p50 & p95 \\
+                  & (s) & (s) & (s) \\
     \midrule
-    YOLO11n + tracker            & \tbd & \tbd & \tbd & -- \\
-    State serializer             & \tbd & \tbd & \tbd & -- \\
-    \laya{} (final, deployed)    & \tbd & \tbd & \tbd & \tbd \\
+    Capture (3\,s clip)                   & 3.02 & 3.02 & 3.05 \\
+    YOLO11n + ByteTrack + state (5 fr.)   & 3.43 & 3.23 & 3.32 \\
+    \laya{} A, FP32 (live)                & 9.96 & 9.42 & 13.34 \\
     \midrule
-    Camera $\rightarrow$ decision & \tbd & \tbd & \tbd & \tbd \\
+    Camera $\rightarrow$ decision (A)     & 16.42 & 16.01 & 19.82 \\
+    \midrule
+    \laya{} A, FP32 (replay, 78)          & 15.54 & 12.79 & 26.12 \\
+    \laya{} B, pruned INT8 (replay, 78)   & 8.27 & 7.05 & 12.75 \\
     \bottomrule
   \end{tabular}
-  % SRC (V1, for the text, not this table): live_bench/RESULTS.md.
+  % SRC: REPORT.md sections 3-4; live_bench/results/20261206T*.
 \end{table}
 
 \begin{figure}[t]
   \centering
-  % Suggested plot: latency vs ONNX Runtime threads (1/2/4) for each model.
-  % SRC: live_bench/results/*_t{1,2,4}_*/
-  \figplaceholder{1.5in}
-  \caption{Latency vs. CPU threads for the earlier live UCA model.}
+  \includegraphics[width=\linewidth]{../docs/media/chart_threads.png}
+  \caption{Latency vs.\ ONNX Runtime threads for the earlier caption-trained
+  (UCA) and base Laya INT8 models, empty-room input (Nov.\ 22 run).}
   \label{fig:threads}
 \end{figure}
-The earlier caption-trained model ran on the UNO Q at 7.8 seconds per decision, compared with 16.5 seconds for the default model.
+Laya dominates the pipeline: 59\% of the 16\,s from camera to decision with model A. Pruning and INT8 weights cut its median from 12.8\,s to 7.1\,s (0.55$\times$) on the same states. On the 48 live states alone B needs 6.1\,s against 11.3\,s for A, so a live run with B would take about 12\,s; B was replayed, not run live. Tracking runs at $\sim$1.5 frames/s, which is why the board tracks only 5 of the $\sim$45 frames in each window. Latency scales well with threads (Fig.~\ref{fig:threads}): 1 $\rightarrow$ 4 threads is 3.6$\times$ faster, 90\% of linear. For comparison, the earlier caption-trained model ran at 7.8\,s and base Laya INT8 at 16.5\,s per decision on longer prose inputs.
 
 \subsection{Resource Utilization}
 \begin{table}[t]
   \centering
-  \caption{Resource use on the \board{} (3.6\,GB usable RAM).}
+  \caption{Resource use on the \board{} (3.6\,GB usable RAM). File sizes
+  in MiB; the pipeline adds YOLO11n (10\,MB). RAM is peak resident memory; load includes warm-up. CPU is process time over wall
+  time across 4 cores. Energy was not measured.}
   \label{tab:resources}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrrr@{}}
     \toprule
-    Model & File & Peak RAM & CPU & Energy & Temp. \\
-          & (MB) & (MB) & (\%) & (J/dec.) & ($^\circ$C) \\
+    Model & File & RAM & CPU & Load & Temp. \\
+          & (MB) & (MB) & (\%) & (s) & ($^\circ$C) \\
     \midrule
-    \laya{} FP32 (ref.)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    \laya{} deployed     & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Full pipeline        & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    A, FP32 (replay)       & 1608 & 2150 & 99 & 43.0 & 56.5 \\
+    B, pruned INT8 (replay) & 264  & 1228 & 99 & 21.2 & 60.9 \\
+    Full pipeline with A (live)  & 1618 & 2318 & 98 & 43.0 & 51.8 \\
     \bottomrule
   \end{tabular}
 \end{table}
-The board provides 3.6 GB of usable RAM, and the tracker-state FP32 checkpoint is 1.69 GB.
+The FP32 model needs 2.15\,GB of the board's 3.6\,GB, and the full live pipeline with it 2.3\,GB, so it fits but leaves little room. B needs 43\% less memory, loads twice as fast and its file is 6$\times$ smaller. B's file shrinks more than its memory because ONNX Runtime keeps activations in FP32. The board stayed below 61\,$^\circ$C, with no throttling.
 
 \subsection{Accuracy Change After On-Device Deployment}
 \begin{table}[t]
   \centering
-  \caption{Accuracy change relative to the FP32 reference on the held-out
-  test set. $\Delta$ in percentage points.}
+  \caption{Accuracy after deployment. Host rows: full held-out test set
+  (8,590 states). Device rows: 30 frozen states $\times$ 3 questions
+  replayed on the board and compared with the PC's answers for the same
+  file. A's ONNX file was not scored on the full test set.}
   \label{tab:degradation}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Variant (where run) & $\Delta$Acc & $\Delta$Rec.\ & $\Delta$Rec.\ & Flip \\
-                        &             & Emergency   & Expected   & rate \\
+    Variant (where run) & Macro-F1 & Emerg. & Flips & Board \\
+                        &          & missed & vs.\ A & $\neq$ PC \\
     \midrule
-    FP32 (host, reference)    & 0.0  & 0.0  & 0.0  & 0.0 \\
-    FP32 ONNX (device)        & \tbd & \tbd & \tbd & \tbd \\
-    INT8 (device)             & \tbd & \tbd & \tbd & \tbd \\
-    Final deployed (device)   & \tbd & \tbd & \tbd & \tbd \\
+    A, FP32 PyTorch (host, ref.)  & 0.9996 & 0/424 & --       & -- \\
+    A, FP32 ONNX (device)         & --     & --    & --       & 0/90 \\
+    B, pruned INT8 ONNX (host)    & 0.9998 & 0/424 & 2/25,770 & -- \\
+    B, pruned INT8 ONNX (device)  & --     & --    & --       & 0/90 \\
     \bottomrule
   \end{tabular}
 \end{table}
-The host-side held-out test contains 8,590 distinct states and 25,770 binary decisions. The tracker-state checkpoint reached mean macro-F1 of 0.9996, compared with 0.2833 for base Laya and 0.9455 for the lookup rule. Per-question macro-F1 was 0.9994 for emergency, 0.9996 for expected activity, and 1.0000 for employee intervention. \fillin{On-device comparison results.}
+The host-side held-out test contains 8,590 distinct states and 25,770 binary decisions. The tracker-state checkpoint reached mean macro-F1 of 0.9996, compared with 0.2833 for base Laya and 0.9455 for the lookup rule. Per-question macro-F1 was 0.9994 for emergency, 0.9996 for expected activity, and 1.0000 for employee intervention. Compression did not cost accuracy. B flipped 2 of 25,770 decisions, both on the expected-activity question, and B answers that question correctly on every test state, so both flips corrected the two errors A made there. The mean $|\Delta P(\text{yes})|$ against A is $8\times10^{-5}$. On the board, both models reproduced the PC's answers on all 90 decisions (max $|\Delta P| \le 10^{-4}$).
+
+\textbf{Live.} Both models gave identical answers on all 48 live captures and were right on 106 of 144 (74\%): every answer in the four normal scenes, 8/24 for the bag grab and 2/24 for the scuffle. Yet 47 of 48 answers were ``normal'' (no emergency, expected, no employee needed), and always answering ``normal'' scores 104/144. A staged scuffle becomes ``two people moving, close for 3\,s'', which matches many normal training states. This limit is in the state and the labels; compression did not cause it.
 
 \subsection{Comparison with Prior Work}
 \begin{table}[t]
   \centering
-  \caption{Same inputs, same board. Naive baseline, prior method, ours.}
+  \caption{Baselines. Latency: median per decision on the \board{}, 4
+  threads. $^\dagger$Nov.\ 22 run with prose inputs and a different scene
+  set, so only the speed is comparable.}
   \label{tab:prior}
   \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}lrrrrr@{}}
+  \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Method & Params & Latency & Peak RAM & Energy & Acc. \\
-           &        & (s)     & (MB)     & (J)    & (\%) \\
+    Method & Params & Latency & Test & Live \\
+           &        & (s)     & macro-F1 & correct \\
     \midrule
-    Four-field lookup rule & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    \fillin{} & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    \laya{} V1 (captions)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    \textbf{Ours}           & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Always ``normal''        & --    & --   & --     & 72\% \\
+    Four-field lookup rule   & --    & --   & 0.9455 & -- \\
+    Base \laya{}             & 421M  & 16.5$^\dagger$ & 0.2833 & 46\%$^\dagger$ \\
+    \laya{} V1 (captions)    & 421M  & 7.8$^\dagger$  & --     & 62\%$^\dagger$ \\
+    Ours, A (FP32)           & 421M  & 12.8 & 0.9996 & 74\% \\
+    \textbf{Ours, B (pruned INT8)} & 252M & 7.1 & 0.9998 & 74\% \\
     \bottomrule
   \end{tabular}
-  % Add a \cite for the prior method once its bib entry is verified.
 \end{table}
-The host-side comparison shows the tracker-state fine-tune above both base Laya and the lookup-rule baseline on the held-out split. \fillin{Prior-method and board-side comparison.}
+Fine-tuning on tracker states lifts Laya from 0.28 to 0.9996 macro-F1, above the lookup rule (0.9455) that shows how easy the drafted labels are. On the board, B is faster than every earlier Laya variant. We did not run an autoregressive language model on the board, so the comparison with a LAVAD-style method \cite{zanella2024lavad} remains future work.
 
 % =====================================================================
 \section{Ablation Studies}
@@ -452,49 +461,66 @@ The host-side comparison shows the tracker-state fine-tune above both base Laya 
 \subsection{A: Compression Stages}
 \begin{table}[t]
   \centering
-  \caption{Ablation A. Each row adds one stage to the row above.}
+  \caption{Ablation A: compression stages. Each INT8 row is applied to the
+  retrained model. Rows 2 and 4 are from the pruning report on test
+  subsets. B runs at 7.1\,s and 1.23\,GB on the board, A at 12.8\,s and 2.15\,GB.}
   \label{tab:abl-compress}
   \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Configuration & Acc.\ (\%) & Latency (s) & Peak RAM (MB) \\
+    Configuration & States & Macro-F1 & Emerg. missed \\
     \midrule
-    FP32                 & \tbd & \tbd & \tbd \\
-    + INT8 quantization  & \tbd & \tbd & \tbd \\
-    + Pruning            & \tbd & \tbd & \tbd \\
-    + Early exit         & \tbd & \tbd & \tbd \\
+    FP32 (A)                     & 8,590 & 0.9996 & 0/424 \\
+    + FFN pruning to 25\%        & 300   & 0.9395 & 0/15 \\
+    + retraining                 & 8,590 & 0.9998 & 0/424 \\
+    + dynamic INT8 (W + act.)    & 500   & 0.4261 & 20/25 \\
+    + weight-only INT8 (B)       & 8,590 & 0.9998 & 0/424 \\
     \bottomrule
   \end{tabular}
 \end{table}
-\fillin{Compression ablation findings.}
+Pruning without retraining costs accuracy (27 of 900 decisions flipped); retraining recovers it fully. Dynamic INT8 also quantizes activations, and the few very large activation values in the transformer wrecked the outputs, missing 20 of 25 emergencies. Quantizing only the weights matched the FP32 model.
 
-\subsection{B: Training Input (Tracker On vs.\ Off)}
+\subsection{B: What to Prune (FFN Width vs.\ Layers)}
 \begin{table}[t]
   \centering
-  \caption{Ablation B. Same model and training budget; only the state
-  content changes.}
+  \caption{Ablation B: pruning target, before retraining, on the same 300
+  test states (15 emergencies, 900 decisions).}
   \label{tab:abl-input}
-  \begin{tabular}{@{}lrr@{}}
+  \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Training input & Acc.\ (\%) & $\Delta$ (pts) \\
+    Variant & Params & F1 & Emerg.\ missed & Flips \\
     \midrule
-    Detector counts only (no tracker) & \tbd & -- \\
-    Detector + tracker state          & \tbd & \tbd \\
-    \midrule
-    % optional third row: V1 human captions, tested on CV states
-    UCA caption-trained Laya V1      & \tbd & \tbd \\
+    Unpruned            & 421M & 1.000 & 0/15  & 0 \\
+    FFN 50\%            & 308M & 0.994 & 0/15  & 1 \\
+    FFN 25\% (chosen)   & 252M & 0.940 & 0/15  & 27 \\
+    FFN 15\%            & 229M & 0.674 & 10/15 & 141 \\
+    Drop 6 layers       & 348M & 0.877 & 0/15  & 84 \\
+    Drop 12 layers      & 274M & 0.234 & 0/15  & 571 \\
     \bottomrule
   \end{tabular}
 \end{table}
-\fillin{Training-input ablation findings.}
+At a similar size, removing feed-forward neurons is far safer than removing layers: dropping 12 layers (274M) flips 571 decisions, while keeping 25\% of the FFN (252M) flips 27. Layers were ranked by how little they change their input (cosine similarity), and that ranking was a poor guide to which layers the model needs.
 
-\subsection{C: \fillin{Third design choice}}
-% Pick one (or delete this subsection):
-%  - Fine-tuning scope: decision heads only vs encoder + heads.
-%  - Input format: prose describe() sentence vs bucketed fields
-%    (see docs/superpowers/specs/2026-11-23-doorbell-relabel-design.md).
-%  - Site policy prefix on vs off (does the model read the policy?).
-%  - Number of questions per pass (1 vs 3): cost of extra questions in a
-%    one-pass model vs an autoregressive one.
+\subsection{C: Frames Tracked per Window (5 on the Board vs.\ All)}
+\begin{table}[t]
+  \centering
+  \caption{Ablation C: the 48 live clips serialized from 5 tracked frames
+  (board) and from all $\sim$45 frames (PC, as in training). Share of
+  clips where the two states agree.}
+  \label{tab:abl-frames}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Field & Agreement \\
+    \midrule
+    Whole state string identical & 29\% \\
+    People count                 & 92\% \\
+    ``Close to'' present         & 98\% \\
+    Motion level                 & 67\% \\
+    Track speeds                 & 65\% \\
+    Objects                      & 46\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+To keep up with real time, the board tracks 5 frames per 3\,s window instead of the $\sim$45 used to build the training states. Counts and proximity survive, but speeds, motion and objects often change, so the board's states drift from the training distribution. On the board, running was never described as ``moving fast''.
 
 
 % =====================================================================
@@ -505,19 +531,16 @@ The host-side comparison shows the tracker-state fine-tune above both base Laya 
 % cannot see, vendor claims about Jev that you did not test, what would
 % change on a different board.
 % SRC: midterm slide 10.
-Standard YOLO misses fights, guns, fire and other actions. \fillin{Project-specific limitations and evidence.}
+Standard YOLO misses fights, guns, fire and other actions. Our results bear this out: a text state built from boxes reduces a scuffle or a bag grab to ``people moving, close together'', and both models then answer ``normal''. The labels are drafted from each video's event class rather than reviewed per window, and the split is random over overlapping windows from the same videos, so the 0.9998 test F1 shows that the model learned the labelling rule, not that it detects incidents in new footage. The live test is one session in one room with two actors. Model B was replayed but not run live, energy was not measured, and no autoregressive baseline was run on the board.
 
 
 % =====================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 % GUIDE (3--4 sentences): what you built, the main numbers, next step.
-We fine-tuned Laya on text states generated by the project’s YOLO11n and ByteTrack pipeline. On 8,590 held-out states, the checkpoint achieved 0.9996 mean macro-F1, compared with 0.2833 for base Laya and 0.9455 for a lookup baseline.
+We fine-tuned Laya on text states generated by the project's YOLO11n and ByteTrack pipeline and ran the full camera-to-decision chain on an \board{}. On 8,590 held-out states, the checkpoint achieved 0.9996 mean macro-F1, compared with 0.2833 for base Laya and 0.9455 for a lookup baseline. Pruning 75\% of the feed-forward neurons, retraining and storing INT8 weights made it 1.8$\times$ faster (7.1\,s per decision), 43\% lighter in memory and 6$\times$ smaller on disk with no loss of accuracy and identical answers on board and PC. The next step is the input: per-window human labels and a state that can describe actions, such as pose keypoints, so that the live scenes that now read as ``normal'' become separable.
 
 % =====================================================================
-\section*{Acknowledgment}
-\fillin{Optional acknowledgement.}
-
 % Prints every entry in references.bib while drafting.
 % DELETE before submission so only cited works appear.
 \nocite{*}
