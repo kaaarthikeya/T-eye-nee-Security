@@ -5,7 +5,7 @@
 
 The live run's own model answers come from ticks.jsonl; each --replay adds another model's answers
 for the same states (replay ids tick0001, ...). A replay of the live model itself is ignored.
-Spec: docs/superpowers/specs/2026-12-06-demo-videos-design.md. Formats: FORMATS.md.
+Formats: FORMATS.md. Steps: RUNBOOK.md section 4b.
 """
 import argparse, json, shutil, subprocess, sys, tempfile
 from pathlib import Path

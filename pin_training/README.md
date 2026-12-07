@@ -31,4 +31,4 @@ The `requires_safe_check` rule (falls, "motionless", smoke, blood, …) sets onl
 `requires_employee_intervention = true` and leaves `is_emergency` and `is_expected_activity`
 **unlabeled**, so those questions are dropped for those examples. The UCA model therefore never
 learned that a motionless person is an emergency: live, it scored emergency 0.00–0.01 for a person
-lying still. See `live_bench/RESULTS.md`.
+lying still. See [`REPORT.md`](../REPORT.md) §8.

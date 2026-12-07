@@ -1,6 +1,6 @@
 """Board benchmark on the UNO Q: camera -> YOLO11n + ByteTrack -> tracker state -> one Laya ONNX model.
 
-Three modes (formats in FORMATS.md, plan in docs/superpowers/specs/2026-12-05-board-benchmark-design.md):
+Three modes (formats in FORMATS.md, steps in RUNBOOK.md):
   frame   live view for framing: track every frame, no Laya          python live_bench.py frame
   live    scripted scenes: 3 s clip -> state -> model, saves clips     python live_bench.py live --model DIR --scenes scenes.json --repeat 2
   replay  same states through one model: speed, RAM                   python live_bench.py replay --model DIR --states a.jsonl b.jsonl
