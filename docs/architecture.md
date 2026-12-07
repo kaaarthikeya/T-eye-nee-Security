@@ -1,9 +1,22 @@
 # Architecture
 
-Two designs were explored (diagrams below), and a simplified version of method A is what runs on
-the UNO Q today.
+Two designs were explored (diagrams below). Method A, with a tracker, is what runs on the UNO Q.
 
-## Deployed pipeline (UNO Q, Nov 2026)
+## Current pipeline (UNO Q, Dec 2026)
+
+```mermaid
+flowchart TD
+  cam["Camera (C920)<br/>3 s clip, 640×480, ~15 fps"] --> track
+  track["YOLO11n ONNX + ByteTrack (Ultralytics)<br/>5 of ~45 frames, ~3.2 s"] --> state
+  state["build_state() (frozen, same code as training)<br/>'Window: 3s | People: 1 | track1: moving, center | Objects: none | Motion: medium'"] --> laya
+  laya["Laya ONNX, 4 threads, no policy prefix<br/>A FP32 9.4 s live · B pruned INT8 6.1 s (replay)"] --> answers
+  answers["P(yes) for is_emergency · is_expected_activity · requires_employee_intervention"]
+```
+
+Code: `live_bench/live_bench.py` + `live_bench/clipstate.py` on the board; serializer from
+`state_genetation/video_to_states.py`. Numbers: [`REPORT.md`](../REPORT.md).
+
+## First deployed pipeline (UNO Q, Nov 2026, replaced)
 
 ```mermaid
 flowchart TD

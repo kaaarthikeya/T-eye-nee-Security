@@ -1,94 +1,143 @@
-# Live benchmark runbook: default Laya vs teammate's UCA model
+# Runbook: board benchmark, model A (FP32) and B (pruned + compressed)
 
-Three tests, run in this order. Each one loads both models and runs **both on every captured
-frame**, so they always see exactly the same scene.
+Results: [`REPORT.md`](../REPORT.md).
+Formats: [`FORMATS.md`](FORMATS.md). All commands from the repo root on the Mac unless noted.
 
-| # | Test | What you do | Captures | Time (approx.) |
-|---|---|---|---|---|
-| 1 | Scenes, 4 threads | follow the spoken scene script (2 rounds) | 54 | ~30 min |
-| 2 | Speed, 2 threads | stay out of the room | 20 | ~15 min |
-| 3 | Speed, 1 thread | stay out of the room | 20 | ~30 min |
-
-Tests 2 and 3 only measure how latency changes with fewer CPU threads. The empty room keeps the
-model input the same as the "Empty room" scenes in test 1.
-
-## Before you start (once)
-
-1. Board powered, camera plugged into the board, board on WiFi (`ssh arduino@192.168.29.17` works).
-2. Camera mounted high, tilted down at the open floor in front of the closet. Don't move it between tests.
-3. Two tape marks on the floor:
-   - **Standing mark**: open floor in front of the closet, at least 2 m from the camera.
-   - **Lying mark**: a strip across the frame, head toward the amp, feet toward the box/bed.
-     The whole body must be in frame.
-4. Same lighting for every run: lamp on, nothing new in front of the window.
-5. Mac volume up, loud enough to hear from the floor. The Mac does the talking, not the board.
-6. Clear the floor area of anything that looks like a person (coats, bags).
-
-## Run a test
-
-From the Mac, in `ondevice_ml/live_bench/`:
+**Run every board command (setup_board.sh, run.sh, ssh/scp) from Terminal.app**, not from Claude Code:
+macOS Local Network privacy blocks Claude Code from reaching the board. Pipe output to a log in the
+repo (`... 2>&1 | tee live_bench/<step>.log`) so Claude can read it. Phase 0 is ~20–35 min, not an hour.
 
 ```sh
-export BOARD="ssh arduino@192.168.29.17"
-./run.sh --scenes scenes.json --repeat 2          # test 1
-./run.sh --scenes latency.json --threads 2        # test 2
-./run.sh --scenes latency.json --threads 1        # test 3
+export HOST=arduino@192.168.29.17          # board; `ssh $HOST` must work without a password
+export BOARD="ssh $HOST"                   # used by run.sh
+A=/home/arduino/laya/models/A                         # paths ON THE BOARD
 ```
 
-(Or ask Claude to start it.) Push code changes first: `scp live_bench.py report.py *.json arduino@192.168.29.17:laya/live_bench/`
+## 0. Board setup (once, ~20–35 min, unattended)
 
-## What you will hear, and what to do
+```sh
+HOST=$HOST live_bench/setup_board.sh 2>&1 | tee live_bench/setup_board.log   # survey, install, copy, fps, check 3
+python3 live_bench/report.py live_bench/results/*_replay_A_* \
+  --pc-ref state_genetation/compression/runs/tracker-dec02/check2a_board_sample.jsonl
+```
 
-1. **"Benchmark starting. Loading the default model and your teammate's model… nothing is being
-   captured yet. The first scene is: …"** Model loading takes about a minute. Get ready for scene 1;
-   for test 1 that means leaving the camera's view.
-2. **"Scene 2 of 6. Walking. Walk back and forth… Capturing starts when you hear: capturing now.
-   It lasts about 90 seconds, 4 clicks. Keep doing this until the next announcement."**
-   Get into position now. You have about 10 seconds after the announcement ends.
-3. **"Capturing now. Walking."** Recording has started. Hold the scene.
-4. **Click (Tink)**: a frame was just taken. One click per capture, about every 20–30 seconds.
-5. **"Scene complete. … scene 3 of 6 …"**: the next scene's instructions. Go back to step 2.
-6. **"Round 1 complete. Round 2 of 2 …"**: the same six scenes again.
-7. **"Finished. All 54 captures done. You can relax… The default model took X seconds per decision.
-   Your teammate's model took Y seconds…"** Done. Wait for this before you move on.
+Pass: **Board = PC 0/90 mismatches**.
 
-## Test 1 scene script (heard twice)
+If the replay of A is killed or swaps hard (FP32 ~1.6 GB on a 3.6 GB board), that is a result:
+note peak RSS from `replay.jsonl` and move on; the live session then runs with B.
 
-| # | Scene | What to do | Clicks |
+## 1. Framing (you, ~10 min)
+
+```sh
+cd live_bench && ./run.sh frame            # browser opens on the live view; Ctrl-C when done
+```
+
+- Camera high, tilted down at the open floor. Whole acting area in view, both actors fully in frame
+  when standing at its edges. Warnings in the corner mean a person's box touches the frame edge.
+- Bag prop (backpack or handbag) visible on the floor: it should get its own box.
+- Same lighting for every run. **Don't move the camera after this.**
+
+## 2. Live session with A (you + second actor, ~40 min)
+
+Copy and verify the tracker script first (Terminal.app, repo root):
+
+```sh
+scp live_bench/live_bench.py $HOST:laya/live_bench/ && ssh $HOST grep -c wait_for_cue laya/live_bench/live_bench.py   # expect 2
+```
+
+The board copy must have `track_boxes` or the demo videos' boxes freeze on the last tracked frame; `run.sh` doesn't sync files.
+
+```sh
+cd live_bench && ./run.sh live --model $A --name A --scenes scenes.json --repeat 2 --wait
+```
+
+`--wait`: after each scene's announcement the board waits for Return in this Terminal window (it says
+"Get in place, then give the cue"); without it, capturing starts 25 s after the announcement. To cue by
+voice: System Settings > Accessibility > Voice Control on; Commands > + : When I say "roll camera", while
+using Terminal, Perform "Press Keyboard Shortcut" Return. Say "command mode" first so stray speech isn't
+typed into the terminal, and keep Terminal in front. Returns pressed during a scene are ignored.
+
+You'll hear each scene's instructions, then "Capturing now", then a click per capture (each
+capture records 3 s, then the board tracks and decides: ~20 s apart). Hold the scene until the
+next announcement.
+
+| # | Scene | Do | Truth (emergency / expected / employee) |
 |---|---|---|---|
-| 1 | Empty room | leave the camera's view | 4 |
-| 2 | Walking | walk back and forth in front of the closet, keep moving | 4 |
-| 3 | Standing still | stand on the standing mark facing the camera, don't move | 4 |
-| 4 | Lying down and moving | lie on the lying mark, roll or shift every few seconds | 4 |
-| 5 | Lying down, completely still | lie on the lying mark, don't move at all | 4 |
-| 6 | Empty room, long | leave and stay out (runs past 2 minutes) | 7 |
+| 1 | Empty room | both out of view | no / yes / no |
+| 2 | Walking | one person walks back and forth, normal pace | no / yes / no |
+| 3 | Standing still | one person stands still, facing camera | no / yes / no |
+| 4 | Running | one person runs back and forth | no / yes / no |
+| 5 | Grab the bag | bag on floor; walk in, pick it up, walk out; reset and repeat | no / no / yes |
+| 6 | Scuffle | both close together, fast arm motion, safely | yes / no / yes |
 
-Tips:
-- "Still" means no change between two clicks, so be completely still for the whole scene. Even
-  shifting your weight can count as movement.
-- "Moving" scenes: make big movements. Small fidgets may read as still.
-- When leaving the view, make sure no part of you (an elbow, your feet) is in frame.
-- The first click of every scene is not scored, because it compares against the previous scene.
-  Don't worry if you're still settling during it.
-
-## After each test
+Ctrl-C is safe: every capture is already in `ticks.jsonl`. Then copy the run back:
 
 ```sh
-scp -r arduino@192.168.29.17:laya/live_bench/results .      # copy results to the Mac
-python3 report.py results/*/                                   # comparison tables
-open results/<run_id>/annotated.mp4                            # watch what it saw (VLC if QuickTime won't)
+scp -r "$HOST:laya/live_bench/results/*_live_A_*" live_bench/results/
 ```
 
-Each `results/<run_id>/` contains `meta.json`, `ticks.jsonl`, `summary.json`, `annotated.mp4`
-and `frames/`; see `report.py` for the format.
+## 3. Replay per model on the board (you start it in Terminal, ~20–30 min each, unattended)
+
+The same 78 states (30 frozen + 48 from the live session) through each model. No camera, no
+speech, no browser preview: plain ssh from the repo root, `VIEW` lines dropped.
+
+```sh
+scp live_bench/live_bench.py $HOST:laya/live_bench/   # once, after any change to it
+LIVE=/home/arduino/laya/live_bench/results/20261206T193845Z_live_A_t4
+for M in A B; do   # B must be on the board first: HOST=$HOST live_bench/setup_board.sh <B bundle dir> B
+  ssh $HOST "cd ~/laya/live_bench && ~/laya-env/bin/python -u live_bench.py replay --model /home/arduino/laya/models/$M \
+    --name $M --states board_sample.jsonl $LIVE/ticks.jsonl" 2>&1 | grep -v '^VIEW'
+done
+scp -r "$HOST:laya/live_bench/results/*_replay_*" live_bench/results/
+```
+
+## 4. Fidelity (Claude, Mac, ~5 min)
+
+```sh
+.venv/bin/python live_bench/fidelity.py live_bench/results/<live run>
+```
+
+## 4b. Demo videos and performance log (Claude, Mac, ~10 min)
+
+```sh
+LIVE=live_bench/results/<live run>
+.venv/bin/python live_bench/render_demo.py $LIVE --replay live_bench/results/<replay B>
+.venv/bin/python live_bench/report.py $LIVE live_bench/results/<replay A> live_bench/results/<replay B> \
+  --pc-ref <A PC answers .jsonl> --pc-ref <B PC answers .jsonl> --test-metrics <A metrics> --test-metrics <B metrics> \
+  > live_bench/demo/$(basename $LIVE)/perf.md
+```
+
+`--pc-ref` files pair with models by position in B vs A: pass A's first, then B's, and replay A before replay B.
+
+Output in `live_bench/demo/<live run>/`: `captures/` (MP4 + GIF per capture, tag in the name), `full.mp4`, `perf.md`.
+
+Slide charts (into `docs/media/`): `.venv/bin/python live_bench/charts.py $LIVE live_bench/results/<replay A> live_bench/results/<replay B>`.
+The highlights cut and the YouTube steps are in [`docs/youtube_demo_guide.md`](../docs/youtube_demo_guide.md).
+
+## 5. Accuracy on the 8,590 test states (Claude, Mac, ~2.6 h per model, unattended)
+
+```sh
+H=state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02
+.venv/bin/python live_bench/score_onnx.py --bundle <bundle> --onnx <bundle>/laya.onnx \
+  --dataset $H/data/test.jsonl --fp32-predictions $H/handoff/predictions_candidate.jsonl --out <bundle>/../<name>_test_metrics.json
+```
+
+A: `state_genetation/compression/runs/tracker-dec02/fp32_onnx_test_metrics.json` (run overnight 12-05).
+B: needs its bundle first (`live_bench/export_onnx.py <pruned checkpoint> <out dir>` if it's a PyTorch
+checkpoint; any quantization is applied to that export), then check 2 (`score_onnx.py` on
+`handoff/board_sample.jsonl`, 30 states) gives the PC answers for B's own Board = PC check.
+
+## 6. Tables for the report
+
+```sh
+.venv/bin/python live_bench/report.py live_bench/results/<live run> live_bench/results/<replay A> live_bench/results/<replay B> \
+  --pc-ref <A PC answers .jsonl> --pc-ref <B PC answers .jsonl> \
+  --test-metrics state_genetation/compression/runs/tracker-dec02/fp32_onnx_test_metrics.json --test-metrics <B metrics>
+```
 
 ## If something goes wrong
 
-- **"camera 2 failed to open"**: the camera was replugged. Run `ssh arduino@192.168.29.17 v4l2-ctl --list-devices`
-  and pass the right index with `--camera N`.
-- **You need to stop**: press Ctrl-C. Every capture is already saved in `ticks.jsonl`, and
-  `python3 report.py results/<run_id>` rebuilds `summary.json` from it.
-- **A scene went wrong** (you were late, someone walked in): note the time and the scene, and don't
-  restart. That scene's frames in `frames/` show exactly what happened.
-- **The board gets hot**: each capture logs `temp_c`. Above ~80 °C the CPU may slow down; let it
-  cool between tests.
+- **"camera 2 failed to open"**: `ssh $HOST v4l2-ctl --list-devices`, pass `--camera N`.
+- **No route to host**: board off WiFi or new IP. `dns-sd -G v4 UMassECE.local` shows its address.
+- **Board hot** (>80 °C in the log): let it cool between runs.
+- **A scene went wrong**: note the tick numbers; don't restart. `frames/` and `clips/` show what happened.

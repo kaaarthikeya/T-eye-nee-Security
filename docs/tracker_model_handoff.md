@@ -1,5 +1,8 @@
 # Tracker-state Laya model: board deployment and team handoff
 
+**Status 2026-12-06: done.** Part A (FP32 ONNX on the board) and part B (teammates' pruned + INT8 model) were
+both run on the board; results in [`REPORT.md`](../REPORT.md). Kept as the record of how it was handed over.
+
 Written 2026-12-02. Covers the model trained by `state_genetation/train_tracker.py` (plan in
 [`trainingPlanFinal.md`](../state_genetation/model_training_data/trainingPlanFinal.md)).
 
@@ -65,7 +68,7 @@ PC for the 30 frozen states in `handoff/board_sample.jsonl`.
 
 **Why not copy the FP32 checkpoint?** The board has 3.6 GB RAM, no GPU and no PyTorch install. The
 FP32 weights alone are 1.7 GB. The UCA model ran there as ONNX with an INT8 encoder in ~700 MB RAM at
-7.8 s per decision (`live_bench/RESULTS.md`). So the board gets an ONNX export, and the first board
+7.8 s per decision ([`REPORT.md`](../REPORT.md) §8). So the board gets an ONNX export, and the first board
 version uses the same INT8 recipe as the UCA model. That INT8 file is the **deployment baseline**.
 The quantization / pruning work (part B) then tries to beat it.
 

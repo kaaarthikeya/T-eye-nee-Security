@@ -1,0 +1,19 @@
+UMassECE
+aarch64
+Python 3.13.5
+               total        used        free      shared  buff/cache   available
+Mem:            3667         563        2203          38        1086        3103
+Swap:           1833           0        1833
+/dev/mmcblk0p69   18G  6.1G   12G  36% /home/arduino
+4
+temp 34600
+Qualcomm Venus video decoder (plat:5a00000.video-codec:dec):
+	/dev/video1
+
+Qualcomm Venus video encoder (plat:5a00000.video-codec:enc):
+	/dev/video0
+laya                   0.4.8
+numpy                  2.5.5
+onnxruntime            1.32.0
+torch                  2.15.0+cpu
+ultralytics            8.4.228

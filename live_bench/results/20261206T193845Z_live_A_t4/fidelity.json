@@ -1,0 +1,589 @@
+{
+  "n": 48,
+  "identical": 14,
+  "fields": {
+    "people": 44,
+    "speeds": 31,
+    "close": 47,
+    "objects": 22,
+    "motion": 32
+  },
+  "rows": [
+    {
+      "tick": 1,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 2,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 3,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 4,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 5,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 6,
+      "board": "Window: 3s | People: 1 | track1: moving, left to right, center | track2: moving fast, middle-right | track1 close to track2 for 0.6s | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, right to left, center | Objects: backpack near track1 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": false,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 7,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, right to left, middle-right | Objects: backpack near track1 | Motion: high",
+      "same": {
+        "people": false,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 8,
+      "board": "Window: 3s | People: 1 | track1: moving, away from camera, center | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 1 | track1: moving, away from camera, center | Objects: backpack near track1 | Motion: medium",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 9,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 10,
+      "board": "Window: 3s | People: 1 | track1: stationary, center | Objects: backpack near track1 | Motion: low",
+      "pc": "Window: 3s | People: 1 | track1: stationary, center | Objects: backpack near track1 | Motion: low",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 11,
+      "board": "Window: 3s | People: 1 | track1: stationary, center | Objects: backpack near track1 | Motion: low",
+      "pc": "Window: 3s | People: 1 | track1: stationary, center | Objects: backpack near track1 | Motion: low",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 12,
+      "board": "Window: 3s | People: 1 | track1: stationary, center | Objects: backpack near track1 | Motion: low",
+      "pc": "Window: 3s | People: 1 | track1: stationary, center | Objects: backpack near track1 | Motion: low",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 13,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 14,
+      "board": "Window: 3s | People: 1 | track1: moving, left to right, center | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 1 | track1: moving, left to right, center | track2: moving fast, left to right, center | Objects: none | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": true,
+        "motion": false
+      }
+    },
+    {
+      "tick": 15,
+      "board": "Window: 3s | People: 1 | track1: moving, middle-right | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, right to left, middle-right | Objects: none | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": true,
+        "motion": false
+      }
+    },
+    {
+      "tick": 16,
+      "board": "Window: 3s | People: 1 | track1: stationary, middle-right | Objects: none | Motion: low",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, middle-right | track2: moving fast, center | Objects: backpack near track1 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 17,
+      "board": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 18,
+      "board": "Window: 3s | People: 1 | track1: moving, left to right, center | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, left to right, middle-left | Objects: backpack near track1; suitcase near track1 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 19,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 20,
+      "board": "Window: 3s | People: 1 | track1: moving, right to left, center | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, right to left, center | Objects: backpack near track1 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 21,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 22,
+      "board": "Window: 3s | People: 2 | track1: moving, right to left, middle-right | track2: moving, right to left, center | track1 close to track2 for 3.0s | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 2 | track1: moving, middle-right | track2: moving fast, right to left, center | track1 close to track2 for 3.0s | Objects: backpack near track1; suitcase near track2 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 23,
+      "board": "Window: 3s | People: 2 | track1: moving, middle-right | track2: stationary, right to left, middle-left | track1 close to track2 for 3.1s | Objects: backpack near track1 | Motion: medium",
+      "pc": "Window: 3s | People: 2 | track1: moving fast, away from camera, middle-right | track2: moving fast, right to left, middle-left | track1 close to track2 for 3.1s | Objects: backpack near track1 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": true,
+        "motion": false
+      }
+    },
+    {
+      "tick": 24,
+      "board": "Window: 3s | People: 2 | track1: stationary, center | track2: moving, middle-right | track1 close to track2 for 1.2s | Objects: backpack near track1 | Motion: medium",
+      "pc": "Window: 3s | People: 2 | track1: moving fast, center | track2: moving, center | track1 close to track2 for 2.0s | Objects: backpack near track1; suitcase near track2 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 25,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 26,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 27,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 28,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 29,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 30,
+      "board": "Window: 3s | People: 1 | track1: moving fast, left to right, center | Objects: backpack near track1 | Motion: high",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, left to right, center | Objects: backpack near track1 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 31,
+      "board": "Window: 3s | People: 1 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 1 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 32,
+      "board": "Window: 3s | People: 1 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, left to right, middle-left | Objects: none | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": true,
+        "motion": false
+      }
+    },
+    {
+      "tick": 33,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 34,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 35,
+      "board": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low",
+      "pc": "Window: 3s | People: 1 | track1: stationary, center | Objects: handbag near track1 | Motion: low",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 36,
+      "board": "Window: 3s | People: 1 | track1: stationary, center | Objects: none | Motion: low",
+      "pc": "Window: 3s | People: 1 | track1: stationary, center | Objects: backpack near track1; handbag near track1 | Motion: low",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 37,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: backpack, no person nearby | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    },
+    {
+      "tick": 38,
+      "board": "Window: 3s | People: 1 | track1: stationary, middle-right | Objects: none | Motion: low",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, right to left, middle-right | Objects: none | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": true,
+        "motion": false
+      }
+    },
+    {
+      "tick": 39,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 1 | Objects: none | Motion: none",
+      "same": {
+        "people": false,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 40,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 1 | Objects: none | Motion: none",
+      "same": {
+        "people": false,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 41,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 42,
+      "board": "Window: 3s | People: 1 | track1: moving, left to right, center | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 1 | track1: moving fast, middle-left | Objects: backpack near track1 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 43,
+      "board": "Window: 3s | People: 2 | track1: stationary, center | track2: moving, middle-right | track1 close to track2 for 0.6s | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 2 | track1: moving fast, left to right, middle-left | track2: stationary, middle-right | track1 close to track2 for 0.6s | Objects: backpack near track1; suitcase near track1 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 44,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 1 | Objects: none | Motion: none",
+      "same": {
+        "people": false,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 45,
+      "board": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "pc": "Window: 3s | People: 0 | Objects: none | Motion: none",
+      "same": {
+        "people": true,
+        "speeds": true,
+        "close": true,
+        "objects": true,
+        "motion": true
+      }
+    },
+    {
+      "tick": 46,
+      "board": "Window: 3s | People: 2 | track1: stationary, middle-left | track2: stationary, middle-right | track1 close to track2 for 3.0s | Objects: none | Motion: low",
+      "pc": "Window: 3s | People: 2 | track1: moving, middle-left | track2: moving, middle-right | track1 close to track2 for 3.0s | Objects: backpack near track2 | Motion: medium",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 47,
+      "board": "Window: 3s | People: 2 | track1: moving, center | track2: moving, right to left, middle-right | track1 close to track2 for 2.4s | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 2 | track1: moving fast, right to left, middle-right | track2: moving fast, right to left, center | track1 close to track2 for 2.4s | Objects: bicycle near track1; suitcase near track2 | Motion: high",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": false
+      }
+    },
+    {
+      "tick": 48,
+      "board": "Window: 3s | People: 2 | track1: moving fast, right to left, center | track2: stationary, middle-right | track1 close to track2 for 3.0s | Objects: none | Motion: medium",
+      "pc": "Window: 3s | People: 2 | track1: moving fast, right to left, center | track2: moving, middle-right | track1 close to track2 for 3.0s | Objects: suitcase near track1 | Motion: medium",
+      "same": {
+        "people": true,
+        "speeds": false,
+        "close": true,
+        "objects": false,
+        "motion": true
+      }
+    }
+  ]
+}

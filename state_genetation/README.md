@@ -104,8 +104,6 @@ The two halves of the data are cut up differently, because only the anomaly vide
   tracked for at least 0.5 s. So `People: 1 | ... | Motion: none` (3.8%) means someone was detected but never
   tracked long enough.
 - Tracker IDs (`track1`, `track2`, ...) are renumbered per window: longest-present first.
-- [`docs/label_format.json`](../docs/label_format.json) is the proposed training format for Laya on these states
-  (incident type, severity, needs_alert).
 
 ## Training Laya on the states (2026-12-02)
 
