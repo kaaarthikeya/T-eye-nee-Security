@@ -400,7 +400,7 @@ Laya dominates the pipeline: 59\% of the 16\,s from camera to decision with mode
     \bottomrule
   \end{tabular}
 \end{table}
-The FP32 model needs 2.15\,GB of the board's 3.6\,GB, and the full live pipeline with it 2.3\,GB, so it fits but leaves little room. B needs 43\% less memory, loads twice as fast and its file is 6$\times$ smaller. B's file shrinks more than its memory because ONNX Runtime keeps activations in FP32. The board stayed below 61\,$^\circ$C, with no throttling.
+Peak resident memory during replay was 2,150\,MB for A and 1,228\,MB for B. The full camera pipeline with A peaked at 2,318\,MB across 48 captures. In replay, B uses 43\% less memory, loads twice as fast and its file is 6$\times$ smaller. B's file shrinks more than its memory because ONNX Runtime keeps activations in FP32. The board stayed below 61\,$^\circ$C, with no throttling.
 
 \subsection{Accuracy Change After On-Device Deployment}
 \begin{table}[t]
@@ -426,7 +426,7 @@ The FP32 model needs 2.15\,GB of the board's 3.6\,GB, and the full live pipeline
 \end{table}
 The host-side held-out test contains 8,590 distinct states and 25,770 binary decisions. The tracker-state checkpoint reached mean macro-F1 of 0.9996, compared with 0.2833 for base Laya and 0.9455 for the lookup rule. Per-question macro-F1 was 0.9994 for emergency, 0.9996 for expected activity, and 1.0000 for employee intervention. Compression did not cost accuracy. B flipped 2 of 25,770 decisions, both on the expected-activity question, and B answers that question correctly on every test state, so both flips corrected the two errors A made there. The mean $|\Delta P(\text{yes})|$ against A is $8\times10^{-5}$. On the board, both models reproduced the PC's answers on all 90 decisions (max $|\Delta P| \le 10^{-4}$).
 
-\textbf{Live.} Both models gave identical answers on all 48 live captures and were right on 106 of 144 (74\%): every answer in the four normal scenes, 8/24 for the bag grab and 2/24 for the scuffle. Yet 47 of 48 answers were ``normal'' (no emergency, expected, no employee needed), and always answering ``normal'' scores 104/144. A staged scuffle becomes ``two people moving, close for 3\,s'', which matches many normal training states. This limit is in the state and the labels; compression did not cause it.
+\textbf{Live.} Both models gave identical answers on all 48 live captures and were right on 106 of 144 (74\%): every answer in the four normal scenes, 8/24 for the bag grab and 2/24 for the scuffle. Yet 47 of 48 answers were ``normal'' (no emergency, expected, no employee needed), and always answering ``normal'' scores 104/144. On the final scuffle capture, both models marked the activity unexpected and requested an employee. These two answers account for the entire gain over the baseline. Both models missed the emergency on all eight scuffle captures. A staged scuffle becomes ``two people moving, close for 3\,s'', which matches many normal training states. This limit is in the state and the labels; compression did not cause it. The assembled demo is available in the local benchmark output (\path{live_bench/demo/20261206T193845Z_live_A_t4/yt/demo.mp4}).
 
 \subsection{Comparison with Prior Work}
 \begin{table}[t]
@@ -532,7 +532,12 @@ To keep up with real time, the board tracks 5 frames per 3\,s window instead of 
 % cannot see, vendor claims about Jev that you did not test, what would
 % change on a different board.
 % SRC: midterm slide 10.
-Standard YOLO misses fights, guns, fire and other actions. Our results bear this out: a text state built from boxes reduces a scuffle or a bag grab to ``people moving, close together'', and both models then answer ``normal''. The labels are drafted from each video's event class rather than reviewed per window, and the split is random over overlapping windows from the same videos, so the 0.9998 test F1 shows that the model learned the labelling rule, not that it detects incidents in new footage. The live test is one session in one room with two actors. Model B was replayed but not run live, energy was not measured, and no autoregressive baseline was run on the board.
+Standard YOLO misses fights, guns, fire and other actions. Our results bear this out: a text state built from boxes reduces a scuffle or a bag grab to ``people moving, close together'', and both models then answer ``normal''. The labels are drafted from each video's event class rather than reviewed per window, and the split is random over overlapping windows from the same videos, so the 0.9998 test F1 shows that the model learned the labelling rule, not that it detects incidents in new footage. The live test is one session in one room with two actors.
+\begin{itemize}
+  \item \textbf{TODO} Run B through the live camera pipeline to measure camera-to-decision latency and peak RAM. The current 12\,s latency is a replay-based estimate.
+  \item \textbf{TODO} Measure energy per decision for A and B with an external power meter.
+  \item \textbf{TODO} Run an autoregressive baseline on the board using the same states and questions.
+\end{itemize}
 
 
 % =====================================================================
