@@ -461,9 +461,11 @@ We ablate the three compression choices behind model~B: what to prune (feed-forw
 \begin{table}[t]
   \centering\footnotesize
   \caption{Ablation A: pruning target, before retraining, on 300 test
-  states (15 emergencies, 900 decisions).}
+  states (15 emergencies, 900 decisions). $^{\dagger}$Labeled all 285
+  non-emergencies as emergencies.}
   \label{tab:abl-prune}
   \setlength{\tabcolsep}{3pt}
+  \resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
     Variant & Params & F1 & Emerg.\ missed & Flips \\
@@ -478,16 +480,14 @@ We ablate the three compression choices behind model~B: what to prune (feed-forw
     Drop 6 layers             & 348M & 0.877 & 0/15  & 84  \\
     Drop 12 layers$^{\dagger}$ & 274M & 0.234 & 0/15  & 571 \\
     \midrule
-    Drop 8 layers + FFN 60\%  & 259M & 0.601 & 15/15 & 109 \\
+    Drop 8 + FFN 60\%      & 259M & 0.601 & 15/15 & 109 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 
-  \smallskip
-  \footnotesize $^{\dagger}$Labeled all 285 non-emergencies as emergencies.
 \end{table}
-FFN pruning degrades gradually: keeping 50\% and 35\% of the neurons changes 1 and 10 of 900 decisions, and 25\% changes 27 while still catching every emergency. At 15\% the model misses 10 of 15 emergencies. We chose 25\% as the smallest variant that kept all emergencies, which puts it close to the collapse point and makes verification after retraining necessary. The feed-forward networks hold about two thirds of each layer's weights, so cutting them saves the most, and many neurons contribute little on this templated task.
+As shown in Table~\ref{tab:abl-prune}, FFN pruning degrades gradually: keeping 50\% and 35\% of the neurons changes 1 and 10 of 900 decisions, and 25\% changes 27 while still catching every emergency. At 15\% the model misses 10 of 15 emergencies. We chose 25\% as the smallest variant that kept all emergencies, which puts it close to the collapse point and makes verification after retraining necessary. The feed-forward networks hold about two thirds of each layer's weights, so cutting them saves the most, and many neurons contribute little on this templated task.
 
-Removing layers does far more damage per parameter saved. Dropping 6 layers (348M) flips 84 decisions, while FFN 35\% (275M) flips 10 with fewer parameters left, and dropping 12 layers destroys the model. Combining 8 dropped layers with a 60\% FFN (259M) misses all 15 emergencies although its size is close to FFN 25\% (252M), which misses none, so the failure comes from the layer removal and not from the parameter count. Layers were ranked by the cosine similarity between their input and output, and that ranking was a poor guide: a layer that changes its input little on average can still perform computation the model needs. We did not test removing layers one at a time.
+Removing layers does far more damage per parameter saved (Table~\ref{tab:abl-prune}). Dropping 6 layers (348M) flips 84 decisions, while FFN 35\% (275M) flips 10 with fewer parameters left, and dropping 12 layers destroys the model. Combining 8 dropped layers with a 60\% FFN (259M) misses all 15 emergencies although its size is close to FFN 25\% (252M), which misses none, so the failure comes from the layer removal and not from the parameter count. Layers were ranked by the cosine similarity between their input and output, and that ranking was a poor guide: a layer that changes its input little on average can still perform computation the model needs. We did not test removing layers one at a time.
 
 \subsection{B: Retraining After Pruning}
 \begin{table}[t]
@@ -497,6 +497,7 @@ Removing layers does far more damage per parameter saved. Dropping 6 layers (348
   The two rows use different test samples, so flips are given as rates.}
   \label{tab:abl-retrain}
   \setlength{\tabcolsep}{3pt}
+  \resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
     Model & States & F1 & Emerg.\ missed & Flip rate \\
@@ -505,9 +506,9 @@ Removing layers does far more damage per parameter saved. Dropping 6 layers (348
     FFN 25\%, no retraining & 300   & 0.9395 & 0/15  & 3.0\%   \\
     FFN 25\%, retrained     & 8,590 & 0.9998 & 0/424 & 0.008\% \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
-Retraining cuts the flip rate from 27 of 900 decisions (3.0\%) to 2 of 25,770 (0.008\%) and brings macro-F1 to 0.9998 with no missed emergencies on the full test set. The remaining neurons adapt to the loss of the removed ones, and retraining also refits the temperature calibration that pruning had shifted. The two remaining flips are the ones analyzed with Table~\ref{tab:degradation}. Only the chosen variant was retrained, so we cannot say how much of the gap the other variants would recover.
+Table~\ref{tab:abl-retrain} shows that retraining cuts the flip rate from 27 of 900 decisions (3.0\%) to 2 of 25,770 (0.008\%) and brings macro-F1 to 0.9998 with no missed emergencies on the full test set. The remaining neurons adapt to the loss of the removed ones, and retraining also refits the temperature calibration that pruning had shifted. The two remaining flips are the ones analyzed with Table~\ref{tab:degradation}. Only the chosen variant was retrained, so we cannot say how much of the gap the other variants would recover.
 
 \subsection{C: Quantization Scheme}
 \begin{table}[t]
@@ -517,19 +518,20 @@ Retraining cuts the flip rate from 27 of 900 decisions (3.0\%) to 2 of 25,770 (0
   which tests accuracy only.}
   \label{tab:abl-quant}
   \setlength{\tabcolsep}{3pt}
+  \resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
   \begin{tabular}{@{}lrrr@{}}
     \toprule
     Scheme & States & F1 & Emerg.\ missed \\
     \midrule
     Retrained FP32 (PyTorch)           & 500   & 1.0000 & 0/25  \\
     Simulated INT8 weights             & 500   & 1.0000 & 0/25  \\
-    Simulated INT8, incl.\ embeddings  & 500   & 1.0000 & 0/25  \\
+    Simulated INT8 + emb.              & 500   & 1.0000 & 0/25  \\
     Dynamic INT8 (W + act.)            & 500   & 0.4261 & 20/25 \\
-    Weight-only INT8 ONNX (B)          & 8,590 & 0.9998 & 0/424 \\
+    Weight-only INT8 (B)              & 8,590 & 0.9998 & 0/424 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
-Rounding only the weights is harmless: both simulated variants, including the one that also quantizes the 51M-parameter embedding table, flipped no decisions. ONNX Runtime's dynamic quantization also rounds activations at run time and missed 20 of 25 emergencies, because a few very large activation values in the transformer do not survive 8-bit rounding. We therefore stored INT8 weights with a scale per output row and kept activations and the scorer and action-head output layers in FP32, which has the same arithmetic as the validated simulation. Because ONNX Runtime converts the weights back to FP32 for execution, the file shrinks from 1.6\,GB to 264\,MB but peak replay memory falls only from 2,150\,MB to 1,228\,MB.
+Table~\ref{tab:abl-quant} shows that rounding only the weights is harmless: both simulated variants, including the one that also quantizes the 51M-parameter embedding table, flipped no decisions. ONNX Runtime's dynamic quantization also rounds activations at run time and missed 20 of 25 emergencies, because a few very large activation values in the transformer do not survive 8-bit rounding. We therefore stored INT8 weights with a scale per output row and kept activations and the scorer and action-head output layers in FP32, which has the same arithmetic as the validated simulation. Because ONNX Runtime converts the weights back to FP32 for execution, the file shrinks from 1.6\,GB to 264\,MB but peak replay memory falls only from 2,150\,MB to 1,228\,MB.
 
 \paragraph{Limits of these ablations.} Studies A and C use 300 and 500 test states with 15 and 25 emergencies, so they rank the options but cannot prove safety; the chosen model was confirmed on the full test set (Table~\ref{tab:degradation}). Each configuration was run once with one seed, so we report no variance. We did not ablate the neuron-importance criterion, a per-layer pruning ratio, or the retraining recipe.
 
