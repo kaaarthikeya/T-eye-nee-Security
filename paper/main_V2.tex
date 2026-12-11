@@ -71,22 +71,23 @@ ashikhanovic@umass.edu, phuang@umass.edu, kshervegar@umass.edu}}
 %      deployment, and the comparison with the prior method;
 %  (5) one-line takeaway.
 % SRC: proposal slides 2 and 10.
-Frontier language models are slow and costly for classification and
-scoring tasks, which makes them a poor fit for automation at scale.
+
+Traditional LLM process and produce information sequentially, which is inherently slow and can be costly for task including classifying, scoring, or organizing data.
 Models like TypeSafe AI's Jev solve classification through a fundamentally
 different approach: All candidate outcomes are scored in a single parallel
-pass. Jev is currently positioned as a flagship cloud-based model---it has
-not been designed or evaluated for constrained hardware.
+pass. While this model is currently possitioned as the flagship, it is closed source, paid, and requires an internet connection.
+Laya, its open source relative, could serve as a viable replacement for local classification tasks.
 We combine YOLO11n and ByteTrack with a text-state serializer and fine-tuned Laya, which answers three security questions in one pass. Optimization and implementation of a
-non-autoregressive classifier for embedded systems has not been done
-yet---this project is a first attempt.
-On 8,590 held-out states, the tracker-state model reached 0.9996 mean macro-F1, compared with 0.2833 for base Laya and 0.9455 for a lookup baseline. On the \board{}, a 75\%-FFN-pruned, weight-only INT8 version of the model takes 7.1\,s per three-question decision (12.8\,s for FP32), peaks at 1.23\,GB of RAM (2.15\,GB), and is a 264\,MB file (1.6\,GB), with no accuracy loss: macro-F1 0.9998, 0/424 emergencies missed, and 0/90 differences between board and PC answers. Camera to decision takes 16\,s. In a live test, however, both models answered ``normal'' to 47 of 48 captures, so the text state, not the model, is now the limit.
+non-autoregressive classifier for embedded systems is relitively new, and its applications are still blossoming.
+% On 8,590 held-out states, the tracker-state model reached 0.9996 mean macro-F1, compared with 0.2833 for base Laya and 0.9455 for a lookup baseline. 
+% On the \board{}, a 75\%-FFN-pruned, weight-only INT8 version of the model takes 7.1\,s per three-question decision (12.8\,s for FP32), peaks at 1.23\,GB of RAM (2.15\,GB), and is a 264\,MB file (1.6\,GB), with no accuracy loss: 
+% macro-F1 0.9998, 0/424 emergencies missed, and 0/90 differences between board and PC answers. Camera to decision takes 16\,s. In a live test, however, both models answered ``normal'' to 47 of 48 captures, so the text state, not the model, is now the limit.
 \end{abstract}
 
-\begin{IEEEkeywords}
-edge AI, non-autoregressive decision models, video surveillance,
-quantization, embedded inference
-\end{IEEEkeywords}
+% \begin{IEEEkeywords}
+% edge AI, non-autoregressive decision models, video surveillance,
+% quantization, embedded inference
+% \end{IEEEkeywords}
 
 % =====================================================================
 \section{Introduction}
@@ -104,10 +105,7 @@ Our system converts short video windows into text states and uses Laya to answer
 Frontier language models are slow and costly for classification and
 scoring tasks, which makes them a poor fit for automation at scale.
 Classification happens token-by-token, adding latency at every step. Each
-output token depends on the last, so steps cannot run in parallel. Long,
-unstructured completions burn compute for a simple decision. Freeform
-text---useful for a human, but still needs to be read and interpreted
-before software can act on it. Plain classifiers cannot take a site policy or new questions at run time.
+output token depends on the last, so steps cannot run in parallel. 
 
 % P3 -- The idea: "System One"-style models such as TypeSafe AI's Jev
 % \cite{typesafe2026jev,batch2026jev} answer typed questions in a single
@@ -127,10 +125,10 @@ Models like TypeSafe AI's Jev~\cite{typesafe2026jev} solve
 classification through a fundamentally different approach: All candidate
 outcomes are scored in a single parallel pass. Outputs are structured,
 typed values with confidence scores. Jev was released September 15, 2026.
-The ecosystem around it, including embedded tooling, is essentially
-unexplored. Jev is currently positioned as a flagship cloud-based
-model---it has not been designed or evaluated for constrained hardware.
-Laya provides the decision stage in our pipeline: YOLO11n detects people and ByteTrack maintains short-term tracks, project code converts each window into a compact text state, and Laya scores the three yes/no questions in one pass. Detect and track,
+The ecosystem around it, including embedded tooling, is still being explored.
+Laya provides the decision stage in our pipeline: YOLO11n detects people and 
+ByteTrack maintains short-term tracks, project code converts each window into 
+a compact text state, and Laya scores the three yes/no questions in one pass. Detect and track,
 describe the scene in words, then let Laya answer in one pass.
 
 % P4 -- Contributions. Keep to 3--4 bullets, each one checkable in the
