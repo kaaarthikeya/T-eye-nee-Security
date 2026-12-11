@@ -457,7 +457,7 @@ Fine-tuning on tracker states lifts Laya from 0.28 to 0.9996 macro-F1, above the
 \label{sec:ablation}
 We ablate the three compression choices behind model~B: what to prune (feed-forward width or whole layers), whether to retrain after pruning, and which INT8 scheme to use. Each study changes one factor. Unless stated otherwise, pruned variants are scored \emph{without} retraining on the same 300 test states (15 emergencies, 900 decisions), and ``flips'' counts decisions that differ from the unpruned model.
 
-\subsection{A: What to Prune (FFN Width vs.\ Layers)}
+\subsection{What to Prune (FFN Width vs.\ Layers)}
 \begin{table}[t]
   \centering\footnotesize
   \caption{Ablation A: pruning target, before retraining, on 300 test
@@ -489,7 +489,7 @@ As shown in Table~\ref{tab:abl-prune}, FFN pruning degrades gradually: keeping 5
 
 Removing layers does far more damage per parameter saved (Table~\ref{tab:abl-prune}). Dropping 6 layers (348M) flips 84 decisions, while FFN 35\% (275M) flips 10 with fewer parameters left, and dropping 12 layers destroys the model. Combining 8 dropped layers with a 60\% FFN (259M) misses all 15 emergencies although its size is close to FFN 25\% (252M), which misses none, so the failure comes from the layer removal and not from the parameter count. Layers were ranked by the cosine similarity between their input and output, and that ranking was a poor guide: a layer that changes its input little on average can still perform computation the model needs. We did not test removing layers one at a time.
 
-\subsection{B: Retraining After Pruning}
+\subsection{Retraining After Pruning}
 \begin{table}[t]
   \centering\footnotesize
   \caption{Ablation B: the chosen variant (FFN 25\%) before and after
@@ -510,7 +510,7 @@ Removing layers does far more damage per parameter saved (Table~\ref{tab:abl-pru
 \end{table}
 Table~\ref{tab:abl-retrain} shows that retraining cuts the flip rate from 27 of 900 decisions (3.0\%) to 2 of 25,770 (0.008\%) and brings macro-F1 to 0.9998 with no missed emergencies on the full test set. The remaining neurons adapt to the loss of the removed ones, and retraining also refits the temperature calibration that pruning had shifted. The two remaining flips are the ones analyzed with Table~\ref{tab:degradation}. Only the chosen variant was retrained, so we cannot say how much of the gap the other variants would recover.
 
-\subsection{C: Quantization Scheme}
+\subsection{Quantization Scheme}
 \begin{table}[t]
   \centering\footnotesize
   \caption{Ablation C: quantization of the retrained pruned model.
