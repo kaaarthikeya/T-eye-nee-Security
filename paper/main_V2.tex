@@ -98,16 +98,18 @@ Laya model answers three security questions in one pass.
 
 % P1 -- Motivation: on-device security monitoring; why local (privacy,
 % bandwidth, no cloud); what decisions need to be made and how fast.
-Our system converts short video windows into text states and uses Laya to answer whether the activity is an emergency, unexpected, or requires employee intervention.
+We built a camera pipeline for the \board{} that uses Laya to answer
+three questions about each video window. Is this an emergency? Is the
+activity expected? Does an employee need to intervene?
 
 % P2 -- Why existing options fall short: autoregressive (A/R) LMs generate
 % tokens one by one, need output parsing, and are slow on a CPU; plain
 % classifiers cannot take a site policy or new questions at run time.
 % SRC: proposal slides 2 and 5.
-Frontier language models are slow and costly for classification and
-scoring tasks, which makes them a poor fit for automation at scale.
-Classification happens token-by-token, adding latency at every step. Each
-output token depends on the last, so steps cannot run in parallel. 
+When an autoregressive language model generates a classification or
+score as text, each output token depends on the preceding tokens. Those
+steps run in sequence, adding latency and raising processing costs at
+scale.
 
 % P3 -- The idea: "System One"-style models such as TypeSafe AI's Jev
 % \cite{typesafe2026jev,batch2026jev} answer typed questions in a single
@@ -123,15 +125,11 @@ output token depends on the last, so steps cannot run in parallel.
 % models-and-jev) is dated Sep 15, 2026 and says Jev is "available today in
 % early access". (The page metadata also holds a Nov 16, 2026 timestamp,
 % most likely a later edit.) The citation below is that post.
-Models like TypeSafe AI's Jev~\cite{typesafe2026jev} solve
-classification through a fundamentally different approach: All candidate
-outcomes are scored in a single parallel pass. Outputs are structured,
-typed values with confidence scores. Jev was released September 15, 2026.
-The ecosystem around it, including embedded tooling, is still being explored.
-Laya provides the decision stage in our pipeline: YOLO11n detects people and 
-ByteTrack maintains short-term tracks, project code converts each window into 
-a compact text state, and Laya scores the three yes/no questions in one pass. Detect and track,
-describe the scene in words, then let Laya answer in one pass.
+TypeSafe AI released Jev in early access on September 15,
+2026~\cite{typesafe2026jev}. Jev scores the candidate answers in parallel
+in one pass and returns typed values with confidence scores. We use Laya
+to score all three yes/no questions in one pass from a short text state
+built from the detections and tracks.
 
 % P4 -- Contributions. Keep to 3--4 bullets, each one checkable in the
 % paper. Suggested from the project (edit freely):
@@ -142,14 +140,20 @@ describe the scene in words, then let Laya answer in one pass.
 %      latency / memory / energy and accuracy change.
 %  C4: comparison with an autoregressive prior method on the same inputs.
 % SRC: proposal slide 10.
-Optimization and implementation of a non-autoregressive classifier for
-embedded systems has not been done yet---this project is a first attempt.
 Our contributions are:
 \begin{itemize}
-  \item We generate deployment-style text states with YOLO11n, ByteTrack, and a frozen serializer using 3-second windows and a 1-second stride.
-  \item We fine-tune Laya on these states for emergency, expected activity, and employee-intervention decisions.
-  \item We evaluate the fine-tuned checkpoint against base Laya and a lookup-rule baseline on a held-out set of 8,590 distinct states.
-  \item We prune 75\% of every encoder feed-forward layer, retrain, and store the weights in INT8, then measure both models on the \board{}: speed, memory, board-vs-PC agreement and a live, acted test.
+  \item We use YOLO11n to detect people and ByteTrack to maintain short-term
+  tracks. A frozen serializer builds text states from 3-second windows
+  with a 1-second stride.
+  \item We fine-tune Laya on text states in the same format it receives
+  on the board.
+  \item We compare the fine-tuned model with base Laya and a lookup rule
+  on 8,590 distinct held-out states.
+  \item We prune 75\% of the neurons in each encoder feed-forward layer,
+  retrain the model, and store its weights in INT8. On the \board{}, we
+  measure latency and memory and check agreement with a separate PC as a control
+  to ensure the model's performance is consistent. We also
+  evaluate both models on captures from a staged live test.
 \end{itemize}
 
 % =====================================================================
@@ -162,21 +166,37 @@ Our contributions are:
 % Sultani et al. MIL on UCF-Crime \cite{sultani2018}; UCA captions
 % \cite{yuan2024uca}; LLM-based, training-free VAD from captions (LAVAD)
 % \cite{zanella2024lavad}.
-UCF-Crime introduced real-world surveillance anomaly detection with video-level labels \cite{sultani2018real}. UCA adds sentence descriptions and temporal intervals for surveillance videos \cite{yuan2024uca}, while LAVAD uses generated captions and language models to estimate video anomaly scores \cite{zanella2024lavad}. Our system uses a different input path: detector and tracker outputs are serialized into short text states, then classified into operational yes/no decisions.
+UCF-Crime contains real surveillance footage with video-level anomaly
+labels~\cite{sultani2018real}. UCA pairs event descriptions with time
+intervals~\cite{yuan2024uca}. LAVAD uses language models to
+estimate anomaly scores from generated captions~\cite{zanella2024lavad}.
+In our system, a serializer turns detections and tracks into short text
+states, and a classifier uses those states to answer yes/no questions.
 
 \textbf{Non-autoregressive and typed-decision models.}
 % Non-autoregressive generation \cite{gu2018nat}; bidirectional encoders
 % (ModernBERT) \cite{warner2024modernbert}; zero-shot classification via
 % NLI \cite{yin2019zeroshot}; Jev \cite{typesafe2026jev,batch2026jev} and
 % Laya \cite{laya2026} (RLCD training, noul / choice / score questions).
-Typed-decision models score a set of candidate answers together and return structured outputs rather than free-form text. Jev is one example of this approach \cite{typesafe2026jev}. We use Laya as the decision model behind our camera pipeline and define three fixed questions for each state: emergency, expected activity, and employee intervention.
+Jev is a typed-decision model that scores candidate answers together and
+returns structured values~\cite{typesafe2026jev}. We use Laya to answer
+the same three questions for every camera state, covering emergencies,
+expected activity, and employee intervention. It is one of many available 
+open-source jev-like models available, most of which require fine-tuning on the same
+text states it sees at deployment to achieve usable accuracy. 
 
 \textbf{Efficient on-device transformers.}
 % Integer quantization \cite{jacob2018quant}; pruning
 % \cite{han2016deepcompression,michel2019heads}; early exit
 % \cite{teerapittayanon2016branchynet,xin2020deebert}; small LMs on CPU
 % \cite{qwen2025,llamacpp}.
-Integer quantization reduces the precision used by neural-network operations \cite{jacob2018quant}, and pruning reduces the number of retained weights \cite{han2016deepcompression}. We prune whole feed-forward neurons (structured pruning), retrain, and quantize only the weights, because dynamic activation quantization broke the model.
+Integer quantization uses lower-precision values for neural network
+operations~\cite{jacob2018quant}. Pruning reduces the number of weights
+in the model~\cite{han2016deepcompression}. We remove whole feed-forward
+neurons and retrain the model. We quantize only the weights because
+dynamic quantization of activations caused the model to miss most
+emergencies in our test. These are tequniques that we picked up from 
+in-class lectures and readings, and we apply them to Laya on the \board{}.
 
 % =====================================================================
 \section{System Design}
