@@ -1,55 +1,18 @@
-% =====================================================================
-%  ECE 690D Final Report -- workshop-style paper TEMPLATE
-%  Target length: 4--6 pages EXCLUDING references (IEEE two-column).
-%
-%  How to use this template
-%   * \fillin{...}  red placeholder text: replace with your own writing.
-%   * \tbd          red "--" in a table cell: replace with a measured value.
-%   * % SRC: ...    where the existing number or fact lives in the repo.
-%   * % GUIDE: ...  what the paragraph should do. Delete when done.
-%   * % UNSURE: ... something Claude suggested but did not check. Confirm
-%     it (or drop it) before it goes into the paper.
-%   * Set \showplaceholdersfalse to check what is still unfilled: any
-%     remaining \fillin then prints as "??" in black.
-%   Build:  latexmk -pdf main_V1.tex
-% =====================================================================
 \documentclass[conference,10pt]{IEEEtran}
 
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{xcolor}
+
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-% ---------------------------------------------------------------------
-% Placeholder helpers
-% ---------------------------------------------------------------------
-\newif\ifshowplaceholders
-\showplaceholderstrue           % \showplaceholdersfalse for a clean check
-\ifshowplaceholders
-  \newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
-  \newcommand{\tbd}{\textcolor{red}{--}}
-\else
-  \newcommand{\fillin}[1]{??}
-  \newcommand{\tbd}{??}
-\fi
-% Grey box standing in for a figure until the real file exists.
-\newcommand{\figplaceholder}[2][0.95\linewidth]{%
-  \fbox{\parbox[c][#2][c]{#1}{\centering\textcolor{red}{[figure goes here]}}}}
-
-% Names used throughout. Change once here.
-\newcommand{\sys}{T-eye-nee Security}          % SRC: midterm slide 1
 \newcommand{\laya}{Laya}                        % the decision model
 \newcommand{\board}{Arduino UNO~Q}
 
 \begin{document}
 
-% SRC: midterm slide 1. Proposal slide 1 title was "Application &
-% Optimization of Non-Autoregressive Models: Jev-like classification on
-% embedded hardware".
 \title{T-eye-nee Security: CV + Classifier on Arduino UNO Q}
 
 \author{%
@@ -60,148 +23,67 @@ ashikhanovic@umass.edu, phuang@umass.edu, kshervegar@umass.edu}}
 
 \maketitle
 
-% =====================================================================
 \begin{abstract}
-% GUIDE: 150--200 words, 5 sentences:
-%  (1) problem: security decisions from a camera on a small CPU-only board;
-%  (2) gap: autoregressive LMs are too slow / unstructured for this;
-%  (3) what you built: CV + tracker -> text state -> Jev-like
-%      non-autoregressive model (Laya) answering typed questions in one pass;
-%  (4) headline numbers: latency, peak RAM, energy, accuracy change after
-%      deployment, and the comparison with the prior method;
-%  (5) one-line takeaway.
-% SRC: proposal slides 2 and 10.
-
-Autoregressive language models generate one token at a time, which adds
-latency and can raise the cost of tasks such as classification, scoring,
-and data organization. TypeSafe AI's flagship model, Jev, scores all
-candidate answers in parallel in a single pass. Jev is proprietary,
-requires payment, and runs online. We use Laya, an open-source model
-that can run locally, to test this approach on an \board{}. YOLO11n
-detects people and ByteTrack tracks them across frames. A serializer
-turns each video window into a short text description, and the fine-tuned
-Laya model answers three security questions in one pass.
-% On 8,590 held-out states, the tracker-state model reached 0.9996 mean macro-F1, compared with 0.2833 for base Laya and 0.9455 for a lookup baseline. 
-% On the \board{}, a 75\%-FFN-pruned, weight-only INT8 version of the model takes 7.1\,s per three-question decision (12.8\,s for FP32), peaks at 1.23\,GB of RAM (2.15\,GB), and is a 264\,MB file (1.6\,GB), with no accuracy loss: 
-% macro-F1 0.9998, 0/424 emergencies missed, and 0/90 differences between board and PC answers. Camera to decision takes 16\,s. In a live test, however, both models answered ``normal'' to 47 of 48 captures, so the text state, not the model, is now the limit.
+We tested whether a camera system running on an \board{} could identify
+emergencies from short descriptions of people's movements. YOLO11n
+detects people, ByteTrack follows them across frames, and Laya answers
+three yes/no questions in one pass over each description. On a PC,
+fine-tuning Laya raised mean macro-F1 from 0.2833 to 0.9996 on 8,590
+test descriptions with project labels. We then pruned 75\% of the
+feed-forward neurons in each encoder layer, retrained the model, and
+quantized weights to INT8. Across 78 saved inputs replayed
+on the board, median scoring time fell from 12.79\,s for the original FP32 model
+to 7.05\,s for the compressed model. Peak memory fell by 43\%.
+In a staged test, the FP32 model took a median of 16.01\,s from camera
+capture to decision. The compressed model matched its answers on all
+48 captures in replay. Both missed the emergency in all eight clips
+of a staged scuffle.
 \end{abstract}
 
-% \begin{IEEEkeywords}
-% edge AI, non-autoregressive decision models, video surveillance,
-% quantization, embedded inference
-% \end{IEEEkeywords}
-
-% =====================================================================
 \section{Introduction}
 \label{sec:intro}
-% GUIDE (~0.75 page). Four paragraphs.
-
-% P1 -- Motivation: on-device security monitoring; why local (privacy,
-% bandwidth, no cloud); what decisions need to be made and how fast.
-We built a camera pipeline for the \board{} that uses Laya to answer
-three questions about each video window. Is this an emergency? Is the
+We built a camera pipeline for the \board{} to answer three questions
+about each three-second video clip. Is this an emergency? Is the
 activity expected? Does an employee need to intervene?
 
-% P2 -- Why existing options fall short: autoregressive (A/R) LMs generate
-% tokens one by one, need output parsing, and are slow on a CPU; plain
-% classifiers cannot take a site policy or new questions at run time.
-% SRC: proposal slides 2 and 5.
-When an autoregressive language model generates a classification or
-score as text, each output token depends on the preceding tokens. Those
-steps run in sequence, adding latency and raising processing costs at
-scale.
+An autoregressive language model generates an answer one token at a
+time. We chose Laya because it can score the yes and no options for
+all three questions together on the board's CPU. To keep the input short, we describe the
+scene using a fixed set of fields derived from detections and tracks.
 
-% P3 -- The idea: "System One"-style models such as TypeSafe AI's Jev
-% \cite{typesafe2026jev,batch2026jev} answer typed questions in a single
-% parallel pass. Laya \cite{laya2026} is an open model of this kind. We put
-% one behind a CV + tracker front-end on a 4 GB board.
-% CHECKED 2026-12-01: the Laya model card (huggingface.co/convaiinnovations/
-% laya) does mention TypeSafe Jev: it ships a "Jev-compatible HTTP server"
-% (same POST /v1/systemone shape) and compares against "TypeSafe Jev 1.13.0"
-% using third-party published Jev figures. It does not call Laya a Jev clone.
-% SRC: proposal slides 2 and 10; midterm slide 10.
-% VERIFIED release date: the official launch post "Introducing System One
-% Models & Jev" (Diogo Almeida, typesafe.ai/blog/introducing-system-one-
-% models-and-jev) is dated Sep 15, 2026 and says Jev is "available today in
-% early access". (The page metadata also holds a Nov 16, 2026 timestamp,
-% most likely a later edit.) The citation below is that post.
-TypeSafe AI released Jev in early access on September 15,
-2026~\cite{typesafe2026jev}. Jev scores the candidate answers in parallel
-in one pass and returns typed values with confidence scores. We use Laya
-to score all three yes/no questions in one pass from a short text state
-built from the detections and tracks.
+We tested how well Laya learned the labels assigned to these descriptions
+by comparing it with the unmodified model and a four-field lookup rule.
+We then measured how pruning and quantization affected the model's
+answers, latency, and memory use. A separate test with two actors
+examined whether the system could distinguish incidents from everyday
+movement in the same room.
 
-% P4 -- Contributions. Keep to 3--4 bullets, each one checkable in the
-% paper. Suggested from the project (edit freely):
-%  C1: Laya trained on the same CV + tracker text states it sees at
-%      deployment (frozen serializer), instead of human captions (V1).
-%  C2: end-to-end camera -> decision pipeline running on the UNO Q CPU.
-%  C3: compression study (INT8, pruning, early exit) with on-device
-%      latency / memory / energy and accuracy change.
-%  C4: comparison with an autoregressive prior method on the same inputs.
-% SRC: proposal slide 10.
-Our contributions are:
-\begin{itemize}
-  \item We use YOLO11n to detect people and ByteTrack to maintain short-term
-  tracks. A frozen serializer builds text states from 3-second windows
-  with a 1-second stride.
-  \item We fine-tune Laya on text states in the same format it receives
-  on the board.
-  \item We compare the fine-tuned model with base Laya and a lookup rule
-  on 8,590 distinct held-out states.
-  \item We prune 75\% of the neurons in each encoder feed-forward layer,
-  retrain the model, and store its weights in INT8. On the \board{}, we
-  measure latency and memory and check agreement with a separate PC as a control
-  to ensure the model's performance is consistent. We also
-  evaluate both models on captures from a staged live test.
-\end{itemize}
-
-% =====================================================================
 \section{Related Work}
 \label{sec:related}
-% GUIDE (~0.5 page). One paragraph per thread. End each with how your
-% work differs.
-
 \textbf{Video anomaly detection.}
-% Sultani et al. MIL on UCF-Crime \cite{sultani2018}; UCA captions
-% \cite{yuan2024uca}; LLM-based, training-free VAD from captions (LAVAD)
-% \cite{zanella2024lavad}.
-UCF-Crime contains real surveillance footage with video-level anomaly
+UCF-Crime contains surveillance footage with video-level anomaly
 labels~\cite{sultani2018real}. UCA pairs event descriptions with time
-intervals~\cite{yuan2024uca}. LAVAD uses language models to
-estimate anomaly scores from generated captions~\cite{zanella2024lavad}.
-In our system, a serializer turns detections and tracks into short text
-states, and a classifier uses those states to answer yes/no questions.
+intervals~\cite{yuan2024uca}. LAVAD uses language models to estimate
+anomaly scores from generated captions~\cite{zanella2024lavad}.
+We trained an earlier version of our model on UCA descriptions. For
+deployment, we trained on text that describes movement and proximity
+from the tracks without naming the event.
 
-\textbf{Non-autoregressive and typed-decision models.}
-% Non-autoregressive generation \cite{gu2018nat}; bidirectional encoders
-% (ModernBERT) \cite{warner2024modernbert}; zero-shot classification via
-% NLI \cite{yin2019zeroshot}; Jev \cite{typesafe2026jev,batch2026jev} and
-% Laya \cite{laya2026} (RLCD training, noul / choice / score questions).
-Jev is a typed-decision model that scores candidate answers together and
-returns structured values~\cite{typesafe2026jev}. We use Laya to answer
-the same three questions for every camera state, covering emergencies,
-expected activity, and employee intervention. It is one of many available 
-open-source jev-like models available, most of which require fine-tuning on the same
-text states it sees at deployment to achieve usable accuracy. 
+\textbf{Typed decisions.}
+TypeSafe AI's Jev scores candidate answers in parallel and returns
+typed values with confidence scores~\cite{typesafe2026jev}.
+Laya~\cite{laya2026} supports several question types, including the
+binary questions we use for camera monitoring.
 
-\textbf{Efficient on-device transformers.}
-% Integer quantization \cite{jacob2018quant}; pruning
-% \cite{han2016deepcompression,michel2019heads}; early exit
-% \cite{teerapittayanon2016branchynet,xin2020deebert}; small LMs on CPU
-% \cite{qwen2025,llamacpp}.
-Integer quantization uses lower-precision values for neural network
-operations~\cite{jacob2018quant}. Pruning reduces the number of weights
-in the model~\cite{han2016deepcompression}. We remove whole feed-forward
-neurons and retrain the model. We quantize only the weights because
-dynamic quantization of activations caused the model to miss most
-emergencies in our test. These are tequniques that we picked up from 
-in-class lectures and readings, and we apply them to Laya on the \board{}.
+\textbf{Model compression.}
+Pruning reduces the number of weights in a model~\cite{han2016deepcompression}.
+Quantization can reduce the number of bits used to represent weights
+and activations~\cite{jacob2018quant}. We compared removing entire
+encoder layers with narrowing their feed-forward networks, then tested
+whether we could also quantize the activations.
 
-% =====================================================================
 \section{System Design}
 \label{sec:method}
-% GUIDE (~1.25 pages). Describe what you built well enough to reproduce.
 
 \begin{figure*}[t]
   \centering
@@ -215,143 +97,95 @@ in-class lectures and readings, and we apply them to Laya on the \board{}.
 \end{figure*}
 
 \subsection{Hardware Platform}
-% SRC: README.md -- UNO Q, 4-core ARM64, 3.6 GB usable RAM, no GPU;
-% Logitech C920 at 640x480. Give OS, ONNX Runtime version, thread count.
-% SRC: proposal slide 6; midterm slides 8 and 9.
 The \board{} runs Debian Linux on a Qualcomm ARM64 chip with 4\,GB of
 RAM. A Logitech C920 supplies $640 \times 480$ video. Both models run
 in ONNX Runtime 1.32 using four CPU threads, with CPU-only inference.
 
 \subsection{Perception Front-End and State Serializer}
-% SRC: state_genetation/README.md -- YOLO11n \cite{yolo11} + ByteTrack
-% \cite{zhang2022bytetrack}, 3 s windows, 1 s stride, frozen build_state().
-% Show one example state string. Say why the serializer is frozen
-% (train/deploy match).
-YOLO11n~\cite{yolo11} detects people, and ByteTrack~\cite{zhang2022bytetrack}
-assigns short-term track IDs. To build the training dataset, we process
-every second frame and start a new 3-second window every second. In the
-live benchmark, the board tracks five evenly spaced frames per window.
-We use the same serializer in both cases so Laya receives the same text
-format. It records people, tracked movement, proximity, detected objects,
-and overall motion. An example state is
+YOLO11n~\cite{yolo11} detects people and objects. ByteTrack~\cite{zhang2022bytetrack}
+assigns track IDs. For training we process every other frame and start
+a 3-second window each second. Shorter caption intervals yield one
+shorter window. The board samples five evenly spaced frames per live clip.
+The same serializer records the people count, movement, proximity,
+objects and overall motion in both settings. For example, one state reads
 \texttt{Window: 3s | People: 1 | track1: moving, top-left | Objects: none | Motion: low}.
 
 \subsection{Non-Autoregressive Decision Model}
-% Explain the Jev-style idea: all questions answered at once, typed
-% outputs, no text to parse. Laya: ModernBERT-large backbone (395M) +
-% decision head, 421M total \cite{laya2026}. Define the scoring rule.
-% SRC: Laya model card (huggingface.co/convaiinnovations/laya): sizes,
-% one forward pass, per-option [MASK] scoring, noul/choice/score types,
-% RLCD training. Check which details apply to the checkpoint you used.
 Laya~\cite{laya2026} has a ModernBERT-large encoder and a decision head,
-with about 421 million parameters in total. We fine-tune it in full
-precision for two epochs using soft cross-entropy and an encoder learning
-rate of $2.5\times10^{-5}$. At inference, Laya takes the serialized state
-and the three question definitions and scores all yes/no answers in one
-forward pass.
-% SRC: proposal slide 4 ("How Jev Works", Outputs).
-% CHECKED 2026-12-01 against the Laya model card and docs
-% (nandhakishorm.github.io/laya): Laya has exactly these three types,
-% "choice", "score", "noul" (no Box type; Jev 1.14 added Box).
-%  - Choice: matches. Laya docs: "picks one of several options".
-%  - Noul: matches in kind. Laya docs: "gives the probability that the
-%    answer is yes"; a boolean is noul >= 0.5.
-%  - Score: DOES NOT MATCH the slide wording. Laya docs: "places the state
-%    on a scale" (bounded integer levels, up to 10; e.g. 1.84 / 2.0), not a
-%    percentage. Jev docs: "Score the state on a rubric". Reword before
-%    submission.
-\begin{itemize}
-  \item Choice selects one of the supplied options.
-  \item Score rates the input on a bounded scale with integer levels.
-  \item Noul gives a Boolean yes/no decision.
-\end{itemize}
-% Example equation slot: probability of option k for question q.
+with about 421 million parameters in total. We save FP32 weights and configure
+fine-tuning for two epochs using soft cross-entropy and an encoder learning
+rate of $2.5\times10^{-5}$. For each question $q$ and state $s$, the
+decision head assigns logits $z_{q,k}$ to the two answers. We use
+Laya's binary (Noul) question type and predict yes when
 \begin{equation}
-  p(y_q = k \mid s, q) = \frac{\exp(z_{q,k}(s,q))}{\sum_{j\in\mathcal{C}_q}\exp(z_{q,j}(s,q))}
+  P_q(\mathrm{yes}\mid s) =
+  \frac{\exp(z_{q,\mathrm{yes}})}{\exp(z_{q,\mathrm{yes}})+\exp(z_{q,\mathrm{no}})}
+  \geq 0.5.
   \label{eq:score}
 \end{equation}
-Here, $s$ is the serialized camera state, $q$ is one of the three
-monitoring questions, and $\mathcal{C}_q$ is the set of possible answers
-to that question.
 
 \subsection{Training Data and Labels}
-% SRC: state_genetation/README.md.
-% Clip selection, how states were generated, how labels were made
-% (script / human / infill), splits by video, de-duplication.
 We ran YOLO11n and ByteTrack on 1,374 UCF-Crime videos and built 195,623
 text states. The 944 anomaly videos yielded 84,332 states, and the 430
-normal videos yielded 111,291. We assign each state one binary label for
-each monitoring question. After removing duplicate states, we used
-77,315 distinct states for training and validation and held out 8,590
-for testing.
+normal videos yielded 111,291. We used UCA caption intervals for the
+anomaly videos and processed the normal footage in chunks, sampling
+two unusually long videos.
+
+The training archive pairs each state with three binary answers.
+An earlier script assigned draft answers from the video's event class.
+Matching those drafts to the archive by exact state text, we found that
+80,404 of the 84,332 anomaly windows differed on at least one answer.
+The archive does not record how the final answers were assigned or
+whether anyone reviewed individual windows.
 
 \subsection{Compression for Deployment}
-% SRC: pin_training/quantize_encoder.py (dynamic INT8 of encoder MatMuls).
-% Describe each stage you applied: INT8, pruning (what: heads / layers /
-% weights, how much), early exit (where the exits are, exit criterion).
-Model A is the FP32 checkpoint exported to ONNX (1.6\,GB). For model B,
-we rank the feed-forward neurons in each of the 28 encoder layers by
-mean activation magnitude times outgoing weight norm. Keeping the top
-25\% in each layer leaves 252 million of the original 421 million
-parameters. We retrain B for two epochs on the combined training and
-validation sets using the original recipe.
+Model A is the fine-tuned FP32 model exported to ONNX. To build
+model B, we rank neurons in each of the 28 encoder feed-forward
+networks (FFNs) by mean absolute activation on 100 training states
+times the norm of the outgoing weights. Keeping the top 25\% per layer
+leaves 252 million of the original 421 million parameters. We use the same two-epoch
+configuration for retraining and export the model with INT8 weights and FP32
+activations. Section~\ref{sec:ablation} describes how we chose these settings.
 
-We first tried post-training dynamic INT8 quantization, which also
-quantizes activations and missed 20 of 25 emergencies in the ablation
-test (Sec.~\ref{sec:ablation}). The deployed B export stores INT8 weights
-with per-row scales and keeps activations in FP32. The ONNX file is
-264\,MB. Early exit was outside the scope of the compression study.
-
-% =====================================================================
 \section{Experimental Setup}
 \label{sec:setup}
-% GUIDE (~0.5 page).
 
 \subsection{Datasets}
 \begin{table}[t]
   \centering
-  \caption{Evaluation data. We randomly split distinct state strings
-  from a shared pool of 1,374 videos into training, validation, and test
-  sets. A rule assigns labels from each source video's event class.
-  Individual windows received no human review.}
+  \caption{Data used for fitting and evaluation. Counts for UCF-Crime
+  refer to distinct strings. The live session yielded 19 distinct
+  strings across 48 captures.}
   \label{tab:data}
   \begin{tabular}{@{}lrrl@{}}
     \toprule
-    Set & Source pool & States & Label source \\
+    Set & Inputs & Emergencies & Label source \\
     \midrule
-    Train + validation (unique)   & 1,374 videos & 77,315 & Project labels \\
-    Held-out test (unique)       & 1,374 videos & 8,590 & Project labels \\
-    Live benchmark (1 session)   & 6 scenes & 48 & Scene script \\
+    Train & 68,724 & 3,392 & Project archive \\
+    Validation & 8,591 & 424 & Project archive \\
+    Test & 8,590 & 424 & Project archive \\
+    Live & 48 & 8 & Scene script \\
     \bottomrule
   \end{tabular}
 \end{table}
+After deduplication, we randomly split 85,905 strings by stratifying
+on the three answers (Table~\ref{tab:data}). We selected the learning
+rate and epoch count on validation data, then used the combined
+77,315 training and validation states for both final fits.
+
 For the live benchmark, two actors staged six scenes in one room over
 two rounds. We recorded four 3\,s clips per scene per round. The scenes
 were an empty room, walking, standing still, running, a bag grab, and a
 staged scuffle.
 
 \subsection{Baselines and Prior Method}
-% GUIDE: the rubric needs at least one method FROM THE LITERATURE beyond a
-% naive baseline. Run every method on the same inputs and the same board.
-%  Naive baselines (pick 1--2): majority class; hand-written if-rules on
-%    the state fields; off-the-shelf Laya INT8 (bgoldfarb93/laya-int8);
-%    V1 Laya fine-tuned on UCA captions.
-%  Prior-method options (pick >= 1):
-%    (a) RECOMMENDED: LAVAD-style \cite{zanella2024lavad} autoregressive
-%        small LM (e.g. Qwen2.5-0.5B-Instruct \cite{qwen2025} via llama.cpp
-%        \cite{llamacpp}) prompted with the same text state + questions.
-%        Same input, same board: isolates autoregressive vs one pass.
-%        UNSURE: not tested whether this model or llama.cpp runs within
-%        the UNO Q's RAM alongside YOLO. Try it before committing to it.
-%    (b) Zero-shot NLI classifier \cite{yin2019zeroshot} (e.g. DistilBERT
-%        \cite{sanh2019distilbert}) on the same states.
-%    (c) Sultani et al. MIL \cite{sultani2018}: needs video features, so it
-%        is a weaker match for the text-state input.
-On the PC, we compare the full-precision Laya checkpoint fine-tuned on
-tracker states with base Laya and a four-field lookup rule. All three
-receive the same held-out state strings.
+We evaluated base Laya, a majority baseline and a lookup rule on
+the same test strings as model A. The majority answers were no
+emergency, expected activity and no intervention. The lookup rule
+groups training states by motion level, number of fast tracks, people
+count and whether any tracks are close. It returns the most frequent
+answer triple for each group and the overall mode for unseen groups.
 
-% SRC: midterm slides 6 and 7 (V1 = the "UCA" model, pin_training/).
 \textbf{\laya{} V1 (captions).} For this earlier model, we fine-tuned
 base Laya's encoder and decision heads in FP32 for four epochs on the
 same three monitoring questions. The dataset contained 1,510 cases with
@@ -364,58 +198,29 @@ and AI drafts supplied the labels, which still need independent human
 review.
 
 \subsection{Metrics and Measurement Protocol}
-% GUIDE: say exactly how each number is measured, so readers can repeat it.
 \textbf{Inference speed.}
-% Per-decision latency: mean, p50, p95, p99 over N runs after W warm-up
-% runs. Camera -> decision latency. Throughput: MEASURED sustained
-% decisions/s over a fixed run, not 1/latency. Thread count.
-% SRC: live_bench/live_bench.py, report.py, ticks.jsonl.
-% SRC: proposal slide 11; midterm slide 9.
-On the board, we log wall-clock time in milliseconds for capture,
-tracking and serialization, and Laya scoring. Each live capture records
-3\,s of video, averaging 12.9 frames/s across the session. The board
-tracks five evenly spaced frames to build the state, then model A scores
-it. To time the decision models alone, we replay the same 78 states
-through each model. These include 48 states from the live session and 30
-frozen test states. We load one model at a time in ONNX Runtime 1.32,
-use four threads, and make one warm-up call before timing the sequential
-decisions.
+We timed capture, tracking with serialization and model inference
+separately. The camera averaged 12.9 frames/s. Model A scored each
+live clip on the board. For a paired timing comparison, we loaded
+one model at a time, made one warm-up call and replayed the 48 live
+inputs and 30 frozen test inputs sequentially through each model.
 
 \textbf{Resource use.}
-% Peak RSS (e.g. /proc/<pid>/status VmHWM or psutil), model file size,
-% CPU utilization per core, board temperature, energy per decision
-% (USB power meter: mean power x latency, minus idle power).
-% UNSURE: energy and CPU % have not been measured anywhere in the repo
-% yet (slides 6 and 15 say "Not measured"). The power-meter method is a
-% suggestion and needs hardware the team may not have.
-% SRC: proposal slide 11.
 We record model file size, peak resident memory (\texttt{VmHWM}), and
-the highest SoC temperature read from sysfs. CPU utilization is process
-CPU time divided by elapsed wall time and normalized across all four
-cores. We report no energy measurements because the board has no power
-sensor and we had no external meter.
+the highest sampled chip temperature. For each model call we divide
+process CPU time by wall time and normalize across four cores.
+We had no external meter to measure energy per decision.
 
 \textbf{Accuracy after deployment.}
-% Initial model accuracy is NOT the focus. Report the CHANGE from the
-% reference model (FP32, host) to each deployed variant (on device):
-% delta accuracy, delta recall per question, decision flip rate
-% (share of inputs whose yes/no changes), optionally calibration
-% (ECE \cite{guo2017calibration}).
-% SRC: proposal slide 11.
-On the PC CPU, we run both deployed ONNX files on the full held-out test
-set and compare their predictions with the FP32 PyTorch checkpoint. We
-count changed yes/no decisions and compute the mean
-$|\Delta P(\text{yes})|$. To check agreement across devices, we also run
-30 frozen states through each ONNX file on the board and compare its 90
-answers with the PC's answers for the same file. The fine-tuned model's
-probabilities cluster near 0 and 1, and calibration temperatures stayed
-at 1.0. We did not compute expected calibration error (ECE).
+We compared both ONNX exports on the PC CPU with the FP32 PyTorch
+checkpoint. We counted changes in binary answers and averaged the
+absolute changes in $P(\mathrm{yes})$. For mean macro-F1 we averaged
+the yes and no F1 scores within each question, then averaged over the
+three questions. We also compared each export across devices on the
+30 frozen inputs and scored live responses against the scene script.
 
-% =====================================================================
 \section{Results}
 \label{sec:results}
-% GUIDE (~1.25 pages). Each subsection: one table or figure + 1 paragraph
-% that states the finding and the reason for it.
 
 \subsection{Inference Speed}
 \begin{table}[t]
@@ -440,43 +245,37 @@ at 1.0. We did not compute expected calibration error (ECE).
     \laya{} B, pruned INT8 (replay, 78)   & 8.27 & 7.05 & 12.75 \\
     \bottomrule
   \end{tabular}
-  % SRC: REPORT.md sections 3-4; live_bench/results/20261206T*.
 \end{table}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{../docs/media/chart_threads.png}
-  \caption{Median time for a three-question decision on an empty-room
-  input with one, two, and four ONNX Runtime threads. The Nov.\ 22 runs
+  \caption{Median time for a three-question decision on empty-room
+  scenes with one, two, and four ONNX Runtime threads. The Nov.\ 22 runs
   tested the caption-trained (UCA) and base Laya INT8 models.}
   \label{fig:threads}
 \end{figure}
-In the live run with model A, Laya took an average of 9.96\,s out of
-16.42\,s from camera to decision, about 61\% of the total. The board
-tracked five of the roughly 39 frames in each clip. Dividing those five
-frames by the mean processing time of 3.43\,s gives about 1.5 tracked
-frames per second.
+Laya accounted for 61\% of the mean live latency
+(Table~\ref{tab:speed}). The first tracking call took 12.35\,s,
+pulling the mean above the 95th percentile.
 
-On the same 78 replay states, model B's median was 7.1\,s, about 55\% of
-A's 12.8\,s. On the 48 states from live captures alone, the replay
-medians were 6.1\,s for B and 11.3\,s for A. Adding B's replay median
-to the live medians for capture and tracking, about 3.0\,s and 3.2\,s,
-gives an estimated 12\,s from camera to decision for B.
+During replay, B cut median scoring time by 45\%. Input selection
+affected both models. On the 48 live inputs the medians were 11.26\,s
+for A and 6.14\,s for B, compared with 20.85\,s and 10.78\,s on the
+30 frozen inputs. Adding B's 6.14\,s to the live capture and tracking
+medians gives a rough estimate of 12.4\,s for the full pipeline.
+Only A ran end to end.
 
-Figure~\ref{fig:threads} compares the earlier models at different thread
-counts. Dividing the one-thread median by the four-thread median gives a
-speedup of about 3.6 for both models, or 90\% of the ideal fourfold
-speedup. In the earlier live benchmark with longer prose inputs, the
-caption-trained model took 7.8\,s per decision and base Laya INT8 took
-16.5\,s.
+In the earlier thread sweep (Fig.~\ref{fig:threads}), both models
+ran about $3.6\times$ as fast with four threads as with one.
 
 \subsection{Resource Utilization}
 \begin{table}[t]
   \centering
   \caption{Resource use on the \board{} (3.6\,GB usable RAM). The full
   pipeline adds the 10\,MiB YOLO11n file. RAM is peak resident memory.
-  Load time includes warm-up. CPU utilization is process CPU time divided
-  by elapsed time and normalized across four cores. Energy was not measured.}
+  Load includes Laya warm-up. CPU is median utilization during
+  Laya calls, including in the live row.}
   \label{tab:resources}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrrr@{}}
@@ -490,21 +289,16 @@ caption-trained model took 7.8\,s per decision and base Laya INT8 took
     \bottomrule
   \end{tabular}
 \end{table}
-During replay, peak resident memory fell from 2,150\,MiB for A to
-1,228\,MiB for B. The 922\,MiB difference is 43\% of A's peak. B took
-21.2\,s to load and warm up, about half of A's 43.0\,s. Its 264\,MiB
-file is about one-sixth the size of A's 1,608\,MiB file. The file size
-fell more than peak memory because ONNX Runtime uses FP32 activations.
-The full camera pipeline with A peaked at 2,318\,MiB across 48 captures.
-The board stayed below 61 degrees Celsius without throttling.
+Compression cut peak replay memory by 922\,MiB (43\%) and roughly
+halved startup time (Table~\ref{tab:resources}). The model file shrank
+by 84\%. Peak memory also includes runtime allocations and FP32 tensors.
 
 \subsection{Accuracy Change After On-Device Deployment}
 \begin{table}[t]
   \centering
-  \caption{Accuracy after deployment. The PC ran the full held-out set
-  of 8,590 states. The board answered three questions for each of 30
-  frozen states. We compared the 90 answers from each ONNX file on the
-  board with the answers from that same file on the PC.}
+  \caption{PC scores on 8,590 test states and board agreement on 30
+  frozen inputs. Flips use the PyTorch checkpoint as reference.
+  Mismatches compare the same ONNX file across devices.}
   \label{tab:degradation}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrr@{}}
@@ -520,22 +314,15 @@ The board stayed below 61 degrees Celsius without throttling.
     \bottomrule
   \end{tabular}
 \end{table}
-On the PC, the 8,590 held-out states yielded 25,770 decisions, three per
-state. For each question, we average the F1 scores for the yes and no
-classes, then average those three question scores to get the model's
-mean macro-F1. Model A scored 0.9996 overall, with 0.9994 for emergency,
-0.9996 for expected activity, and 1.0000 for employee intervention.
-Its ONNX export matched all 25,770 answers from the FP32 PyTorch
-checkpoint. Model B raised the mean macro-F1 to 0.9998 by correcting
-A's two expected-activity errors. B answered that question correctly
-on every test state. Both models caught all 424 held-out emergencies.
+Model A scored 0.9994 macro-F1 for emergencies, 0.9996 for expected
+activity and 1.0000 for employee intervention. Its ONNX export matched
+every PyTorch answer (Table~\ref{tab:degradation}). B corrected A's two
+expected-activity errors. Both models caught all 424 labeled emergencies
+and raised one false alarm among 8,166 negatives.
 
-For each decision, we take the absolute difference between the two
-models' probabilities of answering yes. The average difference between
-B and the FP32 reference was 0.00008. On the board, each model agreed
-with its PC counterpart on all 90 decisions. Across those comparisons,
-the largest difference in the probability of answering yes was at most
-0.0001.
+The mean absolute change in $P(\mathrm{yes})$ from the PyTorch
+checkpoint to B was 0.00008. Across devices, the largest recorded
+difference for either export was at most 0.0001.
 
 \textbf{Live captures.} The models agreed on all 48 captures, with A
 running live and B scoring the captured states in replay. Both answered
@@ -548,18 +335,21 @@ the last scuffle capture, when both models marked the activity unexpected
 and requested an employee. Both missed the emergency in all eight scuffle
 captures.
 
-The serializer describes a scuffle as two people moving close to each
-other for 3\,s, a description that matches many states labeled normal
-in training. Both the FP32 and compressed models showed this limitation
-of the text states and their training labels. The live benchmark demo is
-available at \url{https://youtu.be/uzhIl3M7noE}.
+\textbf{Tracking on the same clips.} When we processed every saved
+frame on the PC, only 14 of 48 strings matched the board's five-frame
+descriptions exactly. Proximity agreed on 47 clips, people count on
+44, motion on 32, track speeds on 31 and object classes on 22.
+The board recorded a bag in just one of eight bag grabs. Two scuffle
+clips produced the same string as an empty room, with no people,
+objects or motion. The demo is at \url{https://youtu.be/uzhIl3M7noE}.
 
-\subsection{Comparison with Prior Work}
+\subsection{Baseline Comparisons}
 \begin{table}[t]
   \centering
-  \caption{Baselines. Latency is the median time per decision on the
-  \board{} with four threads. $^\dagger$The Nov.\ 22 runs used prose
-  inputs and different scenes, so only latency is comparable.}
+  \caption{PC test scores, median board inference time and accuracy
+  per live question. A and B timings use replay. $^\dagger$November
+  INT8 runs used prose and different scenes, with 42 of 54 captures
+  scored after excluding transitions.}
   \label{tab:prior}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrr@{}}
@@ -567,7 +357,7 @@ available at \url{https://youtu.be/uzhIl3M7noE}.
     Method & Params & Latency & Test & Live \\
            &        & (s)     & macro-F1 & correct \\
     \midrule
-    Always ``normal''        & --    & --   & --     & 72\% \\
+    Always ``normal''        & --    & --   & 0.4683 & 72\% \\
     Four-field lookup rule   & --    & --   & 0.9455 & -- \\
     Base \laya{}             & 421M  & 16.5$^\dagger$ & 0.2833 & 46\%$^\dagger$ \\
     \laya{} V1 (captions)    & 421M  & 7.8$^\dagger$  & --     & 62\%$^\dagger$ \\
@@ -576,22 +366,17 @@ available at \url{https://youtu.be/uzhIl3M7noE}.
     \bottomrule
   \end{tabular}
 \end{table}
-Fine-tuning on tracker states raised mean macro-F1 from 0.2833 for base
-Laya to 0.9996 for A. The four-field lookup rule reached 0.9455, so a
-simple rule could reproduce much of the drafted labeling. B had the
-lowest median latency of the Laya variants we tested on the board.
-A comparison with an autoregressive language model on the board remains
-future work.
+The lookup rule missed two emergencies but raised 83 false
+alarms, compared with one for A. Base Laya missed 330 emergencies
+(Table~\ref{tab:prior}). The November runs provide historical context.
+The different inputs prevent a controlled speed or accuracy comparison
+with A and B.
 
-% =====================================================================
 \section{Ablation Study}
 \label{sec:ablation}
-To build model~B, we compared pruning feed-forward neurons with removing
-whole layers, measured what changed after retraining, and tested several
-INT8 schemes. For the pruning comparison, we tested each variant before
-retraining on the same 300 states, 15 of which were emergencies. The
-model answered three questions per state, for a total of 900 decisions.
-A flip is an answer that differs from the unpruned model's answer.
+We first varied FFN width and encoder depth, then retrained the
+selected model and compared quantization schemes. All F1 scores below
+are mean macro-F1. Flips count answers that differ from model A.
 
 \subsection{What to Prune (FFN Width vs.\ Layers)}
 \begin{table}[t]
@@ -621,36 +406,23 @@ A flip is an answer that differs from the unpruned model's answer.
   \end{tabular}}
 
 \end{table}
-Keeping 50\% of the feed-forward neurons changed 1 of 900 decisions,
-and keeping 35\% changed 10 (Table~\ref{tab:abl-prune}). At 25\%, the
-model changed 27 answers and still caught all 15 emergencies. At 15\%,
-it missed 10 of the 15. We chose 25\%, the smallest variant that caught
-every emergency in the sample, and checked it again after retraining.
-Feed-forward networks account for about two thirds of the weights in
-each layer, so pruning their neurons removes a large share of the
-model's weights. Many of those neurons contributed little on this
-task, where the inputs follow a fixed template.
+We kept 25\% of the neurons per layer because this was the smallest
+model that caught all 15 emergencies (Table~\ref{tab:abl-prune}).
+Keeping only 15\% missed ten. The FFNs account for roughly two thirds
+of each layer's weights.
 
-Removing six layers left 348 million parameters and changed 84 decisions.
-Keeping 35\% of the feed-forward neurons left fewer parameters (275
-million) and changed only 10 decisions. Removing 12 layers changed 571
-decisions and flagged every non-emergency as an emergency. The variant
-that removed eight layers and kept 60\% of the feed-forward neurons
-missed all 15 emergencies. It had 259 million parameters, close to the
-252 million in the variant that kept every layer and caught every
-emergency. That gap points to layer removal as the main cause of failure.
-
-To select layers for removal, we ranked them by cosine similarity, a
-measure of how closely their input and output vectors point in the same
-direction. A high average similarity was a poor guide to what the model
-could spare. Even a layer that makes small changes on average can do
-work the model needs. We did not test removing layers one at a time.
+We chose layers to drop by ranking the cosine similarity between
+their input and output vectors. Dropping six high-similarity layers
+changed 84 of 900 answers. Keeping 35\% of each FFN changed only ten
+and used 73 million fewer parameters. At similar sizes, the hybrid
+model missed every emergency while the 25\% FFN model caught all 15.
+We did not isolate the effect of each individual layer.
 
 \subsection{Retraining After Pruning}
 \begin{table}[t]
   \centering\footnotesize
   \caption{Results for the variant keeping 25\% of the feed-forward
-  neurons before and after two epochs of retraining on the combined
+  neurons before and after retraining on the combined
   training and validation sets. The two pruned runs used different test
   samples. The flip rate is the share of answers that changed relative
   to the unpruned model.}
@@ -667,17 +439,11 @@ work the model needs. We did not test removing layers one at a time.
     \bottomrule
   \end{tabular}}
 \end{table}
-Before retraining, the pruned model changed 27 of 900 answers in the
-smaller sample, a flip rate of 3.0\%. After retraining, it changed 2 of
-25,770 answers on the full test set, a rate of 0.008\%. It reached
-0.9998 macro-F1 and caught all 424 emergencies. Both changed answers
-were corrections on the expected-activity question, as reported with
-Table~\ref{tab:degradation}.
-
-Retraining adjusts the weights of the remaining neurons. It also refits
-the temperature parameter that rescales confidence scores because pruning
-had shifted the calibration. We retrained only the 25\% variant, so the
-recovery possible for the other variants is unknown.
+The retrained FP32 model differed from A on two of 25,770 answers
+(Table~\ref{tab:abl-retrain}). The two flip rates use different samples, so their difference
+only approximates the effect of retraining. We refit the
+temperature parameters during retraining. They remained close to
+1.0. We did not retrain the other variants.
 
 \subsection{Quantization Scheme}
 \begin{table}[t]
@@ -703,9 +469,9 @@ recovery possible for the other variants is unknown.
 On the same 500 states, both simulated variants reproduced every answer
 from the retrained FP32 model, including the variant that quantized the
 51-million-parameter embedding table. Dynamic INT8 also rounds
-activations during inference. Large activation values in the transformer
-made that rounding distort the output, and the dynamic variant missed
-20 of 25 emergencies (Table~\ref{tab:abl-quant}).
+activations during inference. It missed 20 of 25 emergencies and
+raised 110 false alarms among 475 negatives (Table~\ref{tab:abl-quant}).
+We did not isolate the cause of these errors.
 
 For model~B, we store the quantized weights as integers with a separate
 scale for each output row. We set that scale by dividing the largest
@@ -715,80 +481,101 @@ During inference, ONNX Runtime multiplies the stored integers by their
 scales to recover the same FP32 values used in the simulation. The
 activations, scorer, and action-head output layers stay in FP32.
 
-The stored model shrank from 1.6\,GB to 264\,MB. Peak replay memory fell
-from 2,150\,MiB to 1,228\,MiB. The file shrank more than peak memory
-because ONNX Runtime converts the weights back to FP32 for execution.
+\textbf{Limits of these ablations.} We used subsets of the test
+split to choose the pruning ratio and quantization scheme. Those states
+also contribute to B's full test score, so that score is not an
+independent evaluation of model selection. We ran each configuration
+once with a fixed ranking criterion, uniform pruning ratios across
+layers and one retraining recipe.
 
-\paragraph{Limits of these ablations.} The pruning sweep used 300 states
-with 15 emergencies, and the quantization comparison used 500 states with
-25 emergencies. Those samples let us rank the tested variants. We also
-evaluated the chosen configuration on the full held-out test set
-(Table~\ref{tab:degradation}), which measures agreement with the project's
-labels. Establishing safety in live use requires evidence beyond those
-tests. We ran each configuration once with one seed, so we have no estimate
-of variation across runs. We kept the neuron ranking criterion, the use
-of a uniform pruning ratio across layers, and the retraining recipe fixed.
-
-
-% =====================================================================
 \section{Discussion and Limitations}
 \label{sec:discussion}
-% GUIDE (~0.3 page). Be honest: label quality (script / AI-draft labels),
-% small live test set, identical states across classes, what a text state
-% cannot see, vendor claims about Jev that you did not test, what would
-% change on a different board.
-% SRC: midterm slide 10.
-The text state describes people, their movement, and nearby objects. It
-leaves out actions such as fighting and hazards such as guns or fire.
-In the live benchmark, a bag grab or a scuffle could look like ordinary
-movement in the text state. Both models gave a normal response on 15
-of the 16 captures from those two scenes. The benchmark covered one
-session in one room with two actors.
+The board and PC agreed on all 90 answers per model when given
+identical strings. The camera pipeline can lose information before
+Laya sees it. When an empty room and a scuffle produce the same text,
+a classifier that sees only that text must give both the same answer.
+Our staged test covered one room and two actors in one session.
 
-We label each window using its source video's event class. Individual
-windows received no human review. The random split is by distinct state
-string, so overlapping windows from the same video can appear in both
-training and testing. The held-out macro-F1 of 0.9998 measures how well
-the model reproduces those labels. Incident detection on unseen source
-videos remains untested.
-\begin{itemize}
-  \item \textbf{TODO} Run B through the live camera pipeline to measure camera-to-decision latency and peak RAM. The current 12\,s latency is a replay-based estimate.
-  \item \textbf{TODO} Measure energy per decision for A and B with an external power meter.
-  \item \textbf{TODO} Run an autoregressive baseline on the board using the same states and questions.
-\end{itemize}
+The test scores measure agreement with the archived labels. Overlapping
+windows from the same video can appear in different splits. Even after
+excluding test strings that matched a fitting or calibration string
+once digits were masked, A scored 0.9998 on the remaining 5,964 states.
+That check still allows shared source videos. Generalization to unseen
+recordings remains untested.
 
+We have yet to measure B's end-to-end latency and peak memory with the
+camera running, measure energy per decision or compare against an
+autoregressive model on the same board and inputs.
 
-% =====================================================================
 \section{Conclusion}
 \label{sec:conclusion}
-% GUIDE (3--4 sentences): what you built, the main numbers, next step.
-We fine-tuned Laya on text states from YOLO11n and ByteTrack and ran the
-full camera-to-decision pipeline on an \board{}. On 8,590 held-out states,
-the fine-tuned checkpoint scored 0.9996 mean macro-F1, compared with
-0.2833 for base Laya and 0.9455 for the lookup rule.
+Compression cut median scoring time by 45\% on the \board{} in replay.
+The two models gave identical answers on the staged captures, including
+the same missed emergencies. A mean macro-F1 of 0.9998 against the
+project's labels therefore gives little assurance that the compressed
+model can recognize a scuffle. We would next label individual windows
+by hand and test whether adding pose keypoints helps distinguish a
+scuffle from ordinary movement in previously unseen videos.
 
-We pruned 75\% of the feed-forward neurons, retrained the model, and
-stored its weights in INT8. In replay on the board, median decision time
-fell from 12.8\,s to 7.1\,s, peak memory fell by 43\%, and the model
-file shrank to about one-sixth of its original size. The compressed
-model reached 0.9998 mean macro-F1 on the held-out set. Each model gave
-the same 90 answers on the board as it did on the PC.
-
-For the next test, we would label individual windows by hand and add
-features such as pose keypoints to the text state. That would let us
-test whether the model can distinguish actions like a scuffle from
-ordinary movement.
-
-% =====================================================================
 \section*{AI Use Disclosure}
-% Replace the bracketed prompts with details that reflect actual use.
-We used [AI tool and model or version, if known] to [describe the tasks it assisted with] in [identify the affected parts of the project or manuscript]. We [describe how we reviewed, edited, or verified the AI-assisted work].
+AI assistatance was used in a variety of ways throughout the completion of this project.
+We used a mix of Anthropic Claude and OpenAI Codex. For coding, the tools were used to 
+to generate boilerplate code, keep clean outputs, suggest edits for existing code, help with debugging, 
+and served as a watchdog during runs for training and evaluation to make incremental commits to prevent progress loss. 
+For the deliverables the tools were used to help beautify powerpoint presentations, generate tables and graphs, check
+spelling and clarity of writing, as well as help stitch together clips for the demo video.
 
-% =====================================================================
-% Prints every entry in references.bib while drafting.
-% DELETE before submission so only cited works appear.
-\nocite{*}
-\bibliographystyle{IEEEtran}
-\bibliography{references}
+All outputs were verified by the authors and no outputs were used verbatim.
+The authors take full responsibility for the content of this paper and the deliverables.
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{sultani2018real}
+W.~Sultani, C.~Chen, and M.~Shah, ``Real-world anomaly detection in
+  surveillance videos,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and
+  Pattern Recognition (CVPR)}, 2018.
+
+\bibitem{yuan2024uca}
+T.~Yuan, X.~Zhang, K.~Liu, B.~Liu, C.~Chen, J.~Jin, and Z.~Jiao, ``Towards
+  surveillance video-and-language understanding: New dataset, baselines, and
+  challenges,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}, 2024.
+
+\bibitem{zanella2024lavad}
+L.~Zanella, W.~Menapace, M.~Mancini, Y.~Wang, and E.~Ricci, ``Harnessing large
+  language models for training-free video anomaly detection,'' in \emph{Proc.
+  IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2024.
+
+\bibitem{typesafe2026jev}
+D.~Almeida, ``Introducing {System One Models} \& {Jev},'' TypeSafe AI Blog,
+  Sep. 2026, accessed Dec. 1, 2026. [Online]. Available:
+  \url{https://typesafe.ai/blog/introducing-system-one-models-and-jev}
+
+\bibitem{laya2026}
+{ConvAI Innovations}, ``Laya: a non-autoregressive decision model,''
+  \url{https://huggingface.co/convaiinnovations/laya}, model card, accessed
+  Dec. 2026.
+
+\bibitem{han2016deepcompression}
+S.~Han, H.~Mao, and W.~J. Dally, ``Deep compression: Compressing deep neural
+  networks with pruning, trained quantization and {Huffman} coding,'' in
+  \emph{Proc. Int. Conf. Learning Representations (ICLR)}, 2016.
+
+\bibitem{jacob2018quant}
+B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam, and
+  D.~Kalenichenko, ``Quantization and training of neural networks for efficient
+  integer-arithmetic-only inference,'' in \emph{Proc. IEEE/CVF Conf. Computer
+  Vision and Pattern Recognition (CVPR)}, 2018.
+
+\bibitem{yolo11}
+G.~Jocher and J.~Qiu, ``{Ultralytics YOLO11},''
+  \url{https://github.com/ultralytics/ultralytics}, 2024.
+
+\bibitem{zhang2022bytetrack}
+Y.~Zhang, P.~Sun, Y.~Jiang, D.~Yu, F.~Weng, Z.~Yuan, P.~Luo, W.~Liu, and
+  X.~Wang, ``{ByteTrack}: Multi-object tracking by associating every detection
+  box,'' in \emph{Proc. European Conf. Computer Vision (ECCV)}, 2022.
+
+\end{thebibliography}
 
 \end{document}
