@@ -49,6 +49,12 @@ the description either way.
 6. Titles: use the "Lower Third" style for the scene names only if the scene cards aren't on screen.
 7. Share → File → 1080p, Quality High → `demo.mp4`.
 
+### Or edit the cut as text
+
+`live_bench/cut.json` lists every segment in order (cards with their text, clips with trims and holds, stills).
+Edit it, then `.venv/bin/python live_bench/cut.py` rebuilds `yt/demo.mp4` in under a minute. Format: the docstring
+of `live_bench/cut.py`.
+
 ### Or with ffmpeg only (no voice-over)
 
 Charts to 1920×1080 video clips (white background, 6 s each), then join them after the highlights

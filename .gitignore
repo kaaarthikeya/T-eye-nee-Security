@@ -40,14 +40,9 @@ state_genetation/compression/runs/
 state_genetation/videos/
 
 # LaTeX build files (paper/main.pdf and the sources stay tracked)
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.fdb_latexmk
-paper/*.fls
-paper/*.log
-paper/*.out
-paper/*.synctex.gz
+paper/*
+!main_V2.tex
+!main_V2.pdf
 
 # Claude Code local settings
 .claude/
