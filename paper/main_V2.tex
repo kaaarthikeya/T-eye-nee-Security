@@ -420,11 +420,12 @@ at 1.0. We did not compute expected calibration error (ECE).
 \subsection{Inference Speed}
 \begin{table}[t]
   \centering
-  \caption{Latency on the \board{}, 4 threads. Live: 48 captures with
-  model A. Replay: the same 78 states through each model.}
+  \caption{Latency on the \board{} with four threads. Model A ran live
+  on 48 captures. Both models replayed the same 78 states. The p50 is
+  the median, and the p95 is the 95th percentile.}
   \label{tab:speed}
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lrrrr@{}}
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
     Stage / model & Mean & p50 & p95 \\
                   & (s) & (s) & (s) \\
@@ -433,7 +434,7 @@ at 1.0. We did not compute expected calibration error (ECE).
     YOLO11n + ByteTrack + state (5 fr.)   & 3.43 & 3.23 & 3.32 \\
     \laya{} A, FP32 (live)                & 9.96 & 9.42 & 13.34 \\
     \midrule
-    Camera $\rightarrow$ decision (A)     & 16.42 & 16.01 & 19.82 \\
+    Camera to decision (A)               & 16.42 & 16.01 & 19.82 \\
     \midrule
     \laya{} A, FP32 (replay, 78)          & 15.54 & 12.79 & 26.12 \\
     \laya{} B, pruned INT8 (replay, 78)   & 8.27 & 7.05 & 12.75 \\
@@ -445,24 +446,43 @@ at 1.0. We did not compute expected calibration error (ECE).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{../docs/media/chart_threads.png}
-  \caption{Latency vs.\ ONNX Runtime threads for the earlier caption-trained
-  (UCA) and base Laya INT8 models, empty-room input (Nov.\ 22 run).}
+  \caption{Median time for a three-question decision on an empty-room
+  input with one, two, and four ONNX Runtime threads. The Nov.\ 22 runs
+  tested the caption-trained (UCA) and base Laya INT8 models.}
   \label{fig:threads}
 \end{figure}
-Laya occupies a significant portion of the pipeline: 59\% of the 16\,s from camera to decision with model A. Pruning and INT8 weights cut its median from 12.8\,s to 7.1\,s (0.55$\times$) on the same states. On the 48 live states alone B needs 6.1\,s against 11.3\,s for A, so a live run with B would take about 12\,s; B was replayed, not run live. Tracking runs at $\sim$1.5 frames/s, which is why the board tracks only 5 of the $\sim$45 frames in each window. Latency scales well with threads (Fig.~\ref{fig:threads}): 1 $\rightarrow$ 4 threads is 3.6$\times$ faster, 90\% of linear. For comparison, the earlier caption-trained model ran at 7.8\,s and base Laya INT8 at 16.5\,s per decision on longer prose inputs.
+In the live run with model A, Laya took an average of 9.96\,s out of
+16.42\,s from camera to decision, about 61\% of the total. The board
+tracked five of the roughly 39 frames in each clip. Dividing those five
+frames by the mean processing time of 3.43\,s gives about 1.5 tracked
+frames per second.
+
+On the same 78 replay states, model B's median was 7.1\,s, about 55\% of
+A's 12.8\,s. On the 48 states from live captures alone, the replay
+medians were 6.1\,s for B and 11.3\,s for A. Adding B's replay median
+to the live medians for capture and tracking, about 3.0\,s and 3.2\,s,
+gives an estimated 12\,s from camera to decision for B.
+
+Figure~\ref{fig:threads} compares the earlier models at different thread
+counts. Dividing the one-thread median by the four-thread median gives a
+speedup of about 3.6 for both models, or 90\% of the ideal fourfold
+speedup. In the earlier live benchmark with longer prose inputs, the
+caption-trained model took 7.8\,s per decision and base Laya INT8 took
+16.5\,s.
 
 \subsection{Resource Utilization}
 \begin{table}[t]
   \centering
-  \caption{Resource use on the \board{} (3.6\,GB usable RAM). File sizes
-  in MiB; the pipeline adds YOLO11n (10\,MB). RAM is peak resident memory; load includes warm-up. CPU is process time over wall
-  time across 4 cores. Energy was not measured.}
+  \caption{Resource use on the \board{} (3.6\,GB usable RAM). The full
+  pipeline adds the 10\,MiB YOLO11n file. RAM is peak resident memory.
+  Load time includes warm-up. CPU utilization is process CPU time divided
+  by elapsed time and normalized across four cores. Energy was not measured.}
   \label{tab:resources}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrrr@{}}
     \toprule
     Model & File & RAM & CPU & Load & Temp. \\
-          & (MB) & (MB) & (\%) & (s) & ($^\circ$C) \\
+          & (MiB) & (MiB) & (\%) & (s) & ($^\circ$C) \\
     \midrule
     A, FP32 (replay)       & 1608 & 2150 & 99 & 43.0 & 56.5 \\
     B, pruned INT8 (replay) & 264  & 1228 & 99 & 21.2 & 60.9 \\
@@ -470,21 +490,27 @@ Laya occupies a significant portion of the pipeline: 59\% of the 16\,s from came
     \bottomrule
   \end{tabular}
 \end{table}
-Peak resident memory during replay was 2,150\,MB for A and 1,228\,MB for B. The full camera pipeline with A peaked at 2,318\,MB across 48 captures. In replay, B uses 43\% less memory, loads twice as fast and its file is 6$\times$ smaller. B's file shrinks more than its memory because ONNX Runtime keeps activations in FP32. The board stayed below 61\,$^\circ$C, with no throttling.
+During replay, peak resident memory fell from 2,150\,MiB for A to
+1,228\,MiB for B. The 922\,MiB difference is 43\% of A's peak. B took
+21.2\,s to load and warm up, about half of A's 43.0\,s. Its 264\,MiB
+file is about one-sixth the size of A's 1,608\,MiB file. The file size
+fell more than peak memory because ONNX Runtime uses FP32 activations.
+The full camera pipeline with A peaked at 2,318\,MiB across 48 captures.
+The board stayed below 61 degrees Celsius without throttling.
 
 \subsection{Accuracy Change After On-Device Deployment}
 \begin{table}[t]
   \centering
-  \caption{Accuracy after deployment. Host rows: full held-out test set
-  (8,590 states). Device rows: 30 frozen states $\times$ 3 questions
-  replayed on the board and compared with the PC's answers for the same
-  file.}
+  \caption{Accuracy after deployment. The PC ran the full held-out set
+  of 8,590 states. The board answered three questions for each of 30
+  frozen states. We compared the 90 answers from each ONNX file on the
+  board with the answers from that same file on the PC.}
   \label{tab:degradation}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Variant (where run) & Macro-F1 & Emerg. & Flips & Board \\
-                        &          & missed & vs.\ A & $\neq$ PC \\
+    Variant (where run) & Macro-F1 & Emerg. & Flips & Board/PC \\
+                        &          & missed & vs.\ A & mismatches \\
     \midrule
     A, FP32 PyTorch (host, ref.)  & 0.9996 & 0/424 & --       & -- \\
     A, FP32 ONNX (host)           & 0.9996 & 0/424 & 0/25,770 & -- \\
@@ -494,16 +520,46 @@ Peak resident memory during replay was 2,150\,MB for A and 1,228\,MB for B. The 
     \bottomrule
   \end{tabular}
 \end{table}
-The host-side held-out test contains 8,590 distinct states and 25,770 binary decisions. The tracker-state checkpoint reached mean macro-F1 of 0.9996, compared with 0.2833 for base Laya and 0.9455 for the lookup rule. Per-question macro-F1 was 0.9994 for emergency, 0.9996 for expected activity, and 1.0000 for employee intervention. Compression did not cost accuracy. B flipped 2 of 25,770 decisions, both on the expected-activity question, and B answers that question correctly on every test state, so both flips corrected the two errors A made there. The mean $|\Delta P(\text{yes})|$ against A is $8\times10^{-5}$. On the board, both models reproduced the PC's answers on all 90 decisions (max $|\Delta P| \le 10^{-4}$).
+On the PC, the 8,590 held-out states yielded 25,770 decisions, three per
+state. For each question, we average the F1 scores for the yes and no
+classes, then average those three question scores to get the model's
+mean macro-F1. Model A scored 0.9996 overall, with 0.9994 for emergency,
+0.9996 for expected activity, and 1.0000 for employee intervention.
+Its ONNX export matched all 25,770 answers from the FP32 PyTorch
+checkpoint. Model B raised the mean macro-F1 to 0.9998 by correcting
+A's two expected-activity errors. B answered that question correctly
+on every test state. Both models caught all 424 held-out emergencies.
 
-\textbf{Live.} Both models gave identical answers on all 48 live captures and were right on 106 of 144 (74\%): every answer in the four normal scenes, 8/24 for the bag grab and 2/24 for the scuffle. Yet 47 of 48 answers were ``normal'' (no emergency, expected, no employee needed), and always answering ``normal'' scores 104/144. On the final scuffle capture, both models marked the activity unexpected and requested an employee. These two answers account for the entire gain over the baseline. Both models missed the emergency on all eight scuffle captures. A staged scuffle becomes ``two people moving, close for 3\,s'', which matches many normal training states. This limit is in the state and the labels; compression did not cause it. The live benchmark demo is available at \url{https://youtu.be/uzhIl3M7noE}.
+For each decision, we take the absolute difference between the two
+models' probabilities of answering yes. The average difference between
+B and the FP32 reference was 0.00008. On the board, each model agreed
+with its PC counterpart on all 90 decisions. Across those comparisons,
+the largest difference in the probability of answering yes was at most
+0.0001.
+
+\textbf{Live captures.} The models agreed on all 48 captures, with A
+running live and B scoring the captured states in replay. Both answered
+106 of 144 questions correctly (74\%). They got every answer right in
+the four normal scenes, 8 of 24 in the bag grab, and 2 of 24 in the
+scuffle. On 47 captures both models gave the same normal response
+(no emergency, expected activity, no employee needed). Always giving
+that response would score 104 of 144. The entire difference came from
+the last scuffle capture, when both models marked the activity unexpected
+and requested an employee. Both missed the emergency in all eight scuffle
+captures.
+
+The serializer describes a scuffle as two people moving close to each
+other for 3\,s, a description that matches many states labeled normal
+in training. Both the FP32 and compressed models showed this limitation
+of the text states and their training labels. The live benchmark demo is
+available at \url{https://youtu.be/uzhIl3M7noE}.
 
 \subsection{Comparison with Prior Work}
 \begin{table}[t]
   \centering
-  \caption{Baselines. Latency: median per decision on the \board{}, 4
-  threads. $^\dagger$Nov.\ 22 run with prose inputs and a different scene
-  set, so only the speed is comparable.}
+  \caption{Baselines. Latency is the median time per decision on the
+  \board{} with four threads. $^\dagger$The Nov.\ 22 runs used prose
+  inputs and different scenes, so only latency is comparable.}
   \label{tab:prior}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lrrrr@{}}
@@ -520,19 +576,29 @@ The host-side held-out test contains 8,590 distinct states and 25,770 binary dec
     \bottomrule
   \end{tabular}
 \end{table}
-Fine-tuning on tracker states lifts Laya from 0.28 to 0.9996 macro-F1, above the lookup rule (0.9455) that shows how easy the drafted labels are. On the board, B is faster than every earlier Laya variant. We did not run an autoregressive language model on the board, so that comparison remains future work.
+Fine-tuning on tracker states raised mean macro-F1 from 0.2833 for base
+Laya to 0.9996 for A. The four-field lookup rule reached 0.9455, so a
+simple rule could reproduce much of the drafted labeling. B had the
+lowest median latency of the Laya variants we tested on the board.
+A comparison with an autoregressive language model on the board remains
+future work.
 
 % =====================================================================
 \section{Ablation Study}
 \label{sec:ablation}
-We ablate the three compression choices behind model~B: what to prune (feed-forward width or whole layers), whether to retrain after pruning, and which INT8 scheme to use. Each study changes one factor. Unless stated otherwise, pruned variants are scored \emph{without} retraining on the same 300 test states (15 emergencies, 900 decisions), and ``flips'' counts decisions that differ from the unpruned model.
+To build model~B, we compared pruning feed-forward neurons with removing
+whole layers, measured what changed after retraining, and tested several
+INT8 schemes. For the pruning comparison, we tested each variant before
+retraining on the same 300 states, 15 of which were emergencies. The
+model answered three questions per state, for a total of 900 decisions.
+A flip is an answer that differs from the unpruned model's answer.
 
 \subsection{What to Prune (FFN Width vs.\ Layers)}
 \begin{table}[t]
   \centering\footnotesize
-  \caption{Ablation A: pruning target, before retraining, on 300 test
-  states (15 emergencies, 900 decisions). $^{\dagger}$Labeled all 285
-  non-emergencies as emergencies.}
+  \caption{Pruning results before retraining on 300 test states,
+  including 15 emergencies. The variant with 12 layers removed labeled
+  all 285 non-emergencies as emergencies.}
   \label{tab:abl-prune}
   \setlength{\tabcolsep}{3pt}
   \resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
@@ -548,23 +614,46 @@ We ablate the three compression choices behind model~B: what to prune (feed-forw
     FFN 15\% kept             & 229M & 0.674 & 10/15 & 141 \\
     \midrule
     Drop 6 layers             & 348M & 0.877 & 0/15  & 84  \\
-    Drop 12 layers$^{\dagger}$ & 274M & 0.234 & 0/15  & 571 \\
+    Drop 12 layers            & 274M & 0.234 & 0/15  & 571 \\
     \midrule
-    Drop 8 + FFN 60\%      & 259M & 0.601 & 15/15 & 109 \\
+    Drop 8, keep FFN 60\%     & 259M & 0.601 & 15/15 & 109 \\
     \bottomrule
   \end{tabular}}
 
 \end{table}
-As shown in Table~\ref{tab:abl-prune}, FFN pruning degrades gradually: keeping 50\% and 35\% of the neurons changes 1 and 10 of 900 decisions, and 25\% changes 27 while still catching every emergency. At 15\% the model misses 10 of 15 emergencies. We chose 25\% as the smallest variant that kept all emergencies, which puts it close to the collapse point and makes verification after retraining necessary. The feed-forward networks hold about two thirds of each layer's weights, so cutting them saves the most, and many neurons contribute little on this templated task.
+Keeping 50\% of the feed-forward neurons changed 1 of 900 decisions,
+and keeping 35\% changed 10 (Table~\ref{tab:abl-prune}). At 25\%, the
+model changed 27 answers and still caught all 15 emergencies. At 15\%,
+it missed 10 of the 15. We chose 25\%, the smallest variant that caught
+every emergency in the sample, and checked it again after retraining.
+Feed-forward networks account for about two thirds of the weights in
+each layer, so pruning their neurons removes a large share of the
+model's weights. Many of those neurons contributed little on this
+task, where the inputs follow a fixed template.
 
-Removing layers does far more damage per parameter saved (Table~\ref{tab:abl-prune}). Dropping 6 layers (348M) flips 84 decisions, while FFN 35\% (275M) flips 10 with fewer parameters left, and dropping 12 layers destroys the model. Combining 8 dropped layers with a 60\% FFN (259M) misses all 15 emergencies although its size is close to FFN 25\% (252M), which misses none, so the failure comes from the layer removal and not from the parameter count. Layers were ranked by the cosine similarity between their input and output, and that ranking was a poor guide: a layer that changes its input little on average can still perform computation the model needs. We did not test removing layers one at a time.
+Removing six layers left 348 million parameters and changed 84 decisions.
+Keeping 35\% of the feed-forward neurons left fewer parameters (275
+million) and changed only 10 decisions. Removing 12 layers changed 571
+decisions and flagged every non-emergency as an emergency. The variant
+that removed eight layers and kept 60\% of the feed-forward neurons
+missed all 15 emergencies. It had 259 million parameters, close to the
+252 million in the variant that kept every layer and caught every
+emergency. That gap points to layer removal as the main cause of failure.
+
+To select layers for removal, we ranked them by cosine similarity, a
+measure of how closely their input and output vectors point in the same
+direction. A high average similarity was a poor guide to what the model
+could spare. Even a layer that makes small changes on average can do
+work the model needs. We did not test removing layers one at a time.
 
 \subsection{Retraining After Pruning}
 \begin{table}[t]
   \centering\footnotesize
-  \caption{Ablation B: the chosen variant (FFN 25\%) before and after
-  retraining with the original recipe (train + validation, 2 epochs).
-  The two rows use different test samples, so flips are given as rates.}
+  \caption{Results for the variant keeping 25\% of the feed-forward
+  neurons before and after two epochs of retraining on the combined
+  training and validation sets. The two pruned runs used different test
+  samples. The flip rate is the share of answers that changed relative
+  to the unpruned model.}
   \label{tab:abl-retrain}
   \setlength{\tabcolsep}{3pt}
   \resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
@@ -578,14 +667,24 @@ Removing layers does far more damage per parameter saved (Table~\ref{tab:abl-pru
     \bottomrule
   \end{tabular}}
 \end{table}
-Table~\ref{tab:abl-retrain} shows that retraining cuts the flip rate from 27 of 900 decisions (3.0\%) to 2 of 25,770 (0.008\%) and brings macro-F1 to 0.9998 with no missed emergencies on the full test set. The remaining neurons adapt to the loss of the removed ones, and retraining also refits the temperature calibration that pruning had shifted. The two remaining flips are the ones analyzed with Table~\ref{tab:degradation}. Only the chosen variant was retrained, so we cannot say how much of the gap the other variants would recover.
+Before retraining, the pruned model changed 27 of 900 answers in the
+smaller sample, a flip rate of 3.0\%. After retraining, it changed 2 of
+25,770 answers on the full test set, a rate of 0.008\%. It reached
+0.9998 macro-F1 and caught all 424 emergencies. Both changed answers
+were corrections on the expected-activity question, as reported with
+Table~\ref{tab:degradation}.
+
+Retraining adjusts the weights of the remaining neurons. It also refits
+the temperature parameter that rescales confidence scores because pruning
+had shifted the calibration. We retrained only the 25\% variant, so the
+recovery possible for the other variants is unknown.
 
 \subsection{Quantization Scheme}
 \begin{table}[t]
   \centering\footnotesize
-  \caption{Ablation C: quantization of the retrained pruned model.
-  ``Simulated'' rounds weights to INT8 values and stores them as FP32,
-  which tests accuracy only.}
+  \caption{Quantization results for the retrained pruned model.
+  Simulated runs round the weights as INT8, then rescale them and store
+  the result in FP32. These runs test accuracy with the rounded weights.}
   \label{tab:abl-quant}
   \setlength{\tabcolsep}{3pt}
   \resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
@@ -595,15 +694,40 @@ Table~\ref{tab:abl-retrain} shows that retraining cuts the flip rate from 27 of 
     \midrule
     Retrained FP32 (PyTorch)           & 500   & 1.0000 & 0/25  \\
     Simulated INT8 weights             & 500   & 1.0000 & 0/25  \\
-    Simulated INT8 + emb.              & 500   & 1.0000 & 0/25  \\
-    Dynamic INT8 (W + act.)            & 500   & 0.4261 & 20/25 \\
+    Simulated INT8 with embeddings    & 500   & 1.0000 & 0/25  \\
+    Dynamic INT8 (weights, activations) & 500 & 0.4261 & 20/25 \\
     Weight-only INT8 (B)              & 8,590 & 0.9998 & 0/424 \\
     \bottomrule
   \end{tabular}}
 \end{table}
-Table~\ref{tab:abl-quant} shows that rounding only the weights is harmless: both simulated variants, including the one that also quantizes the 51M-parameter embedding table, flipped no decisions. ONNX Runtime's dynamic quantization also rounds activations at run time and missed 20 of 25 emergencies, because a few very large activation values in the transformer do not survive 8-bit rounding. We therefore stored INT8 weights with a scale per output row and kept activations and the scorer and action-head output layers in FP32, which has the same arithmetic as the validated simulation. Because ONNX Runtime converts the weights back to FP32 for execution, the file shrinks from 1.6\,GB to 264\,MB but peak replay memory falls only from 2,150\,MB to 1,228\,MB.
+On the same 500 states, both simulated variants reproduced every answer
+from the retrained FP32 model, including the variant that quantized the
+51-million-parameter embedding table. Dynamic INT8 also rounds
+activations during inference. Large activation values in the transformer
+made that rounding distort the output, and the dynamic variant missed
+20 of 25 emergencies (Table~\ref{tab:abl-quant}).
 
-\paragraph{Limits of these ablations.} Studies A and C use 300 and 500 test states with 15 and 25 emergencies, so they rank the options but cannot prove safety; the chosen model was confirmed on the full test set (Table~\ref{tab:degradation}). Each configuration was run once with one seed, so we report no variance. We did not ablate the neuron-importance criterion, a per-layer pruning ratio, or the retraining recipe.
+For model~B, we store the quantized weights as integers with a separate
+scale for each output row. We set that scale by dividing the largest
+absolute weight in the row by 127, with a small positive minimum. We
+divide each weight by the scale and round it to the nearest integer.
+During inference, ONNX Runtime multiplies the stored integers by their
+scales to recover the same FP32 values used in the simulation. The
+activations, scorer, and action-head output layers stay in FP32.
+
+The stored model shrank from 1.6\,GB to 264\,MB. Peak replay memory fell
+from 2,150\,MiB to 1,228\,MiB. The file shrank more than peak memory
+because ONNX Runtime converts the weights back to FP32 for execution.
+
+\paragraph{Limits of these ablations.} The pruning sweep used 300 states
+with 15 emergencies, and the quantization comparison used 500 states with
+25 emergencies. Those samples let us rank the tested variants. We also
+evaluated the chosen configuration on the full held-out test set
+(Table~\ref{tab:degradation}), which measures agreement with the project's
+labels. Establishing safety in live use requires evidence beyond those
+tests. We ran each configuration once with one seed, so we have no estimate
+of variation across runs. We kept the neuron ranking criterion, the use
+of a uniform pruning ratio across layers, and the retraining recipe fixed.
 
 
 % =====================================================================
