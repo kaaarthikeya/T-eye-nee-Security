@@ -310,19 +310,25 @@ with per-row scales and keeps activations in FP32. The ONNX file is
 \subsection{Datasets}
 \begin{table}[t]
   \centering
-  \caption{Evaluation data. Project labels are drafted from each source video's event class by a rule; no human reviewed individual windows.}
+  \caption{Evaluation data. We randomly split distinct state strings
+  from a shared pool of 1,374 videos into training, validation, and test
+  sets. A rule assigns labels from each source video's event class.
+  Individual windows received no human review.}
   \label{tab:data}
   \begin{tabular}{@{}lrrl@{}}
     \toprule
-    Set & Videos & States & Label source \\
+    Set & Source pool & States & Label source \\
     \midrule
-    Train + validation (unique)   & 1,374$^\ast$ & 77,315 & Project labels \\
-    Held-out test (unique)       & 1,374$^\ast$ & 8,590 & Project labels \\
+    Train + validation (unique)   & 1,374 videos & 77,315 & Project labels \\
+    Held-out test (unique)       & 1,374 videos & 8,590 & Project labels \\
     Live benchmark (1 session)   & 6 scenes & 48 & Scene script \\
     \bottomrule
   \end{tabular}
 \end{table}
-Before de-duplication, the generated source pool contains 195,623 windows: 84,332 from 944 anomaly videos and 111,291 from 430 normal videos. The Train + validation and Held-out test rows report 77,315 and 8,590 distinct state strings, respectively. $^\ast$The split is random over distinct strings, so both sets draw on the same 1,374 videos. The live benchmark is one session in one room with two actors: six scenes (empty, walking, standing still, running, grabbing a bag, a staged scuffle), four 3\,s captures per scene, two rounds.
+For the live benchmark, two actors staged six scenes in one room over
+two rounds. We recorded four 3\,s clips per scene per round. The scenes
+were an empty room, walking, standing still, running, a bag grab, and a
+staged scuffle.
 
 \subsection{Baselines and Prior Method}
 % GUIDE: the rubric needs at least one method FROM THE LITERATURE beyond a
@@ -341,18 +347,20 @@ Before de-duplication, the generated source pool contains 195,623 windows: 84,33
 %        \cite{sanh2019distilbert}) on the same states.
 %    (c) Sultani et al. MIL \cite{sultani2018}: needs video features, so it
 %        is a weaker match for the text-state input.
-The host-side baselines are the original base Laya checkpoint and a four-field lookup rule evaluated on the held-out state strings. The tracker-state checkpoint is full-precision Laya fine-tuned on the project states.
+On the PC, we compare the full-precision Laya checkpoint fine-tuned on
+tracker states with base Laya and a four-field lookup rule. All three
+receive the same held-out state strings.
 
 % SRC: midterm slides 6 and 7 (V1 = the "UCA" model, pin_training/).
-\textbf{\laya{} V1 (captions).} Starting model: original Laya. Update
-encoder + decision heads; 4 epochs; FP32. Three monitoring decisions:
-Emergency? Expected activity? Employee intervention? Training source: UCA
-event descriptions (1,414 cases, 4,000 labeled decisions) and synthetic
-context scenarios (96 cases, 288 labeled decisions); total 1,510 cases,
-4,288 labeled decisions. Check timestamps and remove duplicate
-descriptions. Split by source video and exclude unknown labels. Add
-opening hours, authorization and calendar context in synthetic cases. The
-labels come from rules and AI drafts, so they still need independent human
+\textbf{\laya{} V1 (captions).} For this earlier model, we fine-tuned
+base Laya's encoder and decision heads in FP32 for four epochs on the
+same three monitoring questions. The dataset contained 1,510 cases with
+4,288 labeled decisions. UCA event descriptions accounted for 1,414 cases
+and 4,000 decisions. The other 96 cases were synthetic scenarios that
+added opening hours, authorization, and calendar context and supplied
+288 labeled decisions. We checked timestamps, removed duplicate
+descriptions, split by source video, and excluded unknown labels. Rules
+and AI drafts supplied the labels, which still need independent human
 review.
 
 \subsection{Metrics and Measurement Protocol}
@@ -363,9 +371,15 @@ review.
 % decisions/s over a fixed run, not 1/latency. Thread count.
 % SRC: live_bench/live_bench.py, report.py, ticks.jsonl.
 % SRC: proposal slide 11; midterm slide 9.
-On-device latency: Milliseconds per case measured on the actual target
-hardware, not just in a cloud/desktop environment. Camera acquisition, YOLO
-processing and Laya scoring are different rates. Each live capture records 3\,s of video at $\sim$15 frames/s, tracks 5 evenly spaced frames, builds the state and runs the model; we log each stage's wall time. Model speed is measured by \emph{replaying} the same 78 states (48 live + 30 frozen test states) through each model, one model in memory at a time, ONNX Runtime 1.32, 4 threads, after one warm-up call. Decisions run one after another, so throughput is the inverse of latency and is not reported separately.
+On the board, we log wall-clock time in milliseconds for capture,
+tracking and serialization, and Laya scoring. Each live capture records
+3\,s of video, averaging 12.9 frames/s across the session. The board
+tracks five evenly spaced frames to build the state, then model A scores
+it. To time the decision models alone, we replay the same 78 states
+through each model. These include 48 states from the live session and 30
+frozen test states. We load one model at a time in ONNX Runtime 1.32,
+use four threads, and make one warm-up call before timing the sequential
+decisions.
 
 \textbf{Resource use.}
 % Peak RSS (e.g. /proc/<pid>/status VmHWM or psutil), model file size,
@@ -375,8 +389,11 @@ processing and Laya scoring are different rates. Each live capture records 3\,s 
 % yet (slides 6 and 15 say "Not measured"). The power-meter method is a
 % suggestion and needs hardware the team may not have.
 % SRC: proposal slide 11.
-Resource footprint: Memory and power draw during inference---the binding
-constraint for an embedded deployment. We report the model file size, the process's peak resident memory (\texttt{VmHWM}), process CPU time over wall time, and the maximum SoC temperature from sysfs. Energy was not measured: the board has no power sensor and no external meter was available.
+We record model file size, peak resident memory (\texttt{VmHWM}), and
+the highest SoC temperature read from sysfs. CPU utilization is process
+CPU time divided by elapsed wall time and normalized across all four
+cores. We report no energy measurements because the board has no power
+sensor and we had no external meter.
 
 \textbf{Accuracy after deployment.}
 % Initial model accuracy is NOT the focus. Report the CHANGE from the
@@ -385,9 +402,14 @@ constraint for an embedded deployment. We report the model file size, the proces
 % (share of inputs whose yes/no changes), optionally calibration
 % (ECE \cite{guo2017calibration}).
 % SRC: proposal slide 11.
-Calibration (ECE): Expected Calibration Error, to
-confirm the model's reported confidence scores are trustworthy for
-automated decisions. Because the fine-tuned model's probabilities sit near 0 or 1 (calibration temperatures stayed at 1.0), we did not compute ECE. We count \emph{flipped decisions} and the mean $|\Delta P(\text{yes})|$ relative to the FP32 reference, on the full held-out test set (PC CPU, the exact ONNX file deployed), and the number of the 90 board answers that differ from the PC answers for the same file.
+On the PC CPU, we run both deployed ONNX files on the full held-out test
+set and compare their predictions with the FP32 PyTorch checkpoint. We
+count changed yes/no decisions and compute the mean
+$|\Delta P(\text{yes})|$. To check agreement across devices, we also run
+30 frozen states through each ONNX file on the board and compare its 90
+answers with the PC's answers for the same file. The fine-tuned model's
+probabilities cluster near 0 and 1, and calibration temperatures stayed
+at 1.0. We did not compute expected calibration error (ECE).
 
 % =====================================================================
 \section{Results}
@@ -427,7 +449,7 @@ automated decisions. Because the fine-tuned model's probabilities sit near 0 or 
   (UCA) and base Laya INT8 models, empty-room input (Nov.\ 22 run).}
   \label{fig:threads}
 \end{figure}
-Laya dominates the pipeline: 59\% of the 16\,s from camera to decision with model A. Pruning and INT8 weights cut its median from 12.8\,s to 7.1\,s (0.55$\times$) on the same states. On the 48 live states alone B needs 6.1\,s against 11.3\,s for A, so a live run with B would take about 12\,s; B was replayed, not run live. Tracking runs at $\sim$1.5 frames/s, which is why the board tracks only 5 of the $\sim$45 frames in each window. Latency scales well with threads (Fig.~\ref{fig:threads}): 1 $\rightarrow$ 4 threads is 3.6$\times$ faster, 90\% of linear. For comparison, the earlier caption-trained model ran at 7.8\,s and base Laya INT8 at 16.5\,s per decision on longer prose inputs.
+Laya occupies a significant portion of the pipeline: 59\% of the 16\,s from camera to decision with model A. Pruning and INT8 weights cut its median from 12.8\,s to 7.1\,s (0.55$\times$) on the same states. On the 48 live states alone B needs 6.1\,s against 11.3\,s for A, so a live run with B would take about 12\,s; B was replayed, not run live. Tracking runs at $\sim$1.5 frames/s, which is why the board tracks only 5 of the $\sim$45 frames in each window. Latency scales well with threads (Fig.~\ref{fig:threads}): 1 $\rightarrow$ 4 threads is 3.6$\times$ faster, 90\% of linear. For comparison, the earlier caption-trained model ran at 7.8\,s and base Laya INT8 at 16.5\,s per decision on longer prose inputs.
 
 \subsection{Resource Utilization}
 \begin{table}[t]
@@ -474,7 +496,7 @@ Peak resident memory during replay was 2,150\,MB for A and 1,228\,MB for B. The 
 \end{table}
 The host-side held-out test contains 8,590 distinct states and 25,770 binary decisions. The tracker-state checkpoint reached mean macro-F1 of 0.9996, compared with 0.2833 for base Laya and 0.9455 for the lookup rule. Per-question macro-F1 was 0.9994 for emergency, 0.9996 for expected activity, and 1.0000 for employee intervention. Compression did not cost accuracy. B flipped 2 of 25,770 decisions, both on the expected-activity question, and B answers that question correctly on every test state, so both flips corrected the two errors A made there. The mean $|\Delta P(\text{yes})|$ against A is $8\times10^{-5}$. On the board, both models reproduced the PC's answers on all 90 decisions (max $|\Delta P| \le 10^{-4}$).
 
-\textbf{Live.} Both models gave identical answers on all 48 live captures and were right on 106 of 144 (74\%): every answer in the four normal scenes, 8/24 for the bag grab and 2/24 for the scuffle. Yet 47 of 48 answers were ``normal'' (no emergency, expected, no employee needed), and always answering ``normal'' scores 104/144. On the final scuffle capture, both models marked the activity unexpected and requested an employee. These two answers account for the entire gain over the baseline. Both models missed the emergency on all eight scuffle captures. A staged scuffle becomes ``two people moving, close for 3\,s'', which matches many normal training states. This limit is in the state and the labels; compression did not cause it. The assembled demo is available in the local benchmark output (\path{live_bench/demo/20261206T193845Z_live_A_t4/yt/demo.mp4}).
+\textbf{Live.} Both models gave identical answers on all 48 live captures and were right on 106 of 144 (74\%): every answer in the four normal scenes, 8/24 for the bag grab and 2/24 for the scuffle. Yet 47 of 48 answers were ``normal'' (no emergency, expected, no employee needed), and always answering ``normal'' scores 104/144. On the final scuffle capture, both models marked the activity unexpected and requested an employee. These two answers account for the entire gain over the baseline. Both models missed the emergency on all eight scuffle captures. A staged scuffle becomes ``two people moving, close for 3\,s'', which matches many normal training states. This limit is in the state and the labels; compression did not cause it. The live benchmark demo is available at \url{https://youtu.be/uzhIl3M7noE}.
 
 \subsection{Comparison with Prior Work}
 \begin{table}[t]
@@ -498,7 +520,7 @@ The host-side held-out test contains 8,590 distinct states and 25,770 binary dec
     \bottomrule
   \end{tabular}
 \end{table}
-Fine-tuning on tracker states lifts Laya from 0.28 to 0.9996 macro-F1, above the lookup rule (0.9455) that shows how easy the drafted labels are. On the board, B is faster than every earlier Laya variant. We did not run an autoregressive language model on the board, so the comparison with a LAVAD-style method \cite{zanella2024lavad} remains future work.
+Fine-tuning on tracker states lifts Laya from 0.28 to 0.9996 macro-F1, above the lookup rule (0.9455) that shows how easy the drafted labels are. On the board, B is faster than every earlier Laya variant. We did not run an autoregressive language model on the board, so that comparison remains future work.
 
 % =====================================================================
 \section{Ablation Study}
