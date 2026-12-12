@@ -206,12 +206,11 @@ in-class lectures and readings, and we apply them to Laya on the \board{}.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.85\textwidth]{../docs/media/pipeline_frame_walking.jpg}
-  \caption{One live capture on the \board{}. Camera $\rightarrow$ YOLO11n +
-  ByteTrack (box) $\rightarrow$ text state (right) $\rightarrow$ Laya
-  $\rightarrow$ three yes/no answers with $P(\text{yes})$ (bottom), for the
-  FP32 model (A) and the pruned INT8 model (B). New in this work: the
-  tracker-state training data, the fine-tuned and compressed models, and
-  running the whole chain on the board.}
+  \caption{A walking scene captured on the \board{}. YOLO11n and
+  ByteTrack produce the tracked detection (box), and the serializer
+  builds the text state (right). The bottom panel shows Laya's three
+  yes/no answers and $P(\text{yes})$ for each. The FP32 model (A) ran live.
+  The pruned INT8 model (B) scored the saved state during replay.}
   \label{fig:arch}
 \end{figure*}
 
@@ -219,16 +218,23 @@ in-class lectures and readings, and we apply them to Laya on the \board{}.
 % SRC: README.md -- UNO Q, 4-core ARM64, 3.6 GB usable RAM, no GPU;
 % Logitech C920 at 640x480. Give OS, ONNX Runtime version, thread count.
 % SRC: proposal slide 6; midterm slides 8 and 9.
-\board{}: Arduino Uno with an added Qualcomm chip, capable of running
-Debian Linux on-device. Both models must run on a 4\,GB ARM64 target.
-Capture: $640 \times 480$ at $\sim$27 frames/s. Logitech C920 camera; Debian Linux; ONNX Runtime 1.32; four CPU threads; no GPU.
+The \board{} runs Debian Linux on a Qualcomm ARM64 chip with 4\,GB of
+RAM. A Logitech C920 supplies $640 \times 480$ video. Both models run
+in ONNX Runtime 1.32 using four CPU threads, with CPU-only inference.
 
 \subsection{Perception Front-End and State Serializer}
 % SRC: state_genetation/README.md -- YOLO11n \cite{yolo11} + ByteTrack
 % \cite{zhang2022bytetrack}, 3 s windows, 1 s stride, frozen build_state().
 % Show one example state string. Say why the serializer is frozen
 % (train/deploy match).
-YOLO11n \cite{yolo11} detects people and ByteTrack \cite{zhang2022bytetrack} assigns short-term track IDs. We process every second frame and build 3-second windows at 1-second intervals. The frozen serializer records people, tracked movement, proximity, detected objects, and overall motion; for example: \texttt{Window: 3s | People: 1 | track1: moving, top-left | Objects: none | Motion: low}. Freezing the serializer keeps training and deployment inputs consistent.
+YOLO11n~\cite{yolo11} detects people, and ByteTrack~\cite{zhang2022bytetrack}
+assigns short-term track IDs. To build the training dataset, we process
+every second frame and start a new 3-second window every second. In the
+live benchmark, the board tracks five evenly spaced frames per window.
+We use the same serializer in both cases so Laya receives the same text
+format. It records people, tracked movement, proximity, detected objects,
+and overall motion. An example state is
+\texttt{Window: 3s | People: 1 | track1: moving, top-left | Objects: none | Motion: low}.
 
 \subsection{Non-Autoregressive Decision Model}
 % Explain the Jev-style idea: all questions answered at once, typed
@@ -237,7 +243,12 @@ YOLO11n \cite{yolo11} detects people and ByteTrack \cite{zhang2022bytetrack} ass
 % SRC: Laya model card (huggingface.co/convaiinnovations/laya): sizes,
 % one forward pass, per-option [MASK] scoring, noul/choice/score types,
 % RLCD training. Check which details apply to the checkpoint you used.
-The checkpoint is a full-precision fine-tune of Laya \cite{laya2026}, using its ModernBERT-large encoder and decision head (about 421 million parameters). It takes a serialized state with the three question definitions and scores the yes/no answers in one forward pass. The checkpoint was fine-tuned for two epochs with soft cross-entropy; the encoder learning rate was $2.5\times10^{-5}$.
+Laya~\cite{laya2026} has a ModernBERT-large encoder and a decision head,
+with about 421 million parameters in total. We fine-tune it in full
+precision for two epochs using soft cross-entropy and an encoder learning
+rate of $2.5\times10^{-5}$. At inference, Laya takes the serialized state
+and the three question definitions and scores all yes/no answers in one
+forward pass.
 % SRC: proposal slide 4 ("How Jev Works", Outputs).
 % CHECKED 2026-12-01 against the Laya model card and docs
 % (nandhakishorm.github.io/laya): Laya has exactly these three types,
@@ -250,29 +261,46 @@ The checkpoint is a full-precision fine-tune of Laya \cite{laya2026}, using its 
 %    percentage. Jev docs: "Score the state on a rubric". Reword before
 %    submission.
 \begin{itemize}
-  \item \textbf{Choice:} Picks the best outcome from a set of defined
-  options.
-  \item \textbf{Score:} Places the input on a bounded scale of integer levels.
-  \item \textbf{Noul:} A boolean, typed yes / no decision.
+  \item Choice selects one of the supplied options.
+  \item Score rates the input on a bounded scale with integer levels.
+  \item Noul gives a Boolean yes/no decision.
 \end{itemize}
 % Example equation slot: probability of option k for question q.
 \begin{equation}
   p(y_q = k \mid s, q) = \frac{\exp(z_{q,k}(s,q))}{\sum_{j\in\mathcal{C}_q}\exp(z_{q,j}(s,q))}
   \label{eq:score}
 \end{equation}
-Here, $s$ is the serialized camera state, $q$ is one of the three monitoring questions, and $\mathcal{C}_q$ is its answer set. The model scores the answer options for each question.
+Here, $s$ is the serialized camera state, $q$ is one of the three
+monitoring questions, and $\mathcal{C}_q$ is the set of possible answers
+to that question.
 
 \subsection{Training Data and Labels}
 % SRC: state_genetation/README.md.
 % Clip selection, how states were generated, how labels were made
 % (script / human / infill), splits by video, de-duplication.
-We process 1,374 UCF-Crime source videos with YOLO11n and ByteTrack, producing 195,623 text states: 84,332 from 944 anomaly videos and 111,291 from 430 normal videos. Each state is paired with three binary targets: emergency, expected activity, and employee intervention. After deduplication, the model uses 77,315 distinct states for training and validation and 8,590 distinct states for held-out testing.
+We ran YOLO11n and ByteTrack on 1,374 UCF-Crime videos and built 195,623
+text states. The 944 anomaly videos yielded 84,332 states, and the 430
+normal videos yielded 111,291. We assign each state one binary label for
+each monitoring question. After removing duplicate states, we used
+77,315 distinct states for training and validation and held out 8,590
+for testing.
 
 \subsection{Compression for Deployment}
 % SRC: pin_training/quantize_encoder.py (dynamic INT8 of encoder MatMuls).
 % Describe each stage you applied: INT8, pruning (what: heads / layers /
 % weights, how much), early exit (where the exits are, exit criterion).
-Two models run on the board. \textbf{A} is the FP32 checkpoint exported to ONNX (1.6\,GB). \textbf{B} keeps the 25\% of feed-forward neurons in each of the 28 encoder layers with the highest importance (mean activation $\times$ outgoing weight norm), which leaves 252M of 421M parameters. It is then retrained with the same recipe (train + validation, 2 epochs) and exported with INT8 weights and per-row scales, keeping activations in FP32 (264\,MB). Post-training \emph{dynamic} INT8 quantization, which also quantizes activations, was tried first and failed (Sec.~\ref{sec:ablation}). Early exit was not tried.
+Model A is the FP32 checkpoint exported to ONNX (1.6\,GB). For model B,
+we rank the feed-forward neurons in each of the 28 encoder layers by
+mean activation magnitude times outgoing weight norm. Keeping the top
+25\% in each layer leaves 252 million of the original 421 million
+parameters. We retrain B for two epochs on the combined training and
+validation sets using the original recipe.
+
+We first tried post-training dynamic INT8 quantization, which also
+quantizes activations and missed 20 of 25 emergencies in the ablation
+test (Sec.~\ref{sec:ablation}). The deployed B export stores INT8 weights
+with per-row scales and keeps activations in FP32. The ONNX file is
+264\,MB. Early exit was outside the scope of the compression study.
 
 % =====================================================================
 \section{Experimental Setup}
