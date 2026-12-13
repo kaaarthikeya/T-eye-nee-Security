@@ -1,4 +1,4 @@
-"""Tracker-state training driver for Laya (implements data/training_plan.md).
+"""Tracker-state training driver for Laya (implements archive/training/training_plan.md).
 
 Modes (run from the repo root):
 
@@ -730,7 +730,7 @@ def cmd_prepare(args):
     if not budget["ok"]:
         raise SystemExit("tokenizer budget check failed: %s" % json.dumps(budget, indent=2))
 
-    manifest = {"plan": "data/training_plan.md", "input": {"path": str(data_path), "sha256": digest,
+    manifest = {"plan": "archive/training/training_plan.md", "input": {"path": str(data_path), "sha256": digest,
                                                          "source_rows": len(source)},
                 "distinct_states": len(by_text), "longest_state_chars": max_chars, "counts": counts,
                 "shared_states_between_splits": shared, "split_rule": "Random(0); triples sorted; texts sorted then "

@@ -107,7 +107,7 @@ The two halves of the data are cut up differently, because only the anomaly vide
 
 ## Training Laya on the states (2026-12-02)
 
-`train_tracker.py` implements [`training_plan.md`](data/training_plan.md): `prepare` (dedupe, 80/10/10
+`train_tracker.py` implements [`training_plan.md`](../archive/training/training_plan.md): `prepare` (dedupe, 80/10/10
 split, pinned base model), `pilot` (one small fit, save/reload, timings), `run` (LR × epoch sweep, final fit on
 train + val, test scoring, handoff folder) with a deadline. Input is `data/labeled/all_data.zip` →
 `all_data.jsonl` (the labeled states). `tracker_pin.json` lets `prepare` on another machine check it rebuilds the same split
@@ -116,13 +116,13 @@ and base model byte for byte.
 The driver reads [questions.json](questions.json) in board order. From this directory, use
 `python train_tracker.py prepare --run-dir runs/my-run` to extract and verify the data, build
 the split and download the pinned model. Use the same run directory for `pilot` and `run`.
-See the [training plan](data/training_plan.md) for dependencies, settings and deadline syntax.
+See the [training plan](../archive/training/training_plan.md) for dependencies, settings and deadline syntax.
 
 The frozen [tracker-dec02 handoff](tracker_handoff/tracker-dec02_handoff/tracker-dec02/) includes
 the report, splits, predictions and checkpoint config. The 1.69 GB weights are separate.
 The [test report](tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md) gives
 test mean macro-F1 0.9996 vs 0.2833 for base Laya and 0.9455 for the lookup rule. Board deployment and
-team handoff are covered in the [handoff guide](../docs/tracker_model_handoff.md).
+team handoff are covered in the [handoff guide](../archive/training/model_handoff.md).
 For ONNX export and the pruning and retraining commands, see [compression](compression/README.md).
 
 ## Settings (same for every CSV)
@@ -205,7 +205,6 @@ tracker_training/
 ├── tracker_pin.json        expected hashes of the prepared split and base model, checked by prepare
 ├── yolo11n.pt              detector weights
 ├── data/
-│   ├── training_plan.md   the training plan train_tracker.py implements
 │   ├── intervals/          inputs to interval_states.py
 │   ├── states/             outputs of interval_states.py, one CSV per download chunk
 │   └── labeled/            labeled states for training
@@ -220,4 +219,4 @@ tracker_training/
 | `intervals/labels1.csv` | Two-row test input |
 | `states/states_*.csv` | Outputs, see the status table |
 | `labeled/cleaned_data.csv` | The 84,332 anomaly states with the `label_states.py` draft labels and split |
-| `labeled/all_data.zip` | The labeled states used for training. Unzips to `all_data.jsonl` (gitignored, SHA-256 in `training_plan.md`); `train_tracker.py` unzips it itself if needed |
+| `labeled/all_data.zip` | The labeled states used for training. Unzips to `all_data.jsonl` (gitignored, SHA-256 in [the training plan](../archive/training/training_plan.md)); `train_tracker.py` unzips it itself if needed |

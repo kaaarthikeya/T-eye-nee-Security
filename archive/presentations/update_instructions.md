@@ -8,37 +8,37 @@ person will cut it down. Over-including is the goal; leaving a result out is the
 
 | | Path |
 |---|---|
-| Deck to start from (newest, teammates' v1, 28 slides) | `paper/690D_Final_Presentationv1.pptx` |
-| **Write the result to** | `paper/690D_Final_Presentation_v2.pptx` (new file; never overwrite v1 or the older `690D Final Presentation.pptx`) |
+| Deck to start from (newest, teammates' v1, 28 slides) | `archive/presentations/revision_1.pptx` |
+| **Write the result to** | `archive/presentations/revision_2.pptx` (new file; never overwrite v1 or the older `archive/presentations/initial.pptx`) |
 
 ## Read these first, in this order
 
 All paths from the repo root. Read them fully before touching the deck. Per `~/AGENTS.md`, read a
 PDF/PPTX through `markitdown <file> -o /tmp/<name>.md`, then read the `.md`.
 
-1. [`REPORT.md`](../REPORT.md): **the main results document.** It has one section per slide, every
+1. [`REPORT.md`](../../REPORT.md): **the main results document.** It has one section per slide, every
    number with its source, and the chart and GIF list.
-2. [`README.md`](../README.md): project summary, repo layout, where models live.
-3. [`paper/main_V2.tex`](../paper/main_V2.tex) (or `main_V2.pdf`): the filled final paper. It has the
+2. [`README.md`](../../README.md): project summary, repo layout, where models live.
+3. [`paper/main_V2.tex`](../../paper/main_V2.tex) (or `main_V2.pdf`): the filled final paper. It has the
    same numbers in paper form, plus ablation tables (compression stages, FFN vs layer pruning, 5 vs all
    tracked frames) and the limitations text.
-4. [`paper/main_V2.tex`](../paper/main_V2.tex): the teammates' pruning + quantization
+4. [`paper/main_V2.tex`](../../paper/main_V2.tex): the teammates' pruning + quantization
    study (slides 19–24 come from it).
-5. [`docs/architecture.md`](architecture.md): current pipeline, the Nov pipeline, method A/B designs.
-6. [`tracker_training/README.md`](../tracker_training/README.md): how the 195,623 training states were
+5. [`docs/architecture.md`](../../docs/architecture.md): current pipeline, the Nov pipeline, method A/B designs.
+6. [`tracker_training/README.md`](../../tracker_training/README.md): how the 195,623 training states were
    made, per-class counts, data caveats.
-7. [`tracker_training/data/training_plan.md`](../tracker_training/data/training_plan.md):
+7. [`archive/training/training_plan.md`](../../archive/training/training_plan.md):
    the training plan.
 8. `tracker_training/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md`: the
    trained model's test report (per-question tables, baselines, confusion counts).
-9. [`tracker_training/compression/README.md`](../tracker_training/compression/README.md): which code made
+9. [`tracker_training/compression/README.md`](../../tracker_training/compression/README.md): which code made
    model B; dynamic INT8 failed.
-10. [`experiments/caption_training/README.md`](../experiments/caption_training/README.md): the V1 (UCA caption) model and its known label issue.
-11. [`benchmark/RUNBOOK.md`](../benchmark/RUNBOOK.md) and [`benchmark/FORMATS.md`](../benchmark/FORMATS.md):
+10. [`experiments/caption_training/README.md`](../../experiments/caption_training/README.md): the V1 (UCA caption) model and its known label issue.
+11. [`benchmark/RUNBOOK.md`](../../benchmark/RUNBOOK.md) and [`benchmark/FORMATS.md`](../../benchmark/FORMATS.md):
     how the board benchmark was run (scenes, protocol) and what each logged field means.
-12. [`docs/tracker_model_handoff.md`](tracker_model_handoff.md): model facts (size, SHA, input format,
+12. [`archive/training/model_handoff.md`](../training/model_handoff.md): model facts (size, SHA, input format,
     calibration caveat).
-13. [`docs/youtube_demo_guide.md`](youtube_demo_guide.md): demo video assets and what each shows.
+13. [`docs/youtube_demo_guide.md`](../../docs/youtube_demo_guide.md): demo video assets and what each shows.
 
 Raw numbers, if you need to recompute or check: `benchmark/results/20261206T193845Z_live_A_t4/`
 (live), `benchmark/results/20261206T222854Z_replay_A_t4/` and `20261206T225119Z_replay_B_t4/` (replays),
@@ -88,14 +88,14 @@ slideshow mode). If a video is embedded, say so in the final summary: it makes t
 
 ```sh
 .venv/bin/pip install python-pptx        # not installed yet
-markitdown paper/690D_Final_Presentation_v2.pptx -o /tmp/v2.md   # check text after each pass
+markitdown archive/presentations/revision_2.pptx -o /tmp/v2.md   # check text after each pass
 ```
 
 Check visually: export to PDF with PowerPoint, rasterize, and look at every slide you touched.
 
 ```sh
 osascript -e 'tell application "Microsoft PowerPoint"
-  open POSIX file "'$PWD'/paper/690D_Final_Presentation_v2.pptx"
+  open POSIX file "'$PWD'/archive/presentations/revision_2.pptx"
   save active presentation in POSIX file "/tmp/v2.pdf" as save as PDF
   close active presentation saving no
 end tell'

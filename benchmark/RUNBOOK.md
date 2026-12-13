@@ -24,7 +24,7 @@ mkdir -p "$runs"
 ## 0. Board setup (once, ~20–35 min, unattended)
 
 The board needs a Python environment with Laya and ONNX Runtime in `~/laya-env/`.
-The [model handoff](../docs/tracker_model_handoff.md) covers the local model files.
+The [model handoff](../archive/training/model_handoff.md) covers the local model files.
 Check for `$bundles/tracker-dec02/fp32_onnx/` and `$bundles/yolo/yolo11n.onnx` first.
 Setup writes the survey to `benchmark/runs/board_survey.txt`, installs the tracker,
 copies the scripts and model, times the camera and replays the 30 frozen states.

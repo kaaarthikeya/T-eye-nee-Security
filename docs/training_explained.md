@@ -261,7 +261,7 @@ Details: `paper/main_V2.tex` and `REPORT.md` §4.
 
 | What | File |
 |---|---|
-| Training plan | `tracker_training/data/training_plan.md` |
+| Training plan | `archive/training/training_plan.md` |
 | Training code (pilot checks, budget, sweep, final fit) | `tracker_training/train_tracker.py` |
 | Labeling rule | `tracker_training/label_states.py` |
 | Results, baselines, sweep, pilot timings | `tracker_training/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md` |

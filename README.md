@@ -73,6 +73,8 @@ The first comparison should show **12.79 s vs 7.05 s**. See the [saved tables](b
 
 ## Datasets and model sources
 
+We used the [UCF-Crime video archive on Dropbox](https://www.dropbox.com/scl/fo/2aczdnx37hxvcfdo4rq4q/AOjRokSTaiKxXmgUyqdcI6k?rlkey=5bg7mxxbq46t7aujfch46dlvz&e=1&dl=0) (about 103 GB for the full ZIP). **You can skip this download** to reproduce the benchmark tables or retrain from the included labeled states. The [dataset project page](https://www.crcv.ucf.edu/research/real-world-anomaly-detection-in-surveillance-videos/) also lists downloads by part.
+
 | Source | How we used it | Files in this repository |
 |:--|:--|:--|
 | [UCF-Crime · UCF Computer Vision](https://www.crcv.ucf.edu/research/real-world-anomaly-detection-in-surveillance-videos/) | We processed 1,374 videos from the collection to generate 195,623 three-second descriptions. | [Generated states](tracker_training/data/states/) · [Labeled training archive](tracker_training/data/labeled/all_data.zip) |
@@ -92,6 +94,8 @@ To retrain from the labeled archive, follow the [tracker training guide](tracker
 | [Board benchmark](benchmark/RUNBOOK.md) | UNO Q setup, live capture, replay, [recorded runs](benchmark/results/) and [demo production](docs/youtube_demo_guide.md) |
 | [Caption training](experiments/caption_training/README.md) and [other experiments](experiments/README.md) | Earlier experiments, including the caption model that preceded tracker training |
 
-The repository excludes the ONNX bundles, full training checkpoint, source videos and raw clips from the final session. See the [model handoff](docs/tracker_model_handoff.md) for the expected files.
+For the original slides, training plan and deployment notes, see the [project archive](archive/README.md).
+
+The trained ONNX bundles, full checkpoint, UCF-Crime videos and raw clips from the final session are separate downloads or local files. See the [model handoff](archive/training/model_handoff.md) for the expected files.
 
 *ECE 690D · T-eye-nee Security · December 2026*

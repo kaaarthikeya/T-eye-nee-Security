@@ -5,7 +5,7 @@ The [published PC scores and reference answers](../../benchmark/results/pc/) fee
 `compression/runs/`. See the [board results](../../REPORT.md) and
 [paper, Section VI, Ablation Study](../../paper/main_V2.pdf#page=4).
 
-Run the examples from `tracker_training/` with the [training environment](../data/training_plan.md),
+Run the examples from `tracker_training/` with the [training environment](../../archive/training/training_plan.md),
 ONNX and ONNX Runtime. Relative arguments resolve from the directory where you invoke Python.
 Both paths need the separate 1.69 GB FP32 checkpoint at
 `tracker_handoff/tracker-dec02_checkpoint/tracker-dec02/final/checkpoint/`.
