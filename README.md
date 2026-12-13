@@ -1,4 +1,6 @@
-# On-device scene understanding on the Arduino UNO Q
+# T-eye-nee Security
+
+**On-device scene understanding on the Arduino UNO Q**
 
 **[Watch the demo](https://youtu.be/uzhIl3M7noE) · [Read the paper](paper/main_V2.pdf) · [Explore the results](REPORT.md) · [Run the benchmark](benchmark/RUNBOOK.md)**
 
@@ -96,6 +98,6 @@ To retrain from the labeled archive, follow the [tracker training guide](tracker
 
 For the original slides, training plan and deployment notes, see the [project archive](archive/README.md).
 
-The trained ONNX bundles, full checkpoint, UCF-Crime videos and raw clips from the final session are separate downloads or local files. See the [model handoff](archive/training/model_handoff.md) for the expected files.
+The fine-tuned Laya checkpoint and both ONNX bundles remain private. You can reproduce the published tables from the saved results or train your own model using the included labeled states. The [model handoff](archive/training/model_handoff.md) describes the expected files for deployment.
 
 *ECE 690D · T-eye-nee Security · December 2026*

@@ -1,4 +1,6 @@
-# Final report: Laya decisions from a camera on the Arduino UNO Q
+# T-eye-nee Security
+
+**Final report · Laya decisions from a camera on the Arduino UNO Q**
 
 ECE 690D · T-eye-nee Security · measured 2026-12-05 to 12-06. One section per slide. Every
 number links to the file it comes from (bottom of the page). Charts and GIFs are in
