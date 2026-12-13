@@ -19,32 +19,32 @@ PDF/PPTX through `markitdown <file> -o /tmp/<name>.md`, then read the `.md`.
 1. [`REPORT.md`](../REPORT.md): **the main results document.** It has one section per slide, every
    number with its source, and the chart and GIF list.
 2. [`README.md`](../README.md): project summary, repo layout, where models live.
-3. [`paper/main_V1.tex`](../paper/main_V1.tex) (or `main_V1.pdf`): the filled final paper. It has the
+3. [`paper/main_V2.tex`](../paper/main_V2.tex) (or `main_V2.pdf`): the filled final paper. It has the
    same numbers in paper form, plus ablation tables (compression stages, FFN vs layer pruning, 5 vs all
    tracked frames) and the limitations text.
-4. [`paper/pq report/report.tex`](../paper/pq%20report/report.tex): the teammates' pruning + quantization
+4. [`paper/main_V2.tex`](../paper/main_V2.tex): the teammates' pruning + quantization
    study (slides 19–24 come from it).
 5. [`docs/architecture.md`](architecture.md): current pipeline, the Nov pipeline, method A/B designs.
-6. [`state_genetation/README.md`](../state_genetation/README.md): how the 195,623 training states were
+6. [`tracker_training/README.md`](../tracker_training/README.md): how the 195,623 training states were
    made, per-class counts, data caveats.
-7. [`state_genetation/model_training_data/trainingPlanFinal.md`](../state_genetation/model_training_data/trainingPlanFinal.md):
+7. [`tracker_training/data/training_plan.md`](../tracker_training/data/training_plan.md):
    the training plan.
-8. `state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md`: the
+8. `tracker_training/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md`: the
    trained model's test report (per-question tables, baselines, confusion counts).
-9. [`state_genetation/compression/README.md`](../state_genetation/compression/README.md): which code made
+9. [`tracker_training/compression/README.md`](../tracker_training/compression/README.md): which code made
    model B; dynamic INT8 failed.
-10. [`pin_training/README.md`](../pin_training/README.md): the V1 (UCA caption) model and its known label issue.
-11. [`live_bench/RUNBOOK.md`](../live_bench/RUNBOOK.md) and [`live_bench/FORMATS.md`](../live_bench/FORMATS.md):
+10. [`experiments/caption_training/README.md`](../experiments/caption_training/README.md): the V1 (UCA caption) model and its known label issue.
+11. [`benchmark/RUNBOOK.md`](../benchmark/RUNBOOK.md) and [`benchmark/FORMATS.md`](../benchmark/FORMATS.md):
     how the board benchmark was run (scenes, protocol) and what each logged field means.
 12. [`docs/tracker_model_handoff.md`](tracker_model_handoff.md): model facts (size, SHA, input format,
     calibration caveat).
 13. [`docs/youtube_demo_guide.md`](youtube_demo_guide.md): demo video assets and what each shows.
 
-Raw numbers, if you need to recompute or check: `live_bench/results/20261206T193845Z_live_A_t4/`
-(live), `live_bench/results/20261206T222854Z_replay_A_t4/` and `20261206T225119Z_replay_B_t4/` (replays),
-`live_bench/results/20261122T*_policy_scenes/` (Nov V1 benchmark), and
-`state_genetation/compression/runs/B_test_metrics.json` (local, not in git).
-`python3 live_bench/report.py` regenerates every table (RUNBOOK §6).
+Raw numbers, if you need to recompute or check: `benchmark/results/20261206T193845Z_live_A_t4/`
+(live), `benchmark/results/20261206T222854Z_replay_A_t4/` and `20261206T225119Z_replay_B_t4/` (replays),
+`benchmark/results/20261122T*_policy_scenes/` (Nov V1 benchmark), and
+`benchmark/results/pc/B_test_metrics.json`.
+`python3 benchmark/report.py` regenerates every table (RUNBOOK §6).
 
 ## Media to place (all in `docs/media/`, all in git)
 
@@ -59,7 +59,7 @@ Raw numbers, if you need to recompute or check: `live_bench/results/20261206T193
 | `chart_threads.png` | Nov thread scaling 1/2/4 | V1 benchmarks |
 | `demo_1_empty.gif` … `demo_4_running.gif` | normal scenes, both models right | System Demonstration |
 | `demo_5_grab_bag_pickup.gif`, `demo_6_grab_bag_carry.gif`, `demo_7_scuffle_missed.gif`, `demo_8_scuffle_flagged.gif` | failure cases | Demo 2 / limitations |
-| `live_bench/demo/20261206T193845Z_live_A_t4/highlights.mp4` (local, 65 s) | the 8 picked captures with scene cards | embed or link on a demo slide |
+| `benchmark/demo/20261206T193845Z_live_A_t4/highlights.mp4` (local, 65 s) | the 8 picked captures with scene cards | embed or link on a demo slide |
 
 GIFs are 2–2.8 MB each. Inserted with python-pptx they appear as pictures (PowerPoint animates GIFs in
 slideshow mode). If a video is embedded, say so in the final summary: it makes the file ~14 MB bigger.
@@ -121,11 +121,11 @@ against its source while you work.
 | 8 | "System Demonstration", empty | Pipeline frame + the four normal-scene GIFs (2×2 grid) + one line per GIF. Explain the overlay: box = tracker, right panel = text state, bottom rows = A and B answers with P(yes), ✓/✗ vs expected. Link/embed `highlights.mp4`. Scenes and expected answers: RUNBOOK §2 table. |
 | 9–11 | Section dividers | Keep. |
 | 12–15 | V1 detail slides | Keep. On 15, "Still unmeasured: accuracy • calibration • p50/p95 • model file size • peak RAM": add a note or callout that these are now measured for the final model (slide 18). |
-| 16 | "V1 Limitations That Shaped the Final Design", body empty | Fill: (1) V1 trained on human captions but the board writes CV text → train on tracker states (C1 in the paper); (2) UCA labels left "emergency" blank for falls, so V1 never said emergency, even for a person lying still (emergency P ≈ 0.00–0.01; `pin_training/README.md`); (3) wording sensitivity: "no one for 18 minutes" → 0.99 vs "20 minutes" → 0.58; (4) the lying rule (box width > 1.3 × height) caught rolling on the floor in only 33% of captures; (3) and (4) are in `REPORT.md` §8; (5) context diagnostic 8/14 (57.1%) from the existing notes. Each point → the design response. |
+| 16 | "V1 Limitations That Shaped the Final Design", body empty | Fill: (1) V1 trained on human captions but the board writes CV text → train on tracker states (C1 in the paper); (2) UCA labels left "emergency" blank for falls, so V1 never said emergency, even for a person lying still (emergency P ≈ 0.00–0.01; `experiments/caption_training/README.md`); (3) wording sensitivity: "no one for 18 minutes" → 0.99 vs "20 minutes" → 0.58; (4) the lying rule (box width > 1.3 × height) caught rolling on the floor in only 33% of captures; (3) and (4) are in `REPORT.md` §8; (5) context diagnostic 8/14 (57.1%) from the existing notes. Each point → the design response. |
 | 17 | Section divider | Keep. |
 | 18 | "Final Benchmarks", empty | **Main new slide; split into 2–3.** (a) `chart_a_vs_b.png` + the A vs B table from `REPORT.md` §4 (median/p90 s, file, peak RSS, load, warm-up, CPU %, max °C). (b) `chart_latency.png` + the stage table from §3 (mean/p50/p95 for capture, track, model, camera → decision); estimate for B live ≈ 12 s, **marked as an estimate**. (c) Board = PC: 0/90 for A and B, max \|ΔP\| ≤ 0.0001. Energy: not measured (no meter, no sensor on the board). |
 | 19–23 | Pruning + quantization (teammates) | Keep. On 23, the last "Why" bullet ("file is smaller but not faster or lighter in memory") is contradicted by the board: B vs A is 0.55× time and 0.57× peak RAM. Add the board result and the caveat that pruned FP32 was never run on the board, so the gain can't be split between pruning and INT8. Mark the change. |
-| 24 | "Result, deliverable and caveats" | Replace the placeholders. File size: **264.2 MB** (`live_bench/results/20261206T225119Z_replay_B_t4/meta.json`, `size_mb`; 277,004,018 bytes). Emergency misses: **0/424 on the full 8,590-state test set** (score_onnx run on the real ONNX file, Mac CPU), not just 0/10. Caveat "Latency was not demonstrated … sasha will produce this result. It will be added" → the board numbers (7.05 s median, 12.07 s p90, 1,228 MB peak RSS, 14.2 s load). Caveat "full test set was run on PyTorch FP32 only" → no longer true for B. |
+| 24 | "Result, deliverable and caveats" | Replace the placeholders. File size: **264.2 MB** (`benchmark/results/20261206T225119Z_replay_B_t4/meta.json`, `size_mb`; 277,004,018 bytes). Emergency misses: **0/424 on the full 8,590-state test set** (score_onnx run on the real ONNX file, Mac CPU), not just 0/10. Caveat "Latency was not demonstrated … sasha will produce this result. It will be added" → the board numbers (7.05 s median, 12.07 s p90, 1,228 MB peak RSS, 14.2 s load). Caveat "full test set was run on PyTorch FP32 only" → no longer true for B. |
 | 25 | "Demo 2", empty | Failure cases: the four failure GIFs + `chart_accuracy_by_scene.png`. **Required message:** both models answered "normal" on 47 of 48 captures. 106/144 correct vs 104/144 for always answering "normal". Only capture 48 (scuffle) got "needs an employee". Reason: the text state turns a scuffle or a bag grab into "people moving, close together", which matches normal training states. Detection per scene (people count right: 8/8, 5/8, 5/8, 4/8, 3/8, 6/8; running never read as "moving fast"). |
 | 26 | Timeline: M4 "UNO Q validation" PENDING | M4 → COMPLETE. Fix M3's "Dynamic QInt8 ONNX export" → "FFN pruning + weight-only INT8". M4 items: final-model latency measured, peak RAM logged, live demonstration recorded (Dec 6). "Next evidence" → next steps (§ below). Dates: live session 2026-12-06, replays 2026-12-06, Nov benchmark 2026-11-22, tracker training 2026-12-02. |
 | 27 | Scope update | Completed: integrated pipeline live on the UNO Q, A and B on the board, demo video. Pending → the real open items: per-window human labels, a state that can describe actions (pose), B live, energy, an LLM baseline. |
@@ -137,7 +137,7 @@ Place them where they fit the story, and the person will drop what they don't wa
 
 1. **Training data**: 195,623 states from 1,374 UCF-Crime videos (84,332 anomaly / 111,291 normal),
    per-class table, example state string, data caveats (53% of anomaly states share text with another
-   class; 30% of normal states have no people). Source: `state_genetation/README.md`.
+   class; 30% of normal states have no people). Source: `tracker_training/README.md`.
 2. **The board benchmark protocol**: record once with A, replay 78 states per model; the 6 scenes ×
    4 captures × 2 rounds with expected answers (RUNBOOK §2). Why replay: one model in RAM at a time,
    same input for A and B.

@@ -3,20 +3,23 @@
 **Status 2026-12-06: done.** Part A (FP32 ONNX on the board) and part B (teammates' pruned + INT8 model) were
 both run on the board; results in [`REPORT.md`](../REPORT.md). Kept as the record of how it was handed over.
 
-Written 2026-12-02. Covers the model trained by `state_genetation/train_tracker.py` (plan in
-[`trainingPlanFinal.md`](../state_genetation/model_training_data/trainingPlanFinal.md)).
+Written 2026-12-02. Covers the model trained by `tracker_training/train_tracker.py` (plan in
+[`training_plan.md`](../tracker_training/data/training_plan.md)).
 
 ## Where to get it
 
-The trained run comes in two zips. Both unpack to the same `tracker-dec02/` folder, so unzip them
-into the same place. Every path below is relative to that `tracker-dec02/` folder.
+The handoff is already unpacked under `tracker_training/tracker_handoff/tracker-dec02_handoff/`.
+The pruning scripts expect the separate weights under `tracker_training/tracker_handoff/tracker-dec02_checkpoint/`.
+Each directory contains a `tracker-dec02/` tree. The following notes describe the original delivery.
 
 | Zip | Where | Size | Contents |
 |---|---|---:|---|
-| `tracker-dec02_handoff.zip` | in git: [`state_genetation/tracker_handoff/`](../state_genetation/tracker_handoff/) | 10 MB | `handoff/` (report, test predictions of all models, board sample + 90 FP32 reference answers, manifest with hashes), `data/` (frozen train/val/test splits, board sample, questions), `base_pin.json`, `manifest.json`, `final/final.json`, `final/checkpoint_fit_spec.json`, and `final/checkpoint/` **without** the weights (config, tokenizer, questions, train report) |
-| `tracker-dec02_checkpoint.zip` | **not in git** (too big): `<shared link — fill in>` | 1.69 GB | `final/checkpoint/` with `model.safetensors` |
+| `tracker-dec02_handoff.zip` | in git: [`tracker_training/tracker_handoff/`](../tracker_training/tracker_handoff/) | 10 MB | `handoff/` (report, test predictions of all models, board sample + 90 FP32 reference answers, manifest with hashes), `data/` (frozen train/val/test splits, board sample, questions), `base_pin.json`, `manifest.json`, `final/final.json`, `final/checkpoint_fit_spec.json`, and `final/checkpoint/` **without** the weights (config, tokenizer, questions, train report) |
+| `tracker-dec02_checkpoint.zip` | **not in git** (too big): `no public download supplied` | 1.69 GB | `final/checkpoint/` with `model.safetensors` |
 
-Check the weights after unzipping:
+The original manifest lists the full training run, including pilot and sweep outputs omitted from the handoff. Some text hashes use Windows line endings. Compare those with CRLF restored in memory and leave the checked-in files unchanged.
+
+Check the weights from `tracker_training/tracker_handoff/tracker-dec02_checkpoint/` after unzipping:
 
 ```sh
 sha256sum tracker-dec02/final/checkpoint/model.safetensors
@@ -26,10 +29,10 @@ sha256sum tracker-dec02/final/checkpoint/model.safetensors
 Not shipped, because it can be rebuilt or is not needed: `base/` (re-downloaded from Hugging Face at
 the pinned commit), `pilot/` and `sweep/` (intermediate checkpoints, 3.3 GB), `final/fit_train.jsonl`.
 
-To retrain from scratch instead, nothing outside git is needed: `train_tracker.py prepare` unzips
-`model_training_data/labeled/all_data.zip`, downloads the base model at the commit in
+To retrain from scratch instead, start from the included labeled data: `train_tracker.py prepare` unzips
+`data/labeled/all_data.zip`, downloads the base model at the commit in
 `tracker_pin.json`, and checks that it rebuilds the same split and base byte for byte. See
-[`state_genetation/README.md`](../state_genetation/README.md).
+[`tracker_training/README.md`](../tracker_training/README.md).
 
 ## The model in one table
 
@@ -46,10 +49,10 @@ To retrain from scratch instead, nothing outside git is needed: `train_tracker.p
 Know these before using it:
 
 1. **Input format.** The model was trained on tracker strings from `build_state()` in
-   `state_genetation/video_to_states.py`, e.g.
+   `tracker_training/video_to_states.py`, e.g.
    `Window: 3s | People: 1 | track1: moving, top-left | Objects: none | Motion: low`, with **no site-policy
    prefix**. The live bench on the board currently writes a prose sentence (`describe()` in
-   `live_bench/live_bench.py`) and adds a policy prefix. Fed prose, the scores mean nothing.
+   `benchmark/run_benchmark.py`) and adds a policy prefix. Fed prose, the scores mean nothing.
 2. **What the score measures.** The labels come from a rule over the source data, not from people. 0.9996
    says the model learned that rule. The split is random over overlapping 3 s windows, so it says little
    about new recordings.
@@ -81,17 +84,17 @@ $run = 'tracker-dec02'   # wherever the two zips were unpacked
 
 ### A2. Export FP32 ONNX (PC)
 
-- Get the `laya-export-tools` clone that built the UCA export (`pin_training/README.md` lists it as
+- Get the `laya-export-tools` clone that built the UCA export (`experiments/caption_training/README.md` lists it as
   an input not in the repo; whoever built `laya.int8.onnx` has it). Put it at
-  `pin_training/laya-export-tools/` (already gitignored).
+  `experiments/caption_training/laya-export-tools/` (already gitignored).
 - Run its `scripts/export_onnx.py` on `$run/final/checkpoint`, output to a new folder, e.g.
-  `pin_training/int8_export_tracker/laya.onnx` (gitignored: `*.onnx`).
+  `experiments/caption_training/int8_export_tracker/laya.onnx` (gitignored: `*.onnx`).
 - Check the export with the tool's own `verify_batch_dynamic` against the PyTorch checkpoint (the
   same call `quantize_encoder.py` makes at the end).
 
 ### A3. Make the INT8 baseline (PC)
 
-`pin_training/quantize_encoder.py` has the UCA paths hard-coded (`source`, `output`, `checkpoint` at
+`experiments/caption_training/quantize_encoder.py` has the UCA paths hard-coded (`source`, `output`, `checkpoint` at
 the top). Point them at the tracker export and `$run/final/checkpoint` (better: make them
 command-line arguments), then run it. It quantizes the 112 encoder MatMuls (28 ModernBERT-large layers × 4)
 to dynamic INT8 and verifies against PyTorch. The tracker model has the same architecture, so the
@@ -127,10 +130,10 @@ Use the existing env `~/laya-env` (laya 0.4.8, onnxruntime 1.32). Check free dis
 
 ### A6. Replay the 30 states on the board
 
-A short script (to write; keep it in the repo, e.g. `live_bench/replay_board_sample.py`):
+A short script (to write; keep it in the repo, e.g. `benchmark/replay_board_sample.py`):
 
 - load `ONNXAgent(~/laya/tracker_int8, onnx_path=...)` with 4 intra-op threads, the same way
-  `live_bench.py` sets threads;
+  `run_benchmark.py` sets threads;
 - one warm-up call, then predict each of the 30 states with `questions.json`, **no policy prefix**;
 - record model SHA-256, load time, peak RAM (`VmHWM`), median seconds per three-question state;
 - compare all 90 decisions and probabilities with the PC answers for the same file (A4). Report the
@@ -139,7 +142,7 @@ A short script (to write; keep it in the repo, e.g. `live_bench/replay_board_sam
 ### A7. Live camera (separate step, larger)
 
 The model can only be used live once the board produces the same tracker strings. That means
-running ByteTrack and `build_state()` with the frozen settings from `state_genetation/README.md`
+running ByteTrack and `build_state()` with the frozen settings from `tracker_training/README.md`
 (YOLO11n, imgsz 640, conf 0.3, 15 fps, 3 s windows) on the board instead of `describe()`. The current
 pipeline takes one frame every few seconds, so this also means a different capture loop. Check that
 YOLO + tracking at 15 fps fits on the board's CPU before planning around it. Until then, A6 is the board

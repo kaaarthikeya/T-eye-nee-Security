@@ -3,7 +3,7 @@
 A plain-language walkthrough of how we trained the model that makes decisions on the Arduino UNO Q
 (Model A, run `tracker-dec02`), what is unusual about the methods, and why we chose them. Numbers come
 from the files listed at the end. All the training steps are run by one script,
-`state_genetation/train_tracker.py`.
+`tracker_training/train_tracker.py`.
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
   The board uses the same frozen code to write these lines, so the model trains on exactly the kind of
   text it later sees.
 - **The labels** are drafts. Each window got the answers for its whole video's crime type
-  (`state_genetation/label.py`). Nobody checked the windows one by one.
+  (`tracker_training/label_states.py`). Nobody checked the windows one by one.
 - **The split.** Exact duplicates were removed (85,905 distinct lines left), then the lines were split
   80/10/10, separately for each answer combination so that rare emergencies land evenly in each pile:
 
@@ -238,7 +238,7 @@ weights.
   - B has 0.60× of A's parameters (252 M vs 421 M).
   - B's peak RAM of 1.2 GB is roughly what 252 M parameters take at 32 bits.
 
-Details: `paper/pq report/report.tex` and `REPORT.md` §4.
+Details: `paper/main_V2.tex` and `REPORT.md` §4.
 
 ## What to keep in mind
 
@@ -261,9 +261,9 @@ Details: `paper/pq report/report.tex` and `REPORT.md` §4.
 
 | What | File |
 |---|---|
-| Training plan | `state_genetation/model_training_data/trainingPlanFinal.md` |
-| Training code (pilot checks, budget, sweep, final fit) | `state_genetation/train_tracker.py` |
-| Labeling rule | `state_genetation/label.py` |
-| Results, baselines, sweep, pilot timings | `state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md` |
-| Final training settings and calibration | `state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02/final/checkpoint/rl_agent_config.json` |
+| Training plan | `tracker_training/data/training_plan.md` |
+| Training code (pilot checks, budget, sweep, final fit) | `tracker_training/train_tracker.py` |
+| Labeling rule | `tracker_training/label_states.py` |
+| Results, baselines, sweep, pilot timings | `tracker_training/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md` |
+| Final training settings and calibration | `tracker_training/tracker_handoff/tracker-dec02_handoff/tracker-dec02/final/checkpoint/rl_agent_config.json` |
 | Live results | `REPORT.md` |

@@ -1,26 +1,41 @@
 # Making the YouTube demo video
 
-Target: a **~3 min** video, 1080p, unlisted link for the course. Everything it needs already exists.
+Target: a **~3 min** video, 1080p, unlisted link for the course. The original edit uses local footage.
 Numbers in the script come from [`REPORT.md`](../REPORT.md).
 
 ## What you have
 
 | Asset | Path | Length |
 |---|---|---|
-| Highlights: title card + 8 picked captures with scene cards | `live_bench/demo/20261206T193845Z_live_A_t4/highlights.mp4` | 65 s |
-| Full session: all 48 captures, 2 rounds × 6 scenes | `live_bench/demo/20261206T193845Z_live_A_t4/full.mp4` | 5 m 39 s |
-| One clip per capture (MP4 + GIF; tag in the name: `both-right` / `both-wrong`) | `live_bench/demo/20261206T193845Z_live_A_t4/captures/` | ~6.5 s each |
+| Highlights: title card + 8 picked captures with scene cards | `benchmark/demo/20261206T193845Z_live_A_t4/highlights.mp4` | 65 s |
+| Full session: all 48 captures, 2 rounds × 6 scenes | `benchmark/demo/20261206T193845Z_live_A_t4/full.mp4` | 5 m 39 s |
+| One clip per capture (MP4 + GIF; tag in the name: `both-right` / `both-wrong`) | `benchmark/demo/20261206T193845Z_live_A_t4/captures/` | ~6.5 s each |
 | Charts | `docs/media/chart_*.png` | |
 | Stills with answers (thumbnail, pipeline shot) | `docs/media/pipeline_frame_walking.jpg`, `pipeline_frame_scuffle.jpg` | |
 
-`live_bench/demo/` is not in git. If it's gone, rebuild it (Mac, ~10 min):
+The renderer creates the captures, scene cards, `concat.txt` and `full.mp4` under the local
+`benchmark/demo/` directory. The highlights are a separate edit. To render the original session
+on a Mac, allow about ten minutes and supply the saved raw clips.
 
 ```sh
-L=live_bench/results/20261206T193845Z_live_A_t4
-.venv/bin/python live_bench/render_demo.py $L --replay live_bench/results/20261206T225119Z_replay_B_t4
+L=benchmark/results/20261206T193845Z_live_A_t4
+.venv/bin/python benchmark/render_demo.py $L --replay benchmark/results/20261206T225119Z_replay_B_t4
 ```
 
+If an earlier render exists, add `--out benchmark/demo/new-cut` with a fresh directory name. Use that directory for the remaining steps.
+
 The capture clips it reads (`$L/clips/`) are also local only. Back them up with the demo folder.
+
+To recreate `highlights.mp4`, copy the render’s `concat.txt` to a new `highlights.txt` alongside it.
+Keep the title, the scene cards for the selected rounds and captures 0001, 0008, 0035, 0015,
+0043, 0020, 0047 and 0048 in that order. Put each scene card before its first selected capture.
+The last two scenes have two captures each. From the render directory, run the following command.
+
+```sh
+ffmpeg -n -f concat -safe 0 -i highlights.txt -c copy highlights.mp4
+```
+
+Return to the repository root for the remaining commands.
 
 ## Recommended cut (~3 min)
 
@@ -51,9 +66,11 @@ the description either way.
 
 ### Or edit the cut as text
 
-`live_bench/cut.json` lists every segment in order (cards with their text, clips with trims and holds, stills).
-Edit it, then `.venv/bin/python live_bench/cut.py` rebuilds `yt/demo.mp4` in under a minute. Format: the docstring
-of `live_bench/cut.py`.
+`benchmark/edit_demo.json` lists every segment in order (cards with their text, clips with trims and holds, stills).
+Copy the JSON to `benchmark/demo/my-edit.json` and point its clip paths to the render directory.
+Set `out` to a new filename such as `benchmark/demo/new-cut/yt/revision.mp4`. Both the file and
+its sibling `revision_parts/` must be unused. Paths in the JSON start at the repository root.
+Run `.venv/bin/python benchmark/edit_demo.py benchmark/demo/my-edit.json` to build the video.
 
 ### Or with ffmpeg only (no voice-over)
 
@@ -61,14 +78,15 @@ Charts to 1920×1080 video clips (white background, 6 s each), then join them af
 (silent video; add music or voice in any editor):
 
 ```sh
-D=live_bench/demo/20261206T193845Z_live_A_t4; mkdir -p $D/yt
+D=benchmark/demo/20261206T193845Z_live_A_t4
+Y=$(mktemp -d "$D/yt.XXXXXX") || exit 1
 for c in a_vs_b latency accuracy_by_scene; do
-  ffmpeg -y -loop 1 -t 6 -i docs/media/chart_$c.png \
-    -vf "scale=1800:-2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white,fps=30,format=yuv420p" -c:v libx264 $D/yt/$c.mp4
+  ffmpeg -n -loop 1 -t 6 -i docs/media/chart_$c.png \
+    -vf "scale=1800:-2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white,fps=30,format=yuv420p" -c:v libx264 $Y/$c.mp4
 done
-printf "file '%s'\n" "$PWD/$D/highlights.mp4" "$PWD/$D/yt/a_vs_b.mp4" "$PWD/$D/yt/latency.mp4" \
-  "$PWD/$D/yt/accuracy_by_scene.mp4" > $D/yt/list.txt
-ffmpeg -y -f concat -safe 0 -i $D/yt/list.txt -c:v libx264 -pix_fmt yuv420p -movflags +faststart $D/yt/demo.mp4
+printf "file '%s'\n" "$PWD/$D/highlights.mp4" "$PWD/$Y/a_vs_b.mp4" "$PWD/$Y/latency.mp4" \
+  "$PWD/$Y/accuracy_by_scene.mp4" > $Y/list.txt
+ffmpeg -n -f concat -safe 0 -i $Y/list.txt -c:v libx264 -pix_fmt yuv420p -movflags +faststart $Y/demo.mp4
 ```
 
 ## Upload

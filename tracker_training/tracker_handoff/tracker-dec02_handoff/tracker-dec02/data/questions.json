@@ -1,0 +1,26 @@
+{
+  "is_emergency": {
+    "type": "noul",
+    "instructions": "Does the described current situation require immediate emergency assessment under the site policy?",
+    "criteria": {
+      "false": "Routine activity without an indicated emergency.",
+      "true": "Current serious danger or an urgent need for emergency assessment."
+    }
+  },
+  "is_expected_activity": {
+    "type": "noul",
+    "instructions": "Is the current observed activity expected under the stated site policy?",
+    "criteria": {
+      "false": "The current activity conflicts with the policy or is a hazardous incident.",
+      "true": "The current activity is permitted routine activity or an appropriate response."
+    }
+  },
+  "requires_employee_intervention": {
+    "type": "noul",
+    "instructions": "Does the situation require additional employee checking, assistance or notification under the site policy?",
+    "criteria": {
+      "false": "No additional action is indicated.",
+      "true": "An employee should safely check, assist or notify a responder."
+    }
+  }
+}

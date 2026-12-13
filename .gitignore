@@ -11,33 +11,39 @@ venv/
 *.onnx
 *.onnx.data
 
-# pin_training: generated data, checkpoints and exports (see pin_training/README.md)
-pin_training/prepared/
-pin_training/runs/
-pin_training/int8_export/
-pin_training/latest_run.txt
-pin_training/laya-export-tools/
+# experiments/caption_training: generated data, checkpoints and exports (see experiments/caption_training/README.md)
+experiments/caption_training/raw/
+experiments/caption_training/curated/
+experiments/caption_training/synthetic/
+experiments/caption_training/prepared/
+experiments/caption_training/runs/
+experiments/caption_training/int8_export/
+experiments/caption_training/latest_run.txt
+experiments/caption_training/laya-export-tools/
 
-# live_bench: local run log and camera framing checks (results/ is tracked)
-live_bench/*.log
-live_bench/framing/
-live_bench/demo/
-live_bench/results/*/clips/   # capture clips (source footage), kept off git
+# benchmark: local run log and camera framing checks (results/ is tracked)
+benchmark/*.log
+benchmark/runs/
+benchmark/framing/
+benchmark/demo/
+# Capture clips stay local
+benchmark/results/*/clips/
 
 # actual videos
 *.mp4
 
 # big data file
-state_genetation/model_training_data/labeled/all_data.jsonl
+tracker_training/data/labeled/all_data.jsonl
 
 # train_tracker.py run folders: base model, checkpoints, predictions
-state_genetation/runs/
+tracker_training/runs/
 
 # tracker model compression outputs
-state_genetation/compression/runs/
+tracker_training/compression/runs/
+tracker_training/pruning/runs/
 
 # UCF-Crime videos (~60 GB), local only
-state_genetation/videos/
+tracker_training/videos/
 
 # LaTeX build files (paper/main.pdf and the sources stay tracked)
 paper/*
@@ -52,5 +58,5 @@ paper/*
 
 # model weights (checkpoints live on the shared Drive)
 *.safetensors
-state_genetation/tracker_handoff/tracker-dec02_checkpoint/
+tracker_training/tracker_handoff/tracker-dec02_checkpoint/
 

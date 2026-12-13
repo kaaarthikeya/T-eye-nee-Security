@@ -24,7 +24,7 @@ exactly the kind of text it sees on the board.
 | Model | What it is | Board file |
 |---|---|---|
 | **A** | Laya fine-tuned on tracker states (`tracker-dec02`), 421 M params, FP32 ONNX | 1,608 MB |
-| **B** | A with 75% of every FFN pruned (252 M params), retrained, weight-only INT8 ONNX (teammates' [pruning report](paper/pq%20report/report.pdf)) | 264 MB |
+| **B** | A with 75% of every FFN pruned (252 M params), retrained, weight-only INT8 ONNX ([pruning study](paper/main_V2.pdf)) | 264 MB |
 
 ## 2. Headline numbers
 
@@ -199,8 +199,8 @@ tracker states.
 | [`docs/media/demo_7_scuffle_missed.gif`](docs/media/demo_7_scuffle_missed.gif) | grapple → "normal" (wrong) | failure slide |
 | [`docs/media/demo_8_scuffle_flagged.gif`](docs/media/demo_8_scuffle_flagged.gif) | the one capture flagged "needs an employee" | failure slide |
 | [`docs/media/pipeline_frame_*.jpg`](docs/media/) | still frames with answers | title / pipeline slide |
-| `live_bench/demo/20261206T193845Z_live_A_t4/highlights.mp4` (local, 65 s) | these 8 captures with scene cards | YouTube / slide video |
-| `live_bench/demo/20261206T193845Z_live_A_t4/full.mp4` (local, 5 m 39 s) | all 48 captures | YouTube |
+| `benchmark/demo/20261206T193845Z_live_A_t4/highlights.mp4` (local, 65 s) | these 8 captures with scene cards | YouTube / slide video |
+| `benchmark/demo/20261206T193845Z_live_A_t4/full.mp4` (local, 5 m 39 s) | all 48 captures | YouTube |
 
 How to cut and upload the video: [`docs/youtube_demo_guide.md`](docs/youtube_demo_guide.md).
 
@@ -208,13 +208,13 @@ How to cut and upload the video: [`docs/youtube_demo_guide.md`](docs/youtube_dem
 
 | Numbers | File |
 |---|---|
-| Live session | `live_bench/results/20261206T193845Z_live_A_t4/` (`ticks.jsonl`, `fidelity.json`) |
-| Replays | `live_bench/results/20261206T222854Z_replay_A_t4/`, `20261206T225119Z_replay_B_t4/` |
-| A test set, baselines | `state_genetation/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md` |
-| A ONNX test set | `state_genetation/compression/runs/tracker-dec02/fp32_onnx_test_metrics.json` (+ `.jsonl`, one row per decision) |
-| B test set | `state_genetation/compression/runs/B_test_metrics.json` |
-| All board tables | `live_bench/demo/20261206T193845Z_live_A_t4/perf.md` (`report.py` output) |
-| Compression study | [`paper/pq report/report.tex`](paper/pq%20report/report.tex) |
-| Nov 22 benchmark | `live_bench/results/20261122T*_policy_scenes/` |
-| All tables in one go | `python3 live_bench/report.py <live> <replay A> <replay B> --pc-ref … --test-metrics …` ([`RUNBOOK.md`](live_bench/RUNBOOK.md) §6) |
-| Charts | `.venv/bin/python live_bench/charts.py <live> <replay A> <replay B>` |
+| Live session | `benchmark/results/20261206T193845Z_live_A_t4/` (`ticks.jsonl`, `fidelity.json`) |
+| Replays | `benchmark/results/20261206T222854Z_replay_A_t4/`, `20261206T225119Z_replay_B_t4/` |
+| A test set, baselines | `tracker_training/tracker_handoff/tracker-dec02_handoff/tracker-dec02/handoff/REPORT.md` |
+| A ONNX test set | `benchmark/results/pc/tracker-dec02/fp32_onnx_test_metrics.json` (+ `.jsonl`, one row per decision) |
+| B test set | `benchmark/results/pc/B_test_metrics.json` |
+| All board tables | `benchmark/results/20261206T193845Z_live_A_t4/perf.md` (`report.py` output) |
+| Compression study | [`paper/main_V2.tex`](paper/main_V2.tex) |
+| Nov 22 benchmark | `benchmark/results/20261122T*_policy_scenes/` |
+| All tables in one go | `python3 benchmark/report.py <live> <replay A> <replay B> --pc-ref … --test-metrics …` ([`RUNBOOK.md`](benchmark/RUNBOOK.md) §6) |
+| Charts | `.venv/bin/python benchmark/charts.py <live> <replay A> <replay B> --out docs/media` |
